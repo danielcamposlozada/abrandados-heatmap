@@ -124,4 +124,4 @@ Abrandados Heatmap is a WordPress/WooCommerce heatmap plugin with per-section de
 
 ## Derechos
 
-© Abrandados | Brand Growth Company. Todos los derechos reservados. Repositorio privado.
+© Abrandados | Brand Growth Company. Todos los derechos reservados. El código es visible para consulta; no se concede licencia de uso, copia ni distribución sin permiso por escrito.
