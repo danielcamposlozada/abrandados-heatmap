@@ -6,9 +6,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 /** Endpoint de recepcion: valida todo, confia en nada. */
 class ABHM_Rest {
 
-	const MAX_BODY   = 8192;
-	const MAX_EVENTS = 50;
-	const TYPES      = array( 1, 2, 3 ); // 1 clic, 2 clic en vano, 3 scroll
+	const MAX_BODY     = 16384;
+	const MAX_EVENTS   = 100;
+	const TYPES        = array( 1, 2, 3, 4, 5, 6, 7 );
 	const RATE_PER_MIN = 20;
 
 	public static function init(): void {
@@ -32,6 +32,10 @@ class ABHM_Rest {
 		return $ua === '' || (bool) preg_match( '/bot|crawl|spider|slurp|headless|lighthouse|gtmetrix|pingdom|curl|python|wget/i', $ua );
 	}
 
+	private static function clean_sel( $s, int $max ): string {
+		return substr( (string) preg_replace( '/[^\w#.>\-~]/', '', (string) $s ), 0, $max );
+	}
+
 	public static function handle( WP_REST_Request $req ) {
 		$ok = new WP_REST_Response( null, 204 );
 		if ( ! ABHM_Collector::enabled() ) {
@@ -45,7 +49,6 @@ class ABHM_Rest {
 		if ( self::is_bot( $ua ) ) {
 			return $ok;
 		}
-		// El origen debe ser este mismo sitio.
 		$origin = isset( $_SERVER['HTTP_ORIGIN'] ) ? (string) wp_unslash( $_SERVER['HTTP_ORIGIN'] ) : '';
 		if ( $origin !== '' && wp_parse_url( $origin, PHP_URL_HOST ) !== wp_parse_url( home_url(), PHP_URL_HOST ) ) {
 			return new WP_REST_Response( null, 403 );
@@ -56,11 +59,10 @@ class ABHM_Rest {
 		}
 		$path = (string) $data['path'];
 		if ( ABHM_Privacy::is_blocked_path( $path ) ) {
-			return $ok; // nunca se guarda carrito, checkout, cuenta, login
+			return $ok;
 		}
 		$sid = ABHM_Privacy::session_hash( (string) $data['sid'] );
 
-		// Limite de frecuencia por sesion.
 		$rk   = 'abhm_r_' . $sid;
 		$hits = (int) get_transient( $rk );
 		if ( $hits >= self::RATE_PER_MIN ) {
@@ -68,8 +70,7 @@ class ABHM_Rest {
 		}
 		set_transient( $rk, $hits + 1, 60 );
 
-		// Tope diario global de eventos.
-		$cap = (int) get_option( 'abhm_daily_cap', 200000 );
+		$cap = (int) get_option( 'abhm_daily_cap', 300000 );
 		$dk  = 'abhm_d_' . gmdate( 'Ymd' );
 		$day = (int) get_transient( $dk );
 		if ( $day >= $cap ) {
@@ -83,24 +84,26 @@ class ABHM_Rest {
 		$dev    = max( 0, min( 2, (int) ( $data['dv'] ?? 0 ) ) );
 		$now    = current_time( 'mysql', true );
 		$n      = 0;
-		$clean  = substr( preg_replace( '/[^\w\/\-.%]/', '', strtolower( (string) wp_parse_url( $path, PHP_URL_PATH ) ) ), 0, 190 );
+		$clean  = substr( (string) preg_replace( '/[^\w\/\-.%]/', '', strtolower( (string) wp_parse_url( $path, PHP_URL_PATH ) ) ), 0, 190 );
 		$wpdb->query( $wpdb->prepare( 'INSERT INTO ' . ABHM_DB::table( 'pages' ) . ' (page_key, path, last_seen) VALUES (%s, %s, %s) ON DUPLICATE KEY UPDATE last_seen = VALUES(last_seen)', $pk, $clean === '' ? '/' : $clean, $now ) );
 		foreach ( array_slice( $data['ev'], 0, self::MAX_EVENTS ) as $e ) {
 			if ( ! is_array( $e ) || ! in_array( (int) ( $e['t'] ?? 0 ), self::TYPES, true ) ) {
 				continue;
 			}
-			$sel = isset( $e['s'] ) ? substr( preg_replace( '/[^\w#.>\-]/', '', (string) $e['s'] ), 0, 190 ) : '';
+			$t = (int) $e['t'];
 			$wpdb->insert( $table, array(
 				'created_at' => $now,
 				'sid'        => $sid,
 				'page_key'   => $pk,
 				'layout_ver' => $layout,
 				'device'     => $dev,
-				'type'       => (int) $e['t'],
+				'type'       => $t,
 				'x'          => max( 0, min( 1000, (int) ( $e['x'] ?? 0 ) ) ),
-				'y'          => max( 0, min( 200000, (int) ( $e['y'] ?? 0 ) ) ),
-				'selector'   => $sel,
-			), array( '%s', '%s', '%s', '%d', '%d', '%d', '%d', '%d', '%s' ) );
+				'y'          => max( 0, min( $t === 5 || $t === 7 ? 3600000 : 200000, (int) ( $e['y'] ?? 0 ) ) ),
+				'n'          => max( 1, min( 65535, (int) ( $e['n'] ?? 1 ) ) ),
+				'selector'   => self::clean_sel( $e['s'] ?? '', 190 ),
+				'sec'        => self::clean_sel( $e['c'] ?? '', 120 ),
+			), array( '%s', '%s', '%s', '%d', '%d', '%d', '%d', '%d', '%d', '%s', '%s' ) );
 			$n++;
 		}
 		set_transient( $dk, $day + $n, DAY_IN_SECONDS );
