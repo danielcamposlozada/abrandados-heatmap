@@ -2,3 +2,7 @@
 node_modules/
 .env
 *.zip
+
+# Privado: datos reales de tiendas y accesos
+docs/capturas-clientes/
+TRASPASO.md
