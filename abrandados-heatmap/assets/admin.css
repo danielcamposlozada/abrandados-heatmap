@@ -61,3 +61,13 @@ font-family:var(--f);color:var(--ink);display:flex;min-height:calc(100vh - 32px)
 .abhm-empty{padding:44px;text-align:center;color:var(--muted)}
 .abhm ul.ex{margin:0;padding-left:20px;color:var(--ink)}.abhm ul.ex li{margin-bottom:6px}
 @media(max-width:1000px){.abhm-kpis{grid-template-columns:1fr 1fr}.abhm-stage{grid-template-columns:1fr}.abhm-side{width:190px}}
+
+.abhm-view{cursor:crosshair}
+.abhm-ring{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:2px solid var(--ink);border-radius:50%;box-shadow:0 0 0 2px #fff;pointer-events:none;z-index:5}
+.abhm-tip{position:absolute;z-index:6;width:272px;background:var(--white);border:1.5px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:12px 14px;pointer-events:none;font-size:13px;line-height:1.35}
+.abhm-tip .t-temp{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;color:#fff;margin-bottom:6px}
+.abhm-tip .t-title{font:700 15px/1.25 var(--f);letter-spacing:-.02em;margin-bottom:8px;word-break:break-word}
+.abhm-tip .t-row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-top:1px solid var(--soft)}
+.abhm-tip .t-row span{color:var(--muted)}.abhm-tip .t-row b{text-align:right;font-weight:600}
+.abhm-tip .t-adv{margin-top:8px;padding:8px 10px;background:var(--forest);color:var(--paper);border-radius:8px}
+.abhm-tip .t-adv b{display:block;color:var(--green);font-size:11px;margin-bottom:2px}

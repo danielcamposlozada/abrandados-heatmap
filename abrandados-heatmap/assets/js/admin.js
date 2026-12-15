@@ -66,7 +66,7 @@
 		if (!S.page && p.length) { S.page = p[0].key; }
 		var sel = '<select data-page>' + p.map(function (x) { return '<option value="' + x.key + '"' + (x.key === S.page ? ' selected' : '') + '>' + esc(x.path) + ' · ' + num(x.views) + ' vistas</option>'; }).join('') + '</select>';
 		var types = seg([[1, 'Clics'], [2, 'Clics en vano'], [3, 'Scroll']], S.type, 'type');
-		return '<div class="abhm-bar">' + sel + types + '</div><div class="abhm-stage"><div class="abhm-view" id="abhm-view"></div><div><div class="abhm-card abhm-legend"><h2>Escala</h2><div class="grad"></div><div class="lb"><span>Frío</span><span>Tibio</span><span>Caliente</span></div><p>Escala fija en todas las tiendas. Pasá de azul (casi sin interacción) a rojo (máxima interacción).</p></div><div class="abhm-card"><h2>Lectura</h2><div id="abhm-ins"></div></div></div></div>';
+		return '<div class="abhm-bar">' + sel + types + '</div><div class="abhm-stage"><div class="abhm-view" id="abhm-view"></div><div><div class="abhm-card abhm-legend"><h2>Escala</h2><div class="grad"></div><div class="lb"><span>Frío</span><span>Tibio</span><span>Caliente</span></div><p>Escala fija en todas las tiendas. Pasá de azul (casi sin interacción) a rojo (máxima interacción).</p><p><b>Pasá el cursor por el mapa</b> para ver qué elemento es, cuánta gente lo usa y una sugerencia.</p></div><div class="abhm-card"><h2>Lectura</h2><div id="abhm-ins"></div></div></div></div>';
 	}
 
 	function lut() {
@@ -93,6 +93,69 @@
 		for (var i2 = 0; i2 < px.length; i2 += 4) { var al = px[i2 + 3]; if (al) { var k2 = al * 4; px[i2] = L2[k2]; px[i2 + 1] = L2[k2 + 1]; px[i2 + 2] = L2[k2 + 2]; px[i2 + 3] = Math.min(235, al * 1.15 + 30); } }
 		ctx.putImageData(im, 0, 0);
 	}
+
+	/* ---------- Globo informativo sobre el mapa ---------- */
+	var TEMPS = [[.8, 'Muy caliente', '#C70507'], [.5, 'Caliente', '#F59B23'], [.25, 'Tibio', '#7EF861'], [.0001, 'Frío', '#02BFCE'], [0, 'Sin clics', '#9aa19a']];
+	function initTip(host, fr, all, W, H, sc) {
+		var old = host.querySelector('.abhm-tip'); if (old) { old.remove(); }
+		var oldr = host.querySelector('.abhm-ring'); if (oldr) { oldr.remove(); }
+		var tip = d.createElement('div'); tip.className = 'abhm-tip'; tip.style.display = 'none';
+		var ring = d.createElement('div'); ring.className = 'abhm-ring'; ring.style.display = 'none';
+		host.appendChild(ring); host.appendChild(tip);
+		var g = {}, totClk = 0, totRage = 0, scrollTot = 0, scrollHits = [];
+		all.forEach(function (c) { g[c[0] + '_' + c[1] + '_' + c[2]] = c[3]; if (c[0] === 1) { totClk += c[3]; } if (c[0] === 2) { totRage += c[3]; } if (c[0] === 3) { scrollTot += c[3]; scrollHits[c[1]] = (scrollHits[c[1]] || 0) + c[3]; } });
+		var RX = Math.max(2, Math.round(40 / (W / 100))), RY = 2;
+		function zone(type, cx, cy) { var t = 0; for (var i = -RX; i <= RX; i++) { for (var j = -RY; j <= RY; j++) { t += g[type + '_' + (cx + i) + '_' + (cy + j)] || 0; } } return t; }
+		var maxZone = 1; all.forEach(function (c) { if (c[0] === 1) { var z = zone(1, c[1], c[2]); if (z > maxZone) { maxZone = z; } } });
+		function reach(depthPct) { if (!scrollTot) { return null; } var b = Math.floor(depthPct / 10), t = 0; Object.keys(scrollHits).forEach(function (k) { if (+k >= b) { t += scrollHits[k]; } }); return Math.round(t / scrollTot * 100); }
+		function kind(el) {
+			var it = el.closest ? el.closest('a,button,input,select,textarea,summary,label,[role=button],[onclick]') : null;
+			if (it) { var tg = it.tagName.toLowerCase(); return [tg === 'a' ? 'Enlace' : (tg === 'button' || it.getAttribute('role') === 'button' ? 'Botón' : (tg === 'input' || tg === 'select' || tg === 'textarea' ? 'Campo' : 'Elemento interactivo')), it, true]; }
+			var t2 = el.tagName.toLowerCase();
+			if (t2 === 'img' || t2 === 'picture' || t2 === 'svg' || t2 === 'video') { return [t2 === 'video' ? 'Video' : 'Imagen', el, false]; }
+			if (/^h[1-6]$/.test(t2)) { return ['Título', el, false]; }
+			if (el.childElementCount === 0 && (el.textContent || '').trim()) { return ['Texto', el, false]; }
+			return ['Bloque', el, false];
+		}
+		function label(el) { var t = (el.getAttribute && (el.getAttribute('aria-label') || el.getAttribute('alt'))) || el.textContent || ''; t = t.replace(/\s+/g, ' ').trim(); return t.length > 38 ? t.slice(0, 36) + '…' : t; }
+		function move(e) {
+			var r = host.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, x = px / sc, y = py / sc;
+			if (x < 0 || y < 0 || x > W || y > H) { hide(); return; }
+			var doc = fr.contentDocument, el = doc && doc.elementFromPoint(x, y), cx = Math.min(99, Math.floor(x / W * 100)), cy = Math.floor(y / 20);
+			var k = el ? kind(el) : ['Bloque', null, false], z = zone(1, cx, cy), rel = z / maxZone, tp = TEMPS.filter(function (t) { return rel >= t[0]; })[0];
+			var zr = zone(2, cx, cy), depth = Math.min(100, Math.round(y / H * 100)), rc = reach(depth), rows = '';
+			function row(a, b) { rows += '<div class="t-row"><span>' + a + '</span><b>' + b + '</b></div>'; }
+			if (S.type === 3) { row('Profundidad', depth + '% de la página'); row('Llegan hasta acá', rc === null ? 's/d' : rc + '% de las visitas'); }
+			else {
+				row('Clics en la zona', num(z) + (totClk ? ' · ' + (z / totClk * 100).toFixed(1) + '% del total' : ''));
+				row('Clics en vano', num(zr) + (totRage ? '' : ''));
+				row('Lo ve', rc === null ? 's/d' : rc + '% de las visitas');
+			}
+			var cs = el && k[1] ? w.getComputedStyle(k[1]) : null;
+			if (cs && k[0] !== 'Imagen' && k[0] !== 'Video' && k[0] !== 'Bloque') { row('Tipografía', Math.round(parseFloat(cs.fontSize)) + ' px · peso ' + cs.fontWeight); }
+			if (k[1] && k[1].getBoundingClientRect) { var b = k[1].getBoundingClientRect(); row('Tamaño', Math.round(b.width) + ' × ' + Math.round(b.height) + ' px'); }
+			var adv = '';
+			if (S.type === 3) { adv = rc !== null && rc < 30 ? 'Solo lo ve el ' + rc + '%: si hay algo clave acá, subilo.' : (rc !== null && rc > 70 ? 'Casi todos llegan hasta acá: buen lugar para un mensaje importante.' : ''); }
+			else if (zr > 0 && zr >= z * .08) { adv = 'Clics repetidos: algo acá parece interactivo y no responde, o tarda.'; }
+			else if (k[2] && rel >= .5) { adv = 'Es un punto fuerte: mantenelo visible y probá variantes de texto o color.'; }
+			else if (k[2] && rel < .1 && rc !== null && rc > 50) { adv = 'Lo ve mucha gente pero casi nadie lo usa: revisá el texto, el color o la posición.'; }
+			else if (!k[2] && rel >= .4) { adv = 'La gente hace clic acá pero no es clicable: convertilo en enlace o botón.'; }
+			else if (z === 0 && rc !== null && rc > 50) { adv = 'Zona visible sin interacción: revisá si el espacio aporta o sobra.'; }
+			var head = S.type === 3 ? '<span class="t-temp" style="background:#2B5166">Scroll</span>' : '<span class="t-temp" style="background:' + tp[2] + (tp[2] === '#7EF861' || tp[2] === '#F59B23' ? ';color:#090C08' : '') + '">' + tp[1] + '</span>';
+			var lb = el ? label(k[1]) : '';
+			tip.innerHTML = head + '<div class="t-title">' + esc(k[0]) + (lb ? ' · “' + esc(lb) + '”' : '') + '</div>' + rows + (adv ? '<div class="t-adv"><b>Sugerencia</b>' + esc(adv) + '</div>' : '');
+			ring.style.display = 'block'; ring.style.left = px + 'px'; ring.style.top = py + 'px';
+			tip.style.display = 'block';
+			var tw = tip.offsetWidth, th = tip.offsetHeight, left = px + 18, top = py + 14;
+			if (left + tw > host.clientWidth - 6) { left = px - tw - 18; }
+			if (left < 6) { left = 6; }
+			if (top + th > host.clientHeight - 6) { top = host.clientHeight - th - 6; }
+			if (top < 6) { top = 6; }
+			tip.style.left = left + 'px'; tip.style.top = top + 'px';
+		}
+		function hide() { tip.style.display = 'none'; ring.style.display = 'none'; }
+		host.onmousemove = move; host.onmouseleave = hide;
+	}
 	function mountFrame() {
 		var host = d.getElementById('abhm-view'); if (!host) { return; }
 		var W = WIDTH[S.device] || 1280, pg = (S.data.pages.filter(function (x) { return x.key === S.page; })[0]) || {};
@@ -104,7 +167,7 @@
 			var sc = host.clientWidth / W; wrap.style.transform = 'scale(' + sc + ')'; host.style.height = (H * sc) + 'px';
 			api('data?range=' + S.range + '&device=' + S.device + '&page=' + S.page).then(function (res) {
 				var cells = (res.cells || []).filter(function (x) { return x[0] === S.type; });
-				draw(cv, cells, W, H); var ins = d.getElementById('abhm-ins'); if (ins) { ins.innerHTML = insights(res.cells || [], H); }
+				draw(cv, cells, W, H); initTip(host, fr, res.cells || [], W, H, sc); var ins = d.getElementById('abhm-ins'); if (ins) { ins.innerHTML = insights(res.cells || [], H); }
 			});
 		};
 		if (A.demo) { fr.srcdoc = w.ABHM_DEMO.pageHtml(); } else { fr.src = (A.home || '/').replace(/\/$/, '') + (pg.path || '/') + (String(pg.path || '/').indexOf('?') < 0 ? '?abhm_view=1' : '&abhm_view=1'); }
