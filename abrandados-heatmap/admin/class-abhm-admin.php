@@ -15,7 +15,10 @@ class ABHM_Admin {
 	}
 
 	public static function menu(): void {
-		add_menu_page( 'Abrandados Heatmap', 'Heatmap', 'manage_options', 'abhm', array( __CLASS__, 'page' ), 'dashicons-chart-area', 58 );
+		$icon_file = ABHM_DIR . 'assets/img/abrandados-icon.svg';
+		$icon      = is_readable( $icon_file ) ? 'data:image/svg+xml;base64,' . base64_encode( (string) file_get_contents( $icon_file ) ) : 'dashicons-chart-area';
+		// Posicion 2.7: justo debajo de Escritorio, visible aunque haya muchos plugins.
+		add_menu_page( 'Abrandados Heatmap', 'Abrandados Heatmap', 'manage_options', 'abhm', array( __CLASS__, 'page' ), $icon, '2.7' );
 	}
 
 	public static function page(): void {
