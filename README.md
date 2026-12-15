@@ -9,7 +9,7 @@
   <img src=".github/assets/hero-mapa.jpg" width="900" alt="Mapa de calor de clics sobre la página de una tienda, con la escala de color y la lectura al costado">
 </div>
 
-Un producto de [Abrandados | Brand Growth Company](https://abrandados.com). *Creamos marcas que se instalan y crecen.*
+**Gratis y de código abierto (MIT).** Un heatmap hecho por [Daniel Campos Lozada (Noamdan)](https://noamdan.com/abrandados-heatmap) para [Abrandados | Brand Growth Company](https://abrandados.com). *Creamos marcas que se instalan y crecen.*
 
 ## Por qué
 
@@ -73,7 +73,7 @@ Abrandados (base), ElectroPC, Compumar, Compumax, Múltiplo, Hardmaster y Astroh
 
 ## Instalación
 
-1. Copiá la carpeta [`abrandados-heatmap/`](abrandados-heatmap) en `wp-content/plugins/` y activá el plugin.
+1. Descargá el repo (**Code → Download ZIP**), copiá la carpeta [`abrandados-heatmap/`](abrandados-heatmap) en `wp-content/plugins/` y activá el plugin.
 2. Entrá en **Abrandados Heatmap → Ajustes** y activá **Medir visitas** (viene apagado).
 3. Elegí el tema de la marca y el muestreo (porcentaje de visitas que se miden).
 
@@ -120,8 +120,10 @@ Versión **0.4.2**. En producción en seis tiendas de Abrandados. Ver [`CHANGELO
 
 ## English summary
 
-Abrandados Heatmap is a WordPress/WooCommerce heatmap plugin with per-section design feedback: clicks, rage clicks, dead clicks, scroll depth and cursor movement, period comparison, historical page snapshots, a purchase funnel, alerts and printable reports. The collector is 7.7 KB, cookieless, IP-free and never reads user content; cart, checkout and account pages are never measured. Requires WordPress 6+ and PHP 7.4–8.3.
+Abrandados Heatmap is a free, open-source (MIT) WordPress/WooCommerce heatmap plugin with per-section design feedback: clicks, rage clicks, dead clicks, scroll depth and cursor movement, period comparison, historical page snapshots, a purchase funnel, alerts and printable reports. The collector is 7.7 KB, cookieless, IP-free and never reads user content; cart, checkout and account pages are never measured. Requires WordPress 6+ and PHP 7.4–8.3.
 
-## Derechos
+## Autor y licencia
 
-© Abrandados | Brand Growth Company. Todos los derechos reservados. El código es visible para consulta; no se concede licencia de uso, copia ni distribución sin permiso por escrito.
+Hecho por [Daniel Campos Lozada](https://noamdan.com), director creativo en Buenos Aires, dentro del [Laboratorio de Noamdan](https://noamdan.com/laboratorio#herramientas), para [Abrandados | Brand Growth Company](https://abrandados.com).
+
+Licencia [MIT](LICENSE): es gratis, podés usarlo, modificarlo y distribuirlo.
