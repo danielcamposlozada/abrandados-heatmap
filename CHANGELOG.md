@@ -1,0 +1,26 @@
+# Changelog
+
+Formato: Agregado / Cambiado / Corregido. Las versiones siguen `ABHM_VERSION`.
+
+## 0.4.2
+- **Agregado:** velo oscuro ajustable entre la página y el calor, para leer mejor.
+
+## 0.4.1
+- **Corregido:** el mapa respeta el alto real de la página. Se fijan las unidades `vh`, se cargan las imágenes diferidas y se espera a que la altura se estabilice antes de dibujar. Antes, en páginas con secciones de `100vh` o imágenes diferidas, el calor se dibujaba para una altura y la página terminaba midiendo otra.
+- **Corregido:** tope de tamaño del lienzo para páginas muy largas (se dibuja a menor resolución en vez de fallar).
+- **Corregido:** el interruptor "Mapa visible" no apagaba el calor por un conflicto con la animación de entrada.
+
+## 0.4.0
+- **Agregado:** temas de marca (Abrandados y seis tiendas) con selector en Ajustes y tipografías autoalojadas.
+
+## 0.3.1
+- **Cambiado:** panel rediseñado sobre una retícula de 8 px, barra superior fija, navegación con íconos y grupos, motion con tokens de duración y curvas, respeto de `prefers-reduced-motion`, foco visible y puntaje en anillo.
+
+## 0.3.0
+- **Agregado:** panel nuevo con mapas por capas, comparación entre períodos, secciones y componentes con auditoría de diseño, ranking de elementos, embudo, capturas históricas, informe imprimible, alertas y notas.
+
+## 0.2.x
+- **Agregado:** recolector v0.3 (clics muertos, movimiento del cursor, tiempo por sección), agregados por elemento y sección, capturas del HTML público, alertas, notas y embudo.
+
+## 0.1.x
+- **Agregado:** primera versión: recolector de clics, clics en vano y scroll, agregación incremental, mapa de calor, ajustes y reglas de privacidad.

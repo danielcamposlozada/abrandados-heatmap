@@ -1,29 +1,127 @@
-# Abrandados Heatmap
+<div align="center">
+  <h1>Abrandados Heatmap</h1>
+  <p><b>Mapas de calor y feedback de diseño para tiendas WordPress y WooCommerce.<br>Mide dónde hace clic la gente y te dice qué sección de la página mejorar.</b></p>
+  <img src="https://img.shields.io/badge/WordPress-6%2B-blue?style=flat-square" alt="WordPress 6+">
+  <img src="https://img.shields.io/badge/PHP-7.4%20a%208.3-777bb3?style=flat-square" alt="PHP 7.4 a 8.3">
+  <img src="https://img.shields.io/badge/recolector-7.7%20KB-7EF861?style=flat-square&labelColor=090C08" alt="Recolector de 7.7 KB">
+  <img src="https://img.shields.io/badge/privacidad-sin%20cookies%20ni%20IP-00241B?style=flat-square" alt="Sin cookies ni IP">
+  <br><br>
+  <img src=".github/assets/hero-mapa.jpg" width="900" alt="Mapa de calor de clics sobre la página de una tienda, con la escala de color y la lectura al costado">
+</div>
 
-Plugin de WordPress de mapas de calor y feedback de diseño, un producto de **Abrandados | Brand Growth Company**.
-Mide clics, clics en vano y muertos, scroll, movimiento del cursor y tiempo por sección, sin leer contenido de las personas.
+Un producto de [Abrandados | Brand Growth Company](https://abrandados.com). *Creamos marcas que se instalan y crecen.*
 
-## Qué incluye
-- **Mapas de calor** por capas, con comparación entre períodos y capturas históricas de la página.
-- **Secciones y componentes**: puntaje, uso real y auditoría de diseño (contraste, tipografía, zonas táctiles) con feedback en español.
-- Ranking de elementos, embudo de compra (hasta "Agregar al carrito"), alertas, notas, informe imprimible.
-- **Temas de marca** en Ajustes: Abrandados (base), ElectroPC, Compumar, Compumax, Múltiplo, Hardmaster y Astrohard.
+## Por qué
+
+- **Ves lo que la gente hace, no lo que suponés.** Clics, clics en vano, clics muertos, scroll y movimiento del cursor sobre la página real.
+- **Feedback por sección y por componente.** Cada bloque de la página recibe un puntaje y recomendaciones en español: qué se ve, qué se usa, qué estorba.
+- **Liviano y privado.** Un recolector de 7,7 KB, sin cookies, sin IP y sin leer nunca lo que escribe la persona. Carrito, checkout y mi cuenta quedan fuera.
+- **Una marca, un panel.** El panel se viste con los colores y la tipografía de cada tienda.
+
+## Funciones
+
+### Mapas de calor
+- Cinco capas: **Clics**, **En vano** (clics repetidos), **Muertos** (clics en algo que no responde), **Movimiento** y **Scroll**.
+- Globo informativo que aparece solo donde hay calor: qué elemento es, cuánta gente lo usa y una sugerencia.
+- **Comparación con el período anterior**: rojo donde ganó clics, celeste donde perdió.
+- **Velo oscuro** ajustable para leer el calor sobre cualquier diseño, e intensidad regulable.
+- Filtros por hora, día, semana, mes, semestre y año, y por escritorio, tablet o móvil.
+
+### Secciones y componentes
+- Detecta las secciones de la página y mide, para cada una, cuánta gente la ve, cuánto tiempo la mira y cuántos clics recibe.
+- **Auditoría de diseño**: contraste, tamaño de letra, zonas táctiles, exceso de botones, espacio vacío y exceso de texto.
+- Puntaje de 0 a 100 (Bien, Atención, Revisar) y feedback en español.
+- "Ver componentes": botones, enlaces, imágenes y títulos de cada sección, con su tasa de uso.
+
+### Seguimiento
+- **Capturas históricas**: guarda cómo se veía la página (hace un día, una semana, un mes, un año) y muestra el mapa de calor sobre cada versión.
+- **Embudo**: visitas, producto visto, "Agregar al carrito" y pedidos de WooCommerce, con variación contra el período anterior.
+- **Alertas** cuando algo cambia fuerte (clics por visita, clics en vano, scroll) y **notas** de cambios de diseño marcadas sobre el gráfico.
+- **Informe** listo para imprimir o guardar como PDF.
+
+### Temas de marca
+Abrandados (base), ElectroPC, Compumar, Compumax, Múltiplo, Hardmaster y Astrohard. Los colores y las tipografías de cada marca están en [`assets/themes.css`](abrandados-heatmap/assets/themes.css). La escala del mapa de calor no cambia con el tema: el color significa lo mismo en todas las tiendas.
+
+## Galería
+
+#### Secciones y componentes
+![Lista de secciones con puntaje, métricas y feedback](.github/assets/secciones.png)
+
+#### Comparación con el período anterior
+![Mapa de diferencias: rojo gana clics, celeste pierde](.github/assets/comparar-periodos.jpg)
+
+#### Resumen
+![KPIs con variación, tendencia con notas y tabla de páginas](.github/assets/seccion-resumen.png)
+
+#### Embudo de compra
+![Etapas desde la visita hasta el pedido](.github/assets/embudo.png)
+
+#### Capturas históricas
+![Versiones guardadas de la página y atajos por época](.github/assets/capturas-historicas.png)
+
+#### Informe
+![Informe del período, listo para guardar como PDF](.github/assets/informe.png)
+
+#### Temas por marca
+![Selector de temas en Ajustes](.github/assets/temas.png)
+
+| Compumax | Hardmaster |
+|---|---|
+| ![Mapa de calor con el tema Compumax](.github/assets/tema-compumax.jpg) | ![Resumen con el tema Hardmaster](.github/assets/tema-hardmaster.png) |
+
+> Las capturas usan datos de demostración, no datos de ninguna tienda.
+
+## Instalación
+
+1. Copiá la carpeta [`abrandados-heatmap/`](abrandados-heatmap) en `wp-content/plugins/` y activá el plugin.
+2. Entrá en **Abrandados Heatmap → Ajustes** y activá **Medir visitas** (viene apagado).
+3. Elegí el tema de la marca y el muestreo (porcentaje de visitas que se miden).
+
+Después de actualizar archivos del plugin, dejá las carpetas en `755` y los archivos en `644`, o el servidor web no podrá leer el recolector ni el CSS.
+
+## Cómo funciona
+
+1. Un recolector liviano envía eventos con `sendBeacon` cada 10 segundos y al salir de la página.
+2. Cada 5 minutos (y al abrir el panel) se agregan en una grilla de calor, por hora y luego por día. Los eventos crudos se borran a los 30 días.
+3. El panel dibuja el calor sobre la página real y calcula las secciones con el mismo algoritmo que usa el recolector.
 
 ## Privacidad
-Carrito, checkout, mi cuenta y accesos nunca se miden. No se guarda IP ni se usan cookies. Apagado por defecto
-(`abhm_enabled`) y con interruptor de corte `ABHM_DISABLED` en `wp-config.php`. Ver `docs/Abrandados-Heatmap-Plan.pdf`.
+
+- No se guarda la IP ni se usan cookies. La sesión es un código aleatorio con hash.
+- Nunca se lee texto, valores de formularios, enlaces ni contenido de la página. El selector es estructural (`tag#id.clase`).
+- **Nunca se mide** carrito, checkout, finalizar compra, mi cuenta, accesos ni el panel de WordPress. Esta exclusión no es configurable.
+- Administradores y bots quedan fuera. Un interruptor de corte (`ABHM_DISABLED` en `wp-config.php`) apaga todo al instante.
+- Las pruebas [`tests/privacy-check.sh`](tests/privacy-check.sh) impiden que el recolector lea contenido y limitan su peso.
 
 ## Requisitos
-WordPress 6+, PHP 7.4 o superior (probado en 7.4 y 8.3).
+
+WordPress 6 o superior y PHP 7.4 a 8.3. WooCommerce es opcional (se usa para contar pedidos en el embudo).
+
+## Pruebas
+
+```bash
+sh tests/privacy-check.sh   # privacidad y peso del recolector
+sh tests/dom-sync.sh        # detección de secciones idéntica en recolector y panel
+```
+
+La vista previa con datos de demostración está en `tests/demo/preview.html` (abrila en el navegador desde el repo).
 
 ## Estructura
-- `abrandados-heatmap/`: el plugin (carpeta que se instala en `wp-content/plugins/`).
-- `tests/`: `privacy-check.sh` (reglas de privacidad y peso del recolector), `dom-sync.sh` (detección de secciones idéntica en recolector y panel) y `demo/` (vista previa con datos de ejemplo).
-- `docs/`: plan de desarrollo, sistema de diseño y capturas.
 
-## Temas
-Los colores y tipografías de cada marca están en `abrandados-heatmap/assets/themes.css` (un bloque por tema).
-Las tipografías están autoalojadas en `assets/fonts/themes/` (licencia OFL). La escala del mapa de calor no cambia con el tema.
+| Carpeta | Contenido |
+|---|---|
+| `abrandados-heatmap/` | El plugin: recolector, API REST, agregación, capturas, alertas y panel |
+| `tests/` | Pruebas de privacidad, de sincronía de secciones y la vista previa de demostración |
+| `docs/` | Plan de desarrollo (PDF), sistema de diseño y capturas de trabajo |
 
-## Versionado
-Cada cambio visual o de JS sube `ABHM_VERSION` (se usa como `?ver=` para saltear la caché de CDN).
+## Estado
+
+Versión **0.4.2**. En producción en seis tiendas de Abrandados. Ver [`CHANGELOG.md`](CHANGELOG.md).
+
+## English summary
+
+Abrandados Heatmap is a WordPress/WooCommerce heatmap plugin with per-section design feedback: clicks, rage clicks, dead clicks, scroll depth and cursor movement, period comparison, historical page snapshots, a purchase funnel, alerts and printable reports. The collector is 7.7 KB, cookieless, IP-free and never reads user content; cart, checkout and account pages are never measured. Requires WordPress 6+ and PHP 7.4–8.3.
+
+## Derechos
+
+© Abrandados | Brand Growth Company. Todos los derechos reservados. Repositorio privado.
