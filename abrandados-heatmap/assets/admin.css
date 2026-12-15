@@ -193,7 +193,7 @@ font-family:var(--f);color:var(--ink);display:flex;min-height:calc(100vh - 32px)
 .abhm-card.snap:hover,.abhm-card.chip:hover{transform:translate(-2px,-2px);box-shadow:var(--sh)}
 .abhm-empty{padding:48px 24px}
 /* mapa: fundido del calor y marcos */
-.abhm-wrap canvas{transition:opacity var(--d-med) var(--ease-io);animation:abhmFade var(--d-large) var(--ease-out) both}
+.abhm-wrap canvas{transition:opacity var(--d-med) var(--ease-io);animation:abhmFade var(--d-large) var(--ease-out) backwards}
 .abhm-view{transition:box-shadow var(--d-small) var(--ease-out)}
 .abhm-hlbox i{transition:background var(--d-small) var(--ease-io),outline-color var(--d-small) var(--ease-io)}
 /* ---- motion ---- */

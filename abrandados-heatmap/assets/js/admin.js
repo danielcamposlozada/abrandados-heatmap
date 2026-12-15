@@ -210,7 +210,8 @@
 	}
 	var LUT = null;
 	function drawHeat(cv, cells, W, H, type) {
-		cv.width = W; cv.height = H; var ctx = cv.getContext('2d'); ctx.clearRect(0, 0, W, H);
+		var K = Math.min(1, 12000 / H, Math.sqrt(36e6 / (W * H))), W0 = W, H0 = H; W = Math.round(W * K); H = Math.round(H * K);
+		cv.width = W; cv.height = H; cv.style.width = W0 + 'px'; cv.style.height = H0 + 'px'; var ctx = cv.getContext('2d'); ctx.clearRect(0, 0, W, H);
 		LUT = LUT || lut();
 		var max = 1; cells.forEach(function (x) { if (x[3] > max) { max = x[3]; } });
 		if (type === 3) {
@@ -219,9 +220,9 @@
 			for (var b = 0; b < 10; b++) { var idx = Math.min(255, Math.round(reach[b] / tot * 255)); ctx.fillStyle = 'rgba(' + LUT[idx * 4] + ',' + LUT[idx * 4 + 1] + ',' + LUT[idx * 4 + 2] + ',' + Math.min(.8, .55 * S.inten) + ')'; ctx.fillRect(0, H * b / 10, W, H / 10 + 1); }
 			return;
 		}
-		var off = d.createElement('canvas'); off.width = W; off.height = H; var o = off.getContext('2d'), r = Math.max(26, W * .035) * (type === 6 ? 1.2 : 1), k2 = type === 6 ? 1.1 : 1.6;
+		var off = d.createElement('canvas'); off.width = W; off.height = H; var o = off.getContext('2d'), r = Math.max(26 * K, W * .035) * (type === 6 ? 1.2 : 1), k2 = type === 6 ? 1.1 : 1.6;
 		cells.forEach(function (x) {
-			var cx = (x[1] + .5) / 100 * W, cy = (x[2] + .5) * 20, a = Math.min(1, (x[3] / max * k2 + .04) * S.inten);
+			var cx = (x[1] + .5) / 100 * W, cy = (x[2] + .5) * 20 * K, a = Math.min(1, (x[3] / max * k2 + .04) * S.inten);
 			var g = o.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, 'rgba(0,0,0,' + a + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); o.fillStyle = g; o.fillRect(cx - r, cy - r, r * 2, r * 2);
 		});
 		var im = o.getImageData(0, 0, W, H), px = im.data;
@@ -229,14 +230,15 @@
 		ctx.putImageData(im, 0, 0);
 	}
 	function drawDiff(cv, cur, prev, W, H) {
-		cv.width = W; cv.height = H; var ctx = cv.getContext('2d'); ctx.clearRect(0, 0, W, H);
+		var K = Math.min(1, 12000 / H, Math.sqrt(36e6 / (W * H))), W0 = W, H0 = H; W = Math.round(W * K); H = Math.round(H * K);
+		cv.width = W; cv.height = H; cv.style.width = W0 + 'px'; cv.style.height = H0 + 'px'; var ctx = cv.getContext('2d'); ctx.clearRect(0, 0, W, H);
 		var ta = cur.reduce(function (a, x) { return a + x[3]; }, 0) || 1, tb = prev.reduce(function (a, x) { return a + x[3]; }, 0) || 1, m = {};
 		cur.forEach(function (x) { m[x[1] + '_' + x[2]] = (m[x[1] + '_' + x[2]] || 0) + x[3] / ta; });
 		prev.forEach(function (x) { m[x[1] + '_' + x[2]] = (m[x[1] + '_' + x[2]] || 0) - x[3] / tb; });
 		var mx = 0; Object.keys(m).forEach(function (k) { mx = Math.max(mx, Math.abs(m[k])); }); mx = mx || 1;
-		var r = Math.max(26, W * .035);
+		var r = Math.max(26 * K, W * .035);
 		Object.keys(m).forEach(function (k) {
-			var p = k.split('_'), v = m[k], a = Math.min(.85, Math.abs(v) / mx * 1.4 * S.inten), cx = (+p[0] + .5) / 100 * W, cy = (+p[1] + .5) * 20;
+			var p = k.split('_'), v = m[k], a = Math.min(.85, Math.abs(v) / mx * 1.4 * S.inten), cx = (+p[0] + .5) / 100 * W, cy = (+p[1] + .5) * 20 * K;
 			if (a < .05) { return; }
 			var col = v > 0 ? '199,5,7' : '2,191,206', g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, 'rgba(' + col + ',' + a + ')'); g.addColorStop(1, 'rgba(' + col + ',0)'); ctx.fillStyle = g; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
 		});
@@ -250,7 +252,18 @@
 		wrap.appendChild(fr); wrap.appendChild(cv); wrap.appendChild(hl); host.innerHTML = ''; host.appendChild(wrap);
 		var pg = pageObj(), done = false;
 		function fit() { var doc = fr.contentDocument, H = Math.max(600, doc.documentElement.scrollHeight), sc = host.clientWidth / W; fr.style.height = H + 'px'; wrap.style.transform = 'scale(' + sc + ')'; host.style.height = (H * sc) + 'px'; return { fr: fr, doc: doc, W: W, H: H, sc: sc, wrap: wrap, cv: cv, hl: hl, host: host }; }
-		fr.onload = function () { if (done) { return; } done = true; var c = fit(); ready(c); w.setTimeout(function () { var h2 = fit(); if (Math.abs(h2.H - c.H) > 30) { ready(h2, true); } }, 1800); };
+		/* El alto de la página debe ser el que vio la gente: se fijan las unidades vh (si no, crecen al agrandar el iframe) y se cargan las imágenes diferidas. */
+		function freeze(doc) {
+			var vh = S.device === '1' ? 780 : 900;
+			function conv(v) { return v.replace(/(-?\d*\.?\d+)\s*[sld]?vh\b/g, function (m, n) { return (parseFloat(n) * vh / 100).toFixed(1) + 'px'; }); }
+			function walk(rs) { [].forEach.call(rs, function (r) { if (r.style) { for (var i = 0; i < r.style.length; i++) { var p = r.style[i], v = r.style.getPropertyValue(p); if (/vh\b/.test(v)) { r.style.setProperty(p, conv(v), r.style.getPropertyPriority(p)); } } } else if (r.cssRules) { walk(r.cssRules); } }); }
+			try { [].forEach.call(doc.styleSheets, function (ss) { try { walk(ss.cssRules); } catch (e) { /* hoja externa */ } }); [].forEach.call(doc.querySelectorAll('[style*="vh"]'), function (el) { el.setAttribute('style', conv(el.getAttribute('style'))); }); [].forEach.call(doc.querySelectorAll('img[loading=lazy]'), function (i) { i.loading = 'eager'; }); } catch (e) { /* sin acceso */ }
+		}
+		fr.onload = function () {
+			if (done) { return; } done = true; freeze(fr.contentDocument);
+			var last = 0, tries = 0;
+			(function settle() { var c = fit(); tries++; if (tries < 6 && Math.abs(c.H - last) > 8) { last = c.H; w.setTimeout(settle, 650); return; } ready(c); })();
+		};
 		if (S.snap !== 'live') { api('snap?id=' + S.snap).then(function (r) { fr.srcdoc = r.html || '<p>La captura no tiene contenido.</p>'; }).catch(function () { S.snap = 'live'; fr.src = frameUrl(pg); }); }
 		else if (A.demo) { fr.srcdoc = w.ABHM_DEMO.pageHtml(); } else { fr.src = frameUrl(pg); }
 	}
