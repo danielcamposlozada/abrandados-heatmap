@@ -59,10 +59,10 @@
 	var MIN_VIEWS = 100;
 	var THEMES = [['abrandados', 'Abrandados', 'Verde, tinta y sombra dura. El tema base.', ['#00241B', '#7EF861', '#F1F1EF']], ['electropc', 'ElectroPC', 'Violeta y azul, tipografía Tilt Neon.', ['#0F1629', '#B010E0', '#0064FF']], ['compumar', 'Compumar', 'Azul noche, azul eléctrico y rojo.', ['#091639', '#133FE1', '#D20C19']], ['compumax', 'Compumax', 'Negro y rojo, tipografía Saira.', ['#15151D', '#E10A14', '#0073AA']], ['multiplo', 'Múltiplo', 'Noche con cian y degradé de color.', ['#080B14', '#22D3EE', '#8B5CF6']], ['hardmaster', 'Hardmaster', 'Azul eléctrico, Barlow Condensed.', ['#0B1222', '#0064FF', '#3B82F6']], ['astrohard', 'Astrohard', 'Azul espacial, Chakra Petch.', ['#0B1222', '#2563EB', '#1976D2']]];
 	function applyTheme() { root.setAttribute('data-theme', (S.settings && S.settings.theme) || 'abrandados'); }
-	var S = { tab: 'summary', range: 'week', device: '', type: 1, page: '', snap: 'live', cmp: false, heat: true, inten: 1, q: '', kind: '', hl: '', sec: '', problems: false, data: null, prev: null, alerts: [], notes: [], settings: A.settings || {}, unseen: 0 };
+	var S = { tab: 'summary', range: 'week', device: '', type: 1, page: '', snap: 'live', cmp: false, heat: true, inten: 1, veil: .5, q: '', kind: '', hl: '', sec: '', problems: false, data: null, prev: null, alerts: [], notes: [], settings: A.settings || {}, unseen: 0 };
 
 	function saveState() {
-		var o = { tab: S.tab, range: S.range, device: S.device, type: S.type, page: S.page, snap: S.snap, cmp: S.cmp ? 1 : 0, inten: S.inten };
+		var o = { tab: S.tab, range: S.range, device: S.device, type: S.type, page: S.page, snap: S.snap, cmp: S.cmp ? 1 : 0, inten: S.inten, veil: S.veil };
 		try { w.localStorage.setItem('abhm_view', JSON.stringify(o)); } catch (e) { /* sin storage */ }
 		var h = Object.keys(o).map(function (k) { return k + '=' + encodeURIComponent(o[k]); }).join('&');
 		try { w.history.replaceState(null, '', '#' + h); } catch (e) { w.location.hash = h; }
@@ -77,7 +77,7 @@
 		if (o.type && /^[1-6]$/.test(String(o.type))) { S.type = +o.type; }
 		if (o.page && /^[a-f0-9]{32}$/.test(o.page)) { S.page = o.page; }
 		if (o.snap) { S.snap = o.snap === 'live' ? 'live' : String(+o.snap || 'live'); }
-		S.cmp = String(o.cmp) === '1'; if (o.inten) { S.inten = Math.max(.4, Math.min(2, +o.inten || 1)); }
+		S.cmp = String(o.cmp) === '1'; if (o.inten) { S.inten = Math.max(.4, Math.min(2, +o.inten || 1)); } if (o.veil !== undefined && o.veil !== '') { S.veil = Math.max(0, Math.min(.85, +o.veil)); }
 	}
 
 	/* ---------- Utilidades ---------- */
@@ -248,8 +248,8 @@
 		host.classList.toggle('phone', S.device === '1');
 		var wrap = d.createElement('div'); wrap.className = 'abhm-wrap'; wrap.style.width = W + 'px';
 		var fr = d.createElement('iframe'); fr.style.width = W + 'px'; fr.style.height = '900px'; fr.setAttribute('tabindex', '-1');
-		var cv = d.createElement('canvas'), hl = d.createElement('div'); hl.className = 'abhm-hlbox';
-		wrap.appendChild(fr); wrap.appendChild(cv); wrap.appendChild(hl); host.innerHTML = ''; host.appendChild(wrap);
+		var cv = d.createElement('canvas'), hl = d.createElement('div'), vl = d.createElement('div'); hl.className = 'abhm-hlbox'; vl.className = 'abhm-veil'; vl.style.opacity = (S.tab === 'map' && S.heat) ? S.veil : 0;
+		wrap.appendChild(fr); wrap.appendChild(vl); wrap.appendChild(cv); wrap.appendChild(hl); host.innerHTML = ''; host.appendChild(wrap);
 		var pg = pageObj(), done = false;
 		function fit() { var doc = fr.contentDocument, H = Math.max(600, doc.documentElement.scrollHeight), sc = host.clientWidth / W; fr.style.height = H + 'px'; wrap.style.transform = 'scale(' + sc + ')'; host.style.height = (H * sc) + 'px'; return { fr: fr, doc: doc, W: W, H: H, sc: sc, wrap: wrap, cv: cv, hl: hl, host: host }; }
 		/* El alto de la página debe ser el que vio la gente: se fijan las unidades vh (si no, crecen al agrandar el iframe) y se cargan las imágenes diferidas. */
@@ -375,7 +375,8 @@
 				'<div class="abhm-tools">' + seg(LAYERS, S.type, 'type', 'wide') +
 				'<label class="chk' + (canCmp ? '' : ' off') + '"><input type="checkbox" data-cmp ' + (S.cmp && canCmp ? 'checked' : '') + (canCmp ? '' : ' disabled') + '> Comparar con el período anterior</label>' +
 				'<label class="chk"><input type="checkbox" data-heat ' + (S.heat ? 'checked' : '') + '> Mapa visible</label>' +
-				'<label class="chk">Intensidad <input type="range" min="0.4" max="2" step="0.1" value="' + S.inten + '" data-inten></label></div>' +
+				'<label class="chk">Intensidad <input type="range" min="0.4" max="2" step="0.1" value="' + S.inten + '" data-inten></label>' +
+				'<label class="chk">Velo oscuro <input type="range" min="0" max="0.85" step="0.05" value="' + S.veil + '" data-veil aria-label="Velo oscuro sobre la página"></label></div>' +
 				'<div class="abhm-stage"><div class="abhm-view" id="abhm-view"></div><div><div class="abhm-card abhm-legend"><h2>Escala</h2>' + (S.cmp && canCmp ? '<div class="grad dv"></div><div class="lb"><span>Menos clics que antes</span><span>Más clics que antes</span></div><p>Compara la participación de cada zona sobre el total de clics, así importa la proporción y no el volumen de visitas.</p>' : '<div class="grad"></div><div class="lb"><span>Frío</span><span>Tibio</span><span>Caliente</span></div><p>Escala fija en todas las tiendas: de azul (poca interacción) a rojo (máxima).</p>') + '<p><b>Pasá el cursor por el mapa</b> para ver qué elemento es, cuánta gente lo usa y una sugerencia.</p></div><div class="abhm-card"><h2>Lectura</h2><div id="abhm-ins"></div></div></div></div>';
 		},
 		after: function () {
@@ -671,10 +672,11 @@
 		else if (a.epage !== undefined) { S.epage = t.value; render(); }
 		else if (a.snap !== undefined) { S.snap = t.value; render(); }
 		else if (a.cmp !== undefined) { S.cmp = t.checked; render(); }
-		else if (a.heat !== undefined) { S.heat = t.checked; var cv = d.querySelector('.abhm-wrap canvas'); if (cv) { cv.style.opacity = S.heat ? '' : '0'; } }
+		else if (a.heat !== undefined) { S.heat = t.checked; var cv = d.querySelector('.abhm-wrap canvas'); if (cv) { cv.style.opacity = S.heat ? '' : '0'; } var vv = d.querySelector('.abhm-veil'); if (vv) { vv.style.opacity = S.heat ? S.veil : 0; } }
 		else if (a.problems !== undefined) { S.problems = t.checked; var tb = d.getElementById('abhm-eltable'); if (tb) { tb.innerHTML = elTable(); } }
 		else if (a.num) { var p = {}; p[a.num] = +t.value; save(p); }
 	});
+	root.addEventListener('input', function (e) { if (e.target.dataset && e.target.dataset.veil !== undefined) { S.veil = +e.target.value; var vv = d.querySelector('.abhm-veil'); if (vv) { vv.style.opacity = S.heat ? S.veil : 0; } saveState(); } });
 	root.addEventListener('change', function (e) { if (e.target.dataset && e.target.dataset.inten !== undefined) { S.inten = +e.target.value; render(); } });
 	root.addEventListener('input', function (e) {
 		var t = e.target, a = t.dataset; if (!a) { return; }

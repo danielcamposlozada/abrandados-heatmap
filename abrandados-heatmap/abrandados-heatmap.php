@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Abrandados Heatmap
  * Description: Mapas de calor, capturas y KPIs de diseño para tiendas WordPress/WooCommerce. Producto de Abrandados.
- * Version: 0.4.1
+ * Version: 0.4.2
  * Requires PHP: 7.4
  * Author: Abrandados | Brand Growth Company
  * Text Domain: abrandados-heatmap
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ABHM_VERSION', '0.4.1' );
+define( 'ABHM_VERSION', '0.4.2' );
 define( 'ABHM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ABHM_URL', plugin_dir_url( __FILE__ ) );
 
