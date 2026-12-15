@@ -91,7 +91,7 @@
 	}
 	function qs(extra) { return 'range=' + S.range + '&device=' + S.device + (extra || ''); }
 	function seg(items, cur, attr, cls2) {
-		return '<div class="abhm-seg ' + (cls2 || '') + '">' + items.map(function (i) { return '<button data-' + attr + '="' + i[0] + '" class="' + (String(cur) === String(i[0]) ? 'on' : '') + '">' + i[1] + '</button>'; }).join('') + '</div>';
+		return '<div class="abhm-seg ' + (cls2 || '') + '">' + items.map(function (i) { return '<button type="button" data-' + attr + '="' + i[0] + '" aria-pressed="' + (String(cur) === String(i[0])) + '" class="' + (String(cur) === String(i[0]) ? 'on' : '') + '">' + i[1] + '</button>'; }).join('') + '</div>';
 	}
 	function delta(a, b, invert) {
 		if (!b) { return ''; }
@@ -103,19 +103,38 @@
 		if (!arr || arr.length < 2) { return ''; }
 		var mx = Math.max.apply(null, arr), mn = Math.min.apply(null, arr), W = 120, H = 30, rg = (mx - mn) || 1;
 		var pts = arr.map(function (v, i) { return (i / (arr.length - 1) * W).toFixed(1) + ',' + (H - 3 - (v - mn) / rg * (H - 6)).toFixed(1); }).join(' ');
-		return '<svg class="sp" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><polyline points="' + pts + '" fill="none" stroke="' + (color || '#090C08') + '" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+		return '<svg class="sp" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><polyline class="dr" pathLength="1" points="' + pts + '" fill="none" stroke="' + (color || '#090C08') + '" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 	}
 	function pageKind(p) { return p === '/' ? 'home' : (/\/(producto|product)\//.test(p) ? 'producto' : (/\/(categoria|categorias|category|tienda|componentes|pc-)/.test(p) ? 'categoria' : 'otra')); }
 	function skel() { return '<div class="abhm-sk"><i></i><i></i><i></i><i></i></div><div class="abhm-sk big"><i></i></div>'; }
 	function pageObj() { var p = S.data && S.data.pages ? S.data.pages.filter(function (x) { return x.key === S.page; })[0] : null; return p || {}; }
 
 	/* ---------- Estructura ---------- */
+	var IC = { summary: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>', map: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>', sections: '<path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/>', elements: '<path d="M5 3l14 7-6 2-2 6z"/>', funnel: '<path d="M3 4h18l-7 8v7l-4 2v-9z"/>', captures: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', report: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>', alerts: '<path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/>', settings: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>' };
+	var GROUPS = [['Análisis', ['summary', 'map', 'sections', 'elements', 'funnel']], ['Historial', ['captures', 'report', 'alerts']], ['Sistema', ['settings']]];
+	function navHtml() {
+		var by = {}; TABS.forEach(function (t) { by[t[0]] = t[1]; });
+		return GROUPS.map(function (g) {
+			return '<div class="grp">' + g[0] + '</div>' + g[1].map(function (k) {
+				var badge = k === 'alerts' && S.unseen ? '<span class="bdg">' + S.unseen + '</span>' : '';
+				return '<button type="button" title="' + by[k] + '" data-tab="' + k + '" class="' + (S.tab === k ? 'on' : '') + '"' + (S.tab === k ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + '</svg><span>' + by[k] + '</span>' + badge + '</button>';
+			}).join('');
+		}).join('');
+	}
 	function shell(title, kick) {
-		var badge = S.unseen ? '<span class="bdg">' + S.unseen + '</span>' : '';
-		root.innerHTML = '<aside class="abhm-side"><div class="abhm-logo">' + LOGO + '</div><div class="abhm-prod">Heatmap</div><nav class="abhm-nav">' +
-			TABS.map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '">' + t[1] + (t[0] === 'alerts' ? badge : '') + '</button>'; }).join('') +
-			'</nav><div class="abhm-grow"></div><div class="abhm-status"><span class="abhm-dot ' + (S.settings.enabled && !S.settings.killed ? 'on' : '') + '"></span>' + (S.settings.killed ? 'Apagado (wp-config)' : (S.settings.enabled ? 'Midiendo' : 'En pausa')) + '</div><div class="abhm-tag">Creamos marcas que se instalan y crecen.</div></aside>' +
-			'<main class="abhm-main"><div class="abhm-top"><div><span class="abhm-kick">' + kick + '</span><h1>' + title + '</h1></div><div class="abhm-bar abhm-filters" style="margin:0">' + (NOFILTER[S.tab] ? '' : seg(RANGES, S.range, 'range') + seg(DEV, S.device, 'device')) + '</div></div><div id="abhm-body">' + skel() + '</div></main>';
+		root.innerHTML = '<aside class="abhm-side"><div class="abhm-logo">' + LOGO + '</div><div class="abhm-prod">Heatmap</div><nav class="abhm-nav" aria-label="Secciones del panel">' + navHtml() +
+			'</nav><div class="abhm-grow"></div><div class="abhm-status"><span class="abhm-dot ' + (S.settings.enabled && !S.settings.killed ? 'on' : '') + '"></span><span>' + (S.settings.killed ? 'Apagado (wp-config)' : (S.settings.enabled ? 'Midiendo' : 'En pausa')) + '</span></div><div class="abhm-tag">Creamos marcas que se instalan y crecen.</div></aside>' +
+			'<main class="abhm-main"><header class="abhm-top"><div><span class="abhm-kick">' + kick + '</span><h1>' + title + '</h1></div><div class="abhm-filters">' + (NOFILTER[S.tab] ? '' : seg(RANGES, S.range, 'range') + seg(DEV, S.device, 'device')) + '</div></header><div id="abhm-body">' + skel() + '</div></main>';
+	}
+	var REDUCED = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	function animate(body) {
+		if (REDUCED) { return; }
+		[].forEach.call(body.querySelectorAll('.abhm-kpi .v'), function (el) {
+			var raw = el.textContent.trim(), m = /^([\d.]+)(%?)$/.exec(raw); if (!m) { return; }
+			var to = parseInt(m[1].replace(/\./g, ''), 10), t0 = null; if (!isFinite(to) || to < 10) { return; }
+			function step(t) { if (t0 === null) { t0 = t; } var k = Math.min(1, (t - t0) / 650), e = 1 - Math.pow(1 - k, 3); el.textContent = num(Math.round(to * e)) + m[2]; if (k < 1) { w.requestAnimationFrame(step); } else { el.textContent = raw; } }
+			w.requestAnimationFrame(step);
+		});
 	}
 	var VIEWS = {};
 	function render() {
@@ -123,7 +142,7 @@
 		var v = VIEWS[S.tab] || VIEWS.summary;
 		shell(v.title, v.kick);
 		var body = d.getElementById('abhm-body');
-		Promise.resolve(v.load ? v.load() : null).then(function (x) { body.innerHTML = v.html(x); if (v.after) { v.after(x); } }).catch(function (err) {
+		Promise.resolve(v.load ? v.load() : null).then(function (x) { body.innerHTML = v.html(x); body.className = 'abhm-in'; animate(body); if (v.after) { v.after(x); } }).catch(function (err) {
 			body.innerHTML = '<div class="abhm-card"><h2>No se pudieron cargar los datos</h2><p>' + esc(err && err.message ? err.message : err) + '</p><p>Recargá la página. Si sigue igual, avisale a Abrandados.</p></div>';
 		});
 	}
@@ -143,7 +162,7 @@
 	function chart(series, notes) {
 		if (!series || series.length < 2) { return '<div class="abhm-empty">Todavía no hay suficientes datos para ver la tendencia.</div>'; }
 		var W = 760, H = 170, P = 8, mx = Math.max.apply(null, series.map(function (s) { return Math.max(s.views, s.clicks); }).concat([1]));
-		function line(f, col) { return '<polyline fill="none" stroke="' + col + '" stroke-width="2.2" stroke-linejoin="round" points="' + series.map(function (s, i) { return (P + i / (series.length - 1) * (W - 2 * P)).toFixed(1) + ',' + (H - 18 - s[f] / mx * (H - 34)).toFixed(1); }).join(' ') + '"/>'; }
+		function line(f, col) { return '<polyline class="dr" pathLength="1" fill="none" stroke="' + col + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="' + series.map(function (s, i) { return (P + i / (series.length - 1) * (W - 2 * P)).toFixed(1) + ',' + (H - 18 - s[f] / mx * (H - 34)).toFixed(1); }).join(' ') + '"/>'; }
 		var marks = (notes || []).map(function (n) { return '<g><title>' + esc(dateTxt(n.ts) + ' · ' + n.text) + '</title><line x1="X" x2="X" y1="6" y2="' + (H - 18) + '" stroke="#C70507" stroke-dasharray="3 3"/><circle cx="X" cy="' + (H - 10) + '" r="4.5" fill="#C70507"/></g>'; });
 		var first = series[0].ts || 0, last = series[series.length - 1].ts || 0;
 		marks = (notes || []).map(function (n, i) {
@@ -336,8 +355,8 @@
 			S.snaps = snaps || [];
 			var ver = '<select data-snap><option value="live"' + (S.snap === 'live' ? ' selected' : '') + '>Página actual (en vivo)</option>' + S.snaps.map(function (x) { return '<option value="' + x.id + '"' + (String(S.snap) === String(x.id) ? ' selected' : '') + '>Captura ' + dateTxt(x.ts) + '</option>'; }).join('') + '</select>';
 			var canCmp = S.type !== 3;
-			return '<div class="abhm-bar"><input type="search" class="abhm-q" data-pq placeholder="Buscar página…" value="' + esc(S.pq || '') + '"><select data-page>' + pageOpts() + '</select>' + ver + '</div>' +
-				'<div class="abhm-bar">' + seg(LAYERS, S.type, 'type', 'wide') +
+			return '<div class="abhm-tools"><input type="search" class="abhm-q" aria-label="Buscar" data-pq placeholder="Buscar página…" value="' + esc(S.pq || '') + '"><select data-page>' + pageOpts() + '</select>' + ver + '</div>' +
+				'<div class="abhm-tools">' + seg(LAYERS, S.type, 'type', 'wide') +
 				'<label class="chk' + (canCmp ? '' : ' off') + '"><input type="checkbox" data-cmp ' + (S.cmp && canCmp ? 'checked' : '') + (canCmp ? '' : ' disabled') + '> Comparar con el período anterior</label>' +
 				'<label class="chk"><input type="checkbox" data-heat ' + (S.heat ? 'checked' : '') + '> Mapa visible</label>' +
 				'<label class="chk">Intensidad <input type="range" min="0.4" max="2" step="0.1" value="' + S.inten + '" data-inten></label></div>' +
@@ -349,7 +368,7 @@
 				var q1 = api('data?' + qs('&page=' + S.page)), q2 = S.cmp && S.type !== 3 ? api('data?' + qs('&page=' + S.page + '&offset=1')) : Promise.resolve(null);
 				Promise.all([q1, q2]).then(function (r) {
 					var all = r[0].cells || [], prevAll = r[1] ? (r[1].cells || []) : null;
-					c.cv.style.display = S.heat ? '' : 'none';
+					c.cv.style.opacity = S.heat ? '' : '0';
 					if (prevAll && S.cmp) { drawDiff(c.cv, all.filter(function (x) { return x[0] === S.type; }), prevAll.filter(function (x) { return x[0] === S.type; }), c.W, c.H); }
 					else { drawHeat(c.cv, all.filter(function (x) { return x[0] === S.type; }), c.W, c.H, S.type); }
 					initTip(c, all, prevAll); drawHl(c, S.hl);
@@ -444,9 +463,9 @@
 	function secCard(m, mobile) {
 		var lab = { ok: 'Bien', warn: 'Atención', bad: 'Revisar' }[m.label];
 		var mt = [['Lo ve', m.seen === null ? 's/d' : m.seen + '%'], ['Atención', m.dwell === null ? 's/d' : secs(m.dwell)], ['Clics', m.low && !m.clicks ? 's/d' : Math.round(m.share * 100) + '%'], ['Densidad', m.dens ? m.dens.toFixed(1).replace('.', ',') + '×' : '—'], ['En vano', num(m.rage)], ['Muertos', num(m.dead)]];
-		return '<div class="abhm-sec" data-si="' + m.i + '"><div class="sh"><span class="n">' + (m.i + 1) + '</span><div class="mn"><h3>' + esc(m.name) + '</h3><code>' + esc(m.key.slice(-52)) + '</code></div><span class="pill ' + m.label + '">' + lab + ' · ' + m.score + '</span></div>' +
+		return '<div class="abhm-sec" data-si="' + m.i + '"><div class="sh"><span class="n">' + (m.i + 1) + '</span><div class="mn"><h3>' + esc(m.name) + '</h3><code>' + esc(m.key.slice(-52)) + '</code></div><div class="score"><span class="rg ' + m.label + '" style="--p:' + m.score + '" role="img" aria-label="Puntaje ' + m.score + ' de 100"><b>' + m.score + '</b></span><span class="pill ' + m.label + '">' + lab + '</span></div></div>' +
 			'<div class="mt">' + mt.map(function (x) { return '<span><em>' + x[0] + '</em><b>' + x[1] + '</b></span>'; }).join('') + '</div>' +
-			'<ul class="fb">' + m.fb.map(function (f) { return '<li class="' + f[0] + '">' + esc(f[1]) + '</li>'; }).join('') + '</ul><button class="abhm-btn sm" data-comp="' + m.i + '">Ver componentes</button><div class="comp" id="comp-' + m.i + '"></div></div>';
+			'<ul class="fb">' + m.fb.map(function (f) { return '<li class="' + f[0] + '">' + esc(f[1]) + '</li>'; }).join('') + '</ul><button type="button" class="abhm-btn sm" data-comp="' + m.i + '">Ver componentes</button><div class="comp" id="comp-' + m.i + '"></div></div>';
 	}
 	function compsHtml(m, elems, pv, mobile) {
 		var el = m.el, groups = {}, win = el.ownerDocument.defaultView;
@@ -467,12 +486,12 @@
 		}).join('') + '</table>';
 	}
 	VIEWS.sections = {
-		title: 'Secciones y componentes', kick: 'Feedback por bloque de la página',
+		title: 'Secciones', kick: 'Feedback por sección y componente',
 		load: function () { return api('data?' + qs()).then(function (res) { if (!res || !res.pages) { throw new Error((res && res.message) || 'La API no devolvió datos'); } S.data = res; if (!S.page && res.pages.length) { S.page = res.pages[0].key; } return api('snaps?page=' + S.page).catch(function () { return []; }); }); },
 		html: function (snaps) {
 			S.snaps = snaps || [];
 			var ver = '<select data-snap><option value="live"' + (S.snap === 'live' ? ' selected' : '') + '>Página actual (en vivo)</option>' + S.snaps.map(function (x) { return '<option value="' + x.id + '"' + (String(S.snap) === String(x.id) ? ' selected' : '') + '>Captura ' + dateTxt(x.ts) + '</option>'; }).join('') + '</select>';
-			return '<div class="abhm-bar"><input type="search" class="abhm-q" data-pq placeholder="Buscar página…" value="' + esc(S.pq || '') + '"><select data-page>' + pageOpts() + '</select>' + ver + '</div><div id="abhm-secnote"></div><div class="abhm-secs"><div class="abhm-minicol"><div class="abhm-view mini" id="abhm-view"></div><p class="mut">Pasá el cursor por una sección para verla en la página.</p></div><div id="abhm-seclist"><div class="abhm-sk"><i></i><i></i><i></i></div></div></div>';
+			return '<div class="abhm-tools"><input type="search" class="abhm-q" aria-label="Buscar" data-pq placeholder="Buscar página…" value="' + esc(S.pq || '') + '"><select data-page>' + pageOpts() + '</select>' + ver + '</div><div id="abhm-secnote"></div><div class="abhm-secs"><div class="abhm-minicol"><div class="abhm-view mini" id="abhm-view"></div><p class="mut">Pasá el cursor por una sección para verla en la página.</p></div><div id="abhm-seclist"><div class="abhm-sk"><i></i><i></i><i></i></div></div></div>';
 		},
 		after: function () {
 			var host = d.getElementById('abhm-view'); if (!host) { return; }
@@ -499,7 +518,7 @@
 		load: function () { return Promise.all([api('data?' + qs()), api('elements?' + qs(S.epage ? '&page=' + S.epage : ''))]).then(function (r) { S.data = r[0]; return r[1]; }); },
 		html: function (r) {
 			S.el = r; var pgs = (S.data.pages || []);
-			return '<div class="abhm-bar"><input type="search" class="abhm-q" data-eq placeholder="Buscar elemento o clase…" value="' + esc(S.eq || '') + '"><select data-epage><option value="">Todas las páginas</option>' + pgs.map(function (x) { return '<option value="' + x.key + '"' + (S.epage === x.key ? ' selected' : '') + '>' + esc(x.path) + '</option>'; }).join('') + '</select><label class="chk"><input type="checkbox" data-problems ' + (S.problems ? 'checked' : '') + '> Solo con problemas (en vano o muertos)</label></div><div class="abhm-card"><div id="abhm-eltable">' + elTable() + '</div></div>';
+			return '<div class="abhm-tools"><input type="search" class="abhm-q" aria-label="Buscar" data-eq placeholder="Buscar elemento o clase…" value="' + esc(S.eq || '') + '"><select data-epage><option value="">Todas las páginas</option>' + pgs.map(function (x) { return '<option value="' + x.key + '"' + (S.epage === x.key ? ' selected' : '') + '>' + esc(x.path) + '</option>'; }).join('') + '</select><label class="chk"><input type="checkbox" data-problems ' + (S.problems ? 'checked' : '') + '> Solo con problemas (en vano o muertos)</label></div><div class="abhm-card"><div id="abhm-eltable">' + elTable() + '</div></div>';
 		}
 	};
 	function elTable() {
@@ -537,7 +556,7 @@
 			S.snaps = snaps || []; var now = Date.now() / 1000;
 			var chips = AGES.map(function (a) { var s = S.snaps.filter(function (x) { return x.ts <= now - a[1]; })[0]; return '<div class="abhm-card chip"><b>' + a[0] + '</b>' + (s ? '<span>' + dateTxt(s.ts) + '</span><button class="abhm-btn sm" data-snapview="' + s.id + '">Ver con su mapa</button>' : '<span class="mut">Todavía no hay una captura de esa época.</span>') + '</div>'; }).join('');
 			var grid = S.snaps.length ? S.snaps.map(function (x) { return '<div class="abhm-card snap"><div class="thumb" data-thumb="' + x.id + '"><span class="mut">Cargando…</span></div><div class="sb"><b>' + dateTxt(x.ts) + '</b><span class="mut">' + Math.round(x.bytes / 1024) + ' KB</span></div><button class="abhm-btn sm" data-snapview="' + x.id + '">Ver con mapa</button></div>'; }).join('') : '<div class="abhm-empty">Todavía no hay capturas de esta página. Se guardan solas una vez por día, o podés tomar una ahora.</div>';
-			return '<div class="abhm-bar"><input type="search" class="abhm-q" data-pq placeholder="Buscar página…" value="' + esc(S.pq || '') + '"><select data-page>' + pageOpts() + '</select><button class="abhm-btn g" data-capture>Capturar ahora</button><span id="abhm-capmsg" class="mut"></span></div><div class="abhm-chips">' + chips + '</div><h2 class="h2s">Historial (' + S.snaps.length + ')</h2><div class="abhm-snaps">' + grid + '</div><p class="mut">Las capturas guardan el HTML público de la página, como lo ve cualquier visitante (sin scripts ni datos de personas). Los cambios de diseño quedan registrados y podés ver el mapa de calor sobre cada versión.</p>';
+			return '<div class="abhm-tools"><input type="search" class="abhm-q" aria-label="Buscar" data-pq placeholder="Buscar página…" value="' + esc(S.pq || '') + '"><select data-page>' + pageOpts() + '</select><button class="abhm-btn g" data-capture>Capturar ahora</button><span id="abhm-capmsg" class="mut"></span></div><div class="abhm-chips">' + chips + '</div><h2 class="h2s">Historial (' + S.snaps.length + ')</h2><div class="abhm-snaps">' + grid + '</div><p class="mut">Las capturas guardan el HTML público de la página, como lo ve cualquier visitante (sin scripts ni datos de personas). Los cambios de diseño quedan registrados y podés ver el mapa de calor sobre cada versión.</p>';
 		},
 		after: function () {
 			var th = [].slice.call(d.querySelectorAll('[data-thumb]'));
@@ -632,7 +651,7 @@
 		else if (a.epage !== undefined) { S.epage = t.value; render(); }
 		else if (a.snap !== undefined) { S.snap = t.value; render(); }
 		else if (a.cmp !== undefined) { S.cmp = t.checked; render(); }
-		else if (a.heat !== undefined) { S.heat = t.checked; var cv = d.querySelector('.abhm-wrap canvas'); if (cv) { cv.style.display = S.heat ? '' : 'none'; } }
+		else if (a.heat !== undefined) { S.heat = t.checked; var cv = d.querySelector('.abhm-wrap canvas'); if (cv) { cv.style.opacity = S.heat ? '' : '0'; } }
 		else if (a.problems !== undefined) { S.problems = t.checked; var tb = d.getElementById('abhm-eltable'); if (tb) { tb.innerHTML = elTable(); } }
 		else if (a.num) { var p = {}; p[a.num] = +t.value; save(p); }
 	});
