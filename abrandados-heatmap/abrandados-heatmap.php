@@ -30,8 +30,7 @@ add_action( 'plugins_loaded', function () {
 	ABHM_Collector::init();
 	ABHM_Rest::init();
 	ABHM_Aggregator::init();
-	if ( is_admin() ) {
-		require_once ABHM_DIR . 'admin/class-abhm-admin.php';
-		ABHM_Admin::init();
-	}
+	// La clase se carga siempre: las rutas REST del panel no corren en contexto admin.
+	require_once ABHM_DIR . 'admin/class-abhm-admin.php';
+	ABHM_Admin::init();
 } );

@@ -9,9 +9,11 @@ class ABHM_Admin {
 	const RANGES = array( 'hour' => 3600, 'day' => 86400, 'week' => 604800, 'month' => 2592000, 'semester' => 15724800, 'year' => 31536000 );
 
 	public static function init(): void {
-		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
-		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'rest_api_init', array( __CLASS__, 'routes' ) );
+		if ( is_admin() ) {
+			add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
+			add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
+		}
 	}
 
 	public static function menu(): void {

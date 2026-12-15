@@ -123,8 +123,11 @@
 	function render() {
 		if (S.tab === 'settings') { shell(viewSettings(), 'Ajustes', 'Configuración'); return; }
 		api(q()).then(function (res) {
+			if (!res || !res.pages) { throw new Error((res && res.message) || 'La API no devolvió datos'); }
 			S.data = res;
 			if (S.tab === 'summary') { shell(viewSummary(), 'Resumen', 'Visión general'); } else { shell(viewMap(), 'Mapas de calor', 'Dónde hace clic la gente'); mountFrame(); }
+		}).catch(function (err) {
+			shell('<div class="abhm-card"><h2>No se pudieron cargar los datos</h2><p>' + esc(err.message || err) + '</p><p>Recargá la página. Si sigue igual, avisale a Abrandados.</p></div>', 'Abrandados Heatmap', 'Error');
 		});
 	}
 	function save(p) { return api('settings', { method: 'POST', body: JSON.stringify(p) }).then(function (s) { S.settings = s; render(); }); }
