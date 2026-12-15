@@ -1,0 +1,35 @@
+/* Abrandados Heatmap · temas de marca.
+   Cada tienda tiene el suyo (colores y tipografías tomados de su propio sitio). El tema "abrandados" es el de base (admin.css).
+   Para ajustar una marca editá solo su bloque. La escala del mapa de calor NO cambia con el tema: el color debe significar lo mismo en todas las tiendas. */
+.abhm[data-theme="abrandados"],.abhm-tt[data-theme="abrandados"]{--ink:#090C08;--forest:#00241B;--paper:#F1F1EF;--green:#7EF861;--on-acc:#090C08;--acc-lt:#7EF861;--cyan:#02BFCE;--red:#C70507;--slate:#2B5166;--muted:#565B55;--line:#090C08;--soft:#C4C6BF;--alt:#E7E7E2;--r:12px;--sh:3px 3px 0 #090C08;--sh-h:5px 5px 0 #090C08;--f:'Geist','Inter',system-ui,sans-serif;--fh:'Geist','Inter',system-ui,sans-serif;--fw:700;--side-text:#AFC4BA;--side-mute:#6f877c}
+.abhm[data-theme="electropc"],.abhm-tt[data-theme="electropc"]{--ink:#0F172A;--forest:#0F1629;--paper:#F8FAFC;--green:#B010E0;--on-acc:#FFFFFF;--acc-lt:#E580FF;--cyan:#0064FF;--red:#C70507;--slate:#334155;--muted:#475569;--line:#CBD5E1;--soft:#E2E8F0;--alt:#EEF2F7;--r:14px;--sh:0 6px 20px rgba(15,23,42,.08);--sh-h:0 10px 28px rgba(15,23,42,.14);--f:'Inter',system-ui,sans-serif;--fh:'Tilt Neon','Inter',sans-serif;--fw:400;--side-text:#AEB8D4;--side-mute:#7C88AB}
+.abhm[data-theme="compumar"],.abhm-tt[data-theme="compumar"]{--ink:#091639;--forest:#091639;--paper:#F4F6FB;--green:#133FE1;--on-acc:#FFFFFF;--acc-lt:#6EA8FF;--cyan:#4D7AFF;--red:#D20C19;--slate:#4A5274;--muted:#4A5274;--line:#C4C8DE;--soft:#D9DCEB;--alt:#E8EBF5;--r:12px;--sh:0 6px 20px rgba(9,22,57,.08);--sh-h:0 10px 28px rgba(9,22,57,.15);--f:'Inter',system-ui,sans-serif;--fh:'Sora','Inter',sans-serif;--fw:700;--side-text:#B4BBDA;--side-mute:#7F88B0}
+.abhm[data-theme="compumax"],.abhm-tt[data-theme="compumax"]{--ink:#15151D;--forest:#15151D;--paper:#F2F3F5;--green:#E10A14;--on-acc:#FFFFFF;--acc-lt:#FF5A62;--cyan:#0073AA;--red:#E10A14;--slate:#55555F;--muted:#55555F;--line:#D5D8DF;--soft:#E1E3E8;--alt:#EEF0F3;--r:10px;--sh:0 8px 28px rgba(21,21,29,.07);--sh-h:0 12px 32px rgba(21,21,29,.14);--f:'Figtree',system-ui,sans-serif;--fh:'Saira','Figtree',sans-serif;--fw:700;--side-text:#B4B4C0;--side-mute:#80808E}
+.abhm[data-theme="multiplo"],.abhm-tt[data-theme="multiplo"]{--ink:#0F1E2E;--forest:#080B14;--paper:#F5F7FB;--green:#22D3EE;--on-acc:#06141C;--acc-lt:#22D3EE;--cyan:#8B5CF6;--red:#C70507;--slate:#4B5568;--muted:#4B5568;--line:#CBD3E1;--soft:#E2E7F0;--alt:#F1F4F9;--r:14px;--sh:0 8px 24px rgba(8,11,20,.08);--sh-h:0 14px 34px rgba(8,11,20,.16);--f:'Inter',system-ui,sans-serif;--fh:'Montserrat','Inter',sans-serif;--fw:800;--side-text:#A9B3C8;--side-mute:#6F7B94}
+.abhm[data-theme="hardmaster"],.abhm-tt[data-theme="hardmaster"]{--ink:#0F172A;--forest:#0B1222;--paper:#F8FAFC;--green:#0064FF;--on-acc:#FFFFFF;--acc-lt:#7FB0FF;--cyan:#3B82F6;--red:#C70507;--slate:#475569;--muted:#475569;--line:#CBD5E1;--soft:#E2E8F0;--alt:#EEF2F7;--r:16px;--sh:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.06);--sh-h:0 10px 28px rgba(16,24,40,.14);--f:'DM Sans',system-ui,sans-serif;--fh:'Barlow Condensed','DM Sans',sans-serif;--fw:800;--side-text:#A8B6CF;--side-mute:#74839F}
+.abhm[data-theme="astrohard"],.abhm-tt[data-theme="astrohard"]{--ink:#0F172A;--forest:#0B1222;--paper:#F8FAFC;--green:#2563EB;--on-acc:#FFFFFF;--acc-lt:#7FB0FF;--cyan:#1976D2;--red:#C70507;--slate:#475569;--muted:#475569;--line:#CBD5E1;--soft:#E2E8F0;--alt:#EEF2F7;--r:8px;--sh:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.06);--sh-h:0 10px 28px rgba(16,24,40,.14);--f:'Manrope',system-ui,sans-serif;--fh:'Chakra Petch','Manrope',sans-serif;--fw:700;--side-text:#A8B6CF;--side-mute:#74839F}
+
+/* bordes más finos y sombras suaves en las marcas (el tema Abrandados conserva sombra dura) */
+.abhm[data-theme]:not([data-theme="abrandados"]) .abhm-card,.abhm[data-theme]:not([data-theme="abrandados"]) .abhm-kpi,.abhm[data-theme]:not([data-theme="abrandados"]) .abhm-sec{border-width:1px}
+.abhm[data-theme]:not([data-theme="abrandados"]) .abhm-card{box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.abhm[data-theme]:not([data-theme="abrandados"]) .abhm-kpi.first{border-color:var(--forest)}
+.abhm[data-theme="electropc"] h1,.abhm[data-theme="electropc"] .abhm-kpi .v{letter-spacing:0}
+.abhm[data-theme="hardmaster"] h1,.abhm[data-theme="hardmaster"] .abhm-card h2,.abhm[data-theme="hardmaster"] .abhm-kpi .v{letter-spacing:0;text-transform:uppercase}
+.abhm[data-theme="astrohard"] h1,.abhm[data-theme="astrohard"] .abhm-kpi .v{letter-spacing:0}
+.abhm[data-theme="multiplo"] .abhm-top:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#FF3EA5 0%,#8B5CF6 28%,#22D3EE 55%,#2BE38B 78%,#FFD43B 100%)}
+.abhm[data-theme="multiplo"] .abhm-prod:before{background:linear-gradient(90deg,#FF3EA5,#22D3EE,#FFD43B);height:3px;border-radius:2px}
+.abhm[data-theme="compumax"] .abhm-prod:before,.abhm[data-theme="compumar"] .abhm-prod:before{height:3px;border-radius:2px}
+
+/* selector de tema (Ajustes) */
+.abhm-themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:var(--s2,16px);margin-top:8px}
+.abhm-tt{all:unset;box-sizing:border-box;cursor:pointer;background:var(--white,#fff);border:1.5px solid var(--soft,#C4C6BF);border-radius:var(--r,12px);padding:12px;display:flex;flex-direction:column;gap:8px;font-family:var(--f);color:var(--ink);transition:transform .2s cubic-bezier(0,0,.2,1),box-shadow .2s cubic-bezier(0,0,.2,1),border-color .2s}
+.abhm-tt:hover{transform:translateY(-2px);box-shadow:var(--sh-h)}
+.abhm-tt:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.abhm-tt[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.abhm-tt .pv{display:flex;height:56px;border-radius:calc(var(--r,12px) - 4px);overflow:hidden;border:1px solid var(--soft)}
+.abhm-tt .pv i{display:block;width:26%;background:var(--forest)}.abhm-tt .pv b{flex:1;background:var(--paper);padding:8px;display:flex;flex-direction:column;gap:6px}
+.abhm-tt .pv b u{display:block;height:8px;width:60%;border-radius:4px;background:var(--ink);opacity:.85}.abhm-tt .pv b s{display:block;height:14px;width:42%;border-radius:calc(var(--r,12px)/2);background:var(--green)}
+.abhm-tt .nm{font:var(--fw) 17px/1.1 var(--fh);letter-spacing:0}
+.abhm-tt .sub{font-size:12px;color:var(--muted)}
+.abhm-tt .sw{display:flex;gap:4px}.abhm-tt .sw em{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.abhm-tt .on-tag{align-self:flex-start;font-size:11px;font-weight:700;background:var(--green);color:var(--on-acc);border-radius:999px;padding:2px 8px}

@@ -57,6 +57,8 @@
 	var NOFILTER = { settings: 1, alerts: 1, captures: 1 };
 	var PAL = [[0, [43, 81, 102]], [.2, [2, 191, 206]], [.4, [126, 248, 97]], [.62, [244, 224, 77]], [.82, [245, 155, 35]], [1, [199, 5, 7]]];
 	var MIN_VIEWS = 100;
+	var THEMES = [['abrandados', 'Abrandados', 'Verde, tinta y sombra dura. El tema base.', ['#00241B', '#7EF861', '#F1F1EF']], ['electropc', 'ElectroPC', 'Violeta y azul, tipografía Tilt Neon.', ['#0F1629', '#B010E0', '#0064FF']], ['compumar', 'Compumar', 'Azul noche, azul eléctrico y rojo.', ['#091639', '#133FE1', '#D20C19']], ['compumax', 'Compumax', 'Negro y rojo, tipografía Saira.', ['#15151D', '#E10A14', '#0073AA']], ['multiplo', 'Múltiplo', 'Noche con cian y degradé de color.', ['#080B14', '#22D3EE', '#8B5CF6']], ['hardmaster', 'Hardmaster', 'Azul eléctrico, Barlow Condensed.', ['#0B1222', '#0064FF', '#3B82F6']], ['astrohard', 'Astrohard', 'Azul espacial, Chakra Petch.', ['#0B1222', '#2563EB', '#1976D2']]];
+	function applyTheme() { root.setAttribute('data-theme', (S.settings && S.settings.theme) || 'abrandados'); }
 	var S = { tab: 'summary', range: 'week', device: '', type: 1, page: '', snap: 'live', cmp: false, heat: true, inten: 1, q: '', kind: '', hl: '', sec: '', problems: false, data: null, prev: null, alerts: [], notes: [], settings: A.settings || {}, unseen: 0 };
 
 	function saveState() {
@@ -103,7 +105,7 @@
 		if (!arr || arr.length < 2) { return ''; }
 		var mx = Math.max.apply(null, arr), mn = Math.min.apply(null, arr), W = 120, H = 30, rg = (mx - mn) || 1;
 		var pts = arr.map(function (v, i) { return (i / (arr.length - 1) * W).toFixed(1) + ',' + (H - 3 - (v - mn) / rg * (H - 6)).toFixed(1); }).join(' ');
-		return '<svg class="sp" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><polyline class="dr" pathLength="1" points="' + pts + '" fill="none" stroke="' + (color || '#090C08') + '" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+		return '<svg class="sp" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><polyline class="dr" pathLength="1" points="' + pts + '" fill="none" style="stroke:' + (color || 'var(--ink)') + '" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 	}
 	function pageKind(p) { return p === '/' ? 'home' : (/\/(producto|product)\//.test(p) ? 'producto' : (/\/(categoria|categorias|category|tienda|componentes|pc-)/.test(p) ? 'categoria' : 'otra')); }
 	function skel() { return '<div class="abhm-sk"><i></i><i></i><i></i><i></i></div><div class="abhm-sk big"><i></i></div>'; }
@@ -122,6 +124,7 @@
 		}).join('');
 	}
 	function shell(title, kick) {
+		applyTheme();
 		root.innerHTML = '<aside class="abhm-side"><div class="abhm-logo">' + LOGO + '</div><div class="abhm-prod">Heatmap</div><nav class="abhm-nav" aria-label="Secciones del panel">' + navHtml() +
 			'</nav><div class="abhm-grow"></div><div class="abhm-status"><span class="abhm-dot ' + (S.settings.enabled && !S.settings.killed ? 'on' : '') + '"></span><span>' + (S.settings.killed ? 'Apagado (wp-config)' : (S.settings.enabled ? 'Midiendo' : 'En pausa')) + '</span></div><div class="abhm-tag">Creamos marcas que se instalan y crecen.</div></aside>' +
 			'<main class="abhm-main"><header class="abhm-top"><div><span class="abhm-kick">' + kick + '</span><h1>' + title + '</h1></div><div class="abhm-filters">' + (NOFILTER[S.tab] ? '' : seg(RANGES, S.range, 'range') + seg(DEV, S.device, 'device')) + '</div></header><div id="abhm-body">' + skel() + '</div></main>';
@@ -162,14 +165,14 @@
 	function chart(series, notes) {
 		if (!series || series.length < 2) { return '<div class="abhm-empty">Todavía no hay suficientes datos para ver la tendencia.</div>'; }
 		var W = 760, H = 170, P = 8, mx = Math.max.apply(null, series.map(function (s) { return Math.max(s.views, s.clicks); }).concat([1]));
-		function line(f, col) { return '<polyline class="dr" pathLength="1" fill="none" stroke="' + col + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="' + series.map(function (s, i) { return (P + i / (series.length - 1) * (W - 2 * P)).toFixed(1) + ',' + (H - 18 - s[f] / mx * (H - 34)).toFixed(1); }).join(' ') + '"/>'; }
+		function line(f, col) { return '<polyline class="dr" pathLength="1" fill="none" style="stroke:' + col + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="' + series.map(function (s, i) { return (P + i / (series.length - 1) * (W - 2 * P)).toFixed(1) + ',' + (H - 18 - s[f] / mx * (H - 34)).toFixed(1); }).join(' ') + '"/>'; }
 		var marks = (notes || []).map(function (n) { return '<g><title>' + esc(dateTxt(n.ts) + ' · ' + n.text) + '</title><line x1="X" x2="X" y1="6" y2="' + (H - 18) + '" stroke="#C70507" stroke-dasharray="3 3"/><circle cx="X" cy="' + (H - 10) + '" r="4.5" fill="#C70507"/></g>'; });
 		var first = series[0].ts || 0, last = series[series.length - 1].ts || 0;
 		marks = (notes || []).map(function (n, i) {
 			var x = last > first ? P + (n.ts - first) / (last - first) * (W - 2 * P) : P; x = Math.max(P, Math.min(W - P, x));
 			return '<g><title>' + esc(dateTxt(n.ts) + ' · ' + n.text) + '</title><line x1="' + x + '" x2="' + x + '" y1="6" y2="' + (H - 18) + '" stroke="#C70507" stroke-dasharray="3 3"/><circle cx="' + x + '" cy="' + (H - 10) + '" r="4.5" fill="#C70507"/></g>';
 		}).join('');
-		return '<svg class="abhm-chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' + line('clicks', '#02BFCE') + line('views', '#090C08') + marks + '</svg><div class="abhm-chart-lg"><span><i style="background:#090C08"></i>Vistas</span><span><i style="background:#02BFCE"></i>Clics</span><span><i style="background:#C70507"></i>Notas y cambios</span><span class="mut">' + esc(series[0].t) + ' → ' + esc(series[series.length - 1].t) + '</span></div>';
+		return '<svg class="abhm-chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' + line('clicks', 'var(--cyan)') + line('views', 'var(--ink)') + marks + '</svg><div class="abhm-chart-lg"><span><i style="background:var(--ink)"></i>Vistas</span><span><i style="background:var(--cyan)"></i>Clics</span><span><i style="background:#C70507"></i>Notas y cambios</span><span class="mut">' + esc(series[0].t) + ' → ' + esc(series[series.length - 1].t) + '</span></div>';
 	}
 	VIEWS.summary = {
 		title: 'Resumen', kick: 'Visión general',
@@ -181,9 +184,9 @@
 			function kpi(cls2, l, v, n, f, col, dl) { return '<div class="abhm-kpi ' + cls2 + '"><div class="l">' + l + '</div><div class="v">' + v + '</div><div class="n">' + n + ' ' + (dl || '') + '</div>' + spark(sr.map(function (x) { return x[f]; }), col) + '</div>'; }
 			var sc = t.v ? Math.round(t.s / t.v) : 0, scp = p.v ? Math.round(p.s / p.v) : 0;
 			var kp = '<div class="abhm-kpis k5">' +
-				kpi('first', 'Vistas medidas', num(t.v), 'visitas con scroll', 'views', '#7EF861', delta(t.v, p.v)) +
-				kpi('c2', 'Clics', num(t.c), (t.v ? (t.c / t.v).toFixed(1) : 0) + ' por vista', 'clicks', '#02BFCE', delta(t.c, p.c)) +
-				kpi('c3', 'Clics en vano', num(t.r), (t.c ? (t.r / t.c * 100).toFixed(1) : 0) + '% de los clics', 'rage', '#C70507', delta(t.r, p.r, true)) +
+				kpi('first', 'Vistas medidas', num(t.v), 'visitas con scroll', 'views', 'var(--acc-lt)', delta(t.v, p.v)) +
+				kpi('c2', 'Clics', num(t.c), (t.v ? (t.c / t.v).toFixed(1) : 0) + ' por vista', 'clicks', 'var(--cyan)', delta(t.c, p.c)) +
+				kpi('c3', 'Clics en vano', num(t.r), (t.c ? (t.r / t.c * 100).toFixed(1) : 0) + '% de los clics', 'rage', 'var(--red)', delta(t.r, p.r, true)) +
 				kpi('', 'Clics muertos', num(t.dd), 'sin respuesta de la página', 'rage', '#B25E0A', delta(t.dd, p.dd, true)) +
 				'<div class="abhm-kpi"><div class="l">Scroll medio</div><div class="v">' + sc + '%</div><div class="n">de la página recorrida ' + delta(sc, scp) + '</div></div></div>';
 			var tl = '<div class="abhm-card"><div class="abhm-row"><h2>Tendencia</h2><button class="abhm-btn sm" data-note>Anotar un cambio</button></div><div id="abhm-noteform"></div>' + chart(sr, S.data.notes) + '</div>';
@@ -602,7 +605,10 @@
 		html: function () {
 			var s = S.settings;
 			function sw(k, on) { return '<button class="abhm-sw ' + (on ? 'on' : '') + '" data-sw="' + k + '"></button>'; }
-			return '<div class="abhm-card abhm-form" style="max-width:760px"><h2>Medición</h2>' +
+			var th = '<div class="abhm-card" style="max-width:760px"><h2>Tema visual</h2><p class="mut">Cambia solo los colores y las tipografías del panel. La escala del mapa de calor es siempre la misma, para que el color signifique lo mismo en todas las tiendas.</p><div class="abhm-themes">' + THEMES.map(function (t) {
+				return '<button type="button" class="abhm-tt" data-theme="' + t[0] + '" data-settheme="' + t[0] + '" aria-pressed="' + (s.theme === t[0]) + '"><span class="pv"><i></i><b><u></u><s></s></b></span><span class="nm">' + t[1] + '</span><span class="sub">' + t[2] + '</span><span class="sw">' + t[3].map(function (c) { return '<em style="background:' + c + '"></em>'; }).join('') + '</span>' + (s.theme === t[0] ? '<span class="on-tag">En uso</span>' : '') + '</button>';
+			}).join('') + '</div></div>';
+			return th + '<div class="abhm-card abhm-form" style="max-width:760px"><h2>Medición</h2>' +
 				'<label><span>Medir visitas<small>Apagado por defecto. Se puede cortar al instante con ABHM_DISABLED en wp-config.php.</small></span>' + sw('enabled', s.enabled) + '</label>' +
 				'<label><span>Muestreo (%)<small>Porcentaje de visitas que se miden. Bajalo si el sitio tiene mucho tráfico.</small></span><input type="number" min="1" max="100" value="' + s.sample + '" data-num="sample"></label>' +
 				'<label><span>Días que se guardan los datos crudos<small>Los agregados del mapa de calor se conservan siempre.</small></span><input type="number" min="7" max="365" value="' + s.raw_days + '" data-num="raw_days"></label>' +
@@ -619,7 +625,7 @@
 		box.innerHTML = open ? '<div class="abhm-noteform"><input type="text" id="abhm-nt" maxlength="140" placeholder="Ej.: Nuevo banner de ofertas"><input type="date" id="abhm-nd"><button class="abhm-btn g sm" data-notesave>Guardar</button></div>' : '';
 	}
 	root.addEventListener('click', function (e) {
-		var t = e.target.closest('[data-tab],[data-range],[data-device],[data-type],[data-open],[data-sw],[data-newlayout],[data-kind],[data-note],[data-notesave],[data-capture],[data-snapview],[data-seen],[data-comp],[data-hl],[data-el],[data-print],[data-si]'); if (!t) { return; }
+		var t = e.target.closest('[data-tab],[data-range],[data-device],[data-type],[data-open],[data-sw],[data-settheme],[data-newlayout],[data-kind],[data-note],[data-notesave],[data-capture],[data-snapview],[data-seen],[data-comp],[data-hl],[data-el],[data-print],[data-si]'); if (!t) { return; }
 		var a = t.dataset;
 		if (a.tab) { S.tab = a.tab; S.hl = ''; }
 		else if (a.range) { S.range = a.range; }
@@ -627,6 +633,7 @@
 		else if (a.type) { S.type = +a.type; if (S.type === 3) { S.cmp = false; } }
 		else if (a.open) { S.page = a.open; S.snap = 'live'; S.tab = 'map'; S.hl = ''; }
 		else if (a.kind !== undefined && t.hasAttribute('data-kind')) { S.kind = a.kind; var pt = d.getElementById('abhm-pages'); if (pt) { pt.innerHTML = pagesTable(); [].forEach.call(root.querySelectorAll('[data-kind]'), function (b) { b.classList.toggle('on', b.dataset.kind === S.kind); }); } return; }
+		else if (t.hasAttribute('data-settheme')) { return save({ theme: a.settheme }); }
 		else if (t.hasAttribute('data-sw')) { var o = {}; o[a.sw] = !S.settings[a.sw]; return save(o); }
 		else if (t.hasAttribute('data-newlayout')) { return save({ new_layout: 1 }); }
 		else if (t.hasAttribute('data-note')) { return noteForm(true); }

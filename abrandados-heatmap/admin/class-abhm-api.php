@@ -278,6 +278,9 @@ class ABHM_Api {
 				update_option( $o, $p[ $k ] ? 1 : 0 );
 			}
 		}
+		if ( isset( $p['theme'] ) && in_array( $p['theme'], ABHM_Admin::THEMES, true ) ) {
+			update_option( 'abhm_theme', $p['theme'], false );
+		}
 		if ( isset( $p['sample'] ) ) {
 			update_option( 'abhm_sample', max( 1, min( 100, (int) $p['sample'] ) ) );
 		}
