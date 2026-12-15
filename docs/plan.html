@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Abrandados Heatmap · Plan de desarrollo</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#090C08;font-size:10.5pt;line-height:1.5;background:#F1F1EF}
+.pg{width:210mm;height:297mm;padding:18mm 17mm 16mm;page-break-after:always;position:relative;overflow:hidden;background:#F1F1EF}
+.pg.dark{background:#00241B;color:#F1F1EF}
+.kicker{font-size:8pt;letter-spacing:.28em;text-transform:uppercase;color:#7EF861;font-weight:700}
+.pg:not(.dark) .kicker{color:#00241B;background:#7EF861;display:inline-block;padding:2px 8px}
+h1{font-size:38pt;line-height:1.05;margin:10mm 0 6mm;letter-spacing:-.02em}
+h1 em{font-style:normal;color:#7EF861}
+h2{font-size:20pt;margin:4mm 0 4mm;letter-spacing:-.01em}
+h3{font-size:11.5pt;margin:5mm 0 1.5mm}
+p{margin:0 0 3mm}
+.foot{position:absolute;left:17mm;right:17mm;bottom:8mm;font-size:7.5pt;letter-spacing:.15em;text-transform:uppercase;color:#6b6f69;display:flex;justify-content:space-between}
+.dark .foot{color:#8fb0a4}
+.logo{font-weight:900;letter-spacing:.2em;font-size:11pt}.logo b{color:#7EF861}
+.heat{height:9mm;border-radius:2mm;background:linear-gradient(90deg,#2B5166,#02BFCE,#7EF861,#F4E04D,#F59B23,#C70507);margin:3mm 0 1mm}
+.heatlbl{display:flex;justify-content:space-between;font-size:8pt;color:#555}
+.grid{display:grid;gap:4mm}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}
+.card{background:#fff;border:1px solid #E2E2DF;border-left:4px solid #7EF861;padding:3.5mm 4mm}
+.card.c2{border-left-color:#02BFCE}.card.c3{border-left-color:#C70507}.card.d{background:#00241B;color:#F1F1EF;border-color:#00241B}
+.card h3{margin:0 0 1mm;font-size:10.5pt}.card p{margin:0;font-size:9.5pt}
+table{width:100%;border-collapse:collapse;font-size:9pt;margin:2mm 0}
+th{background:#090C08;color:#fff;text-transform:uppercase;font-size:7.5pt;letter-spacing:.1em;text-align:left;padding:2mm 2.5mm}
+td{padding:2mm 2.5mm;border-bottom:1px solid #E2E2DF;vertical-align:top}tr:nth-child(even) td{background:#F9F9F7}
+.big{font-size:26pt;font-weight:700;color:#7EF861}
+.kpi{display:flex;gap:10mm;margin-top:14mm}.kpi div{font-size:7.5pt;letter-spacing:.2em;text-transform:uppercase;color:#8fb0a4}.kpi span{display:block;font-size:22pt;letter-spacing:0;color:#7EF861;font-weight:700;margin-top:1mm;text-transform:none}
+ul{margin:0 0 3mm;padding-left:5mm}li{margin-bottom:1mm}
+.mock{position:relative;height:62mm;background:#fff;border:1px solid #E2E2DF;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(7px)}
+.tag{display:inline-block;font-size:7.5pt;font-weight:700;padding:1px 6px;border-radius:2px;color:#fff}
+</style></head><body>
+
+<!-- PORTADA -->
+<div class="pg dark">
+<div class="logo">ABRAND<b>A</b>DOS</div>
+<div style="margin-top:62mm"><div class="kicker">Producto · Plan de desarrollo</div>
+<h1>Heatmap que <em>decide</em> el diseño.</h1>
+<p style="font-size:13pt;max-width:140mm;color:#cfe0d9">Plugin de WordPress propio de Abrandados para medir, entender y mejorar tiendas en constante crecimiento. Primera versión: captura y análisis con mapas de calor.</p></div>
+<div class="heat" style="margin-top:22mm;height:5mm"></div>
+<div class="kpi"><div>Tiendas piloto<span>6</span></div><div>Fase 1<span>Capturas + mapas</span></div><div>Fecha<span>15/12/2026</span></div></div>
+<div class="foot"><span>Abrandados | Brand Growth Company</span><span>Confidencial</span></div></div>
+
+<!-- 1 VISION -->
+<div class="pg"><span class="kicker">01 · Visión</span>
+<h2>Un solo plugin, cinco decisiones de negocio</h2>
+<p>El mapa de calor deja de ser una imagen bonita y pasa a ser un <b>sistema de decisiones</b>: cada color responde una pregunta concreta y termina en una acción para el equipo. Lo vendemos como producto de Abrandados y lo probamos primero en las seis tiendas.</p>
+<div class="grid g2" style="margin-top:4mm">
+<div class="card"><h3>Diseño e interfaz</h3><p>Qué botones, banners y componentes reciben atención y cuáles estorban. Zonas muertas = espacio negativo mal usado. Cruza tipografía (tamaño, peso, contraste) con el tiempo de lectura real.</p></div>
+<div class="card c2"><h3>Navegación</h3><p>Qué ítems del menú se usan, en qué orden, y dónde se pierde el usuario: clics en vano, vueltas atrás, búsquedas sin resultado, scroll que se corta antes del CTA.</p></div>
+<div class="card"><h3>Branding</h3><p>Dónde se mira el logo, la propuesta de valor y las pruebas de confianza (cuotas, envío, garantía). Si el mensaje de marca queda bajo el pliegue, se ve en el mapa.</p></div>
+<div class="card c2"><h3>Growth</h3><p>Embudos con el punto exacto de fuga, impacto en conversión por componente y comparación antes/después de cada cambio, con estadística honesta.</p></div>
+<div class="card d" style="grid-column:span 2"><h3 style="color:#7EF861">Growth hacking</h3><p>Biblioteca de hipótesis priorizada por impacto y esfuerzo: el plugin detecta el patrón ("el 68% no ve el botón de comprar en móvil"), propone la prueba y mide el resultado. Cada tienda aprende de las otras cinco.</p></div></div>
+<h3>Cómo se lee el color</h3>
+<div class="heat"></div>
+<div class="heatlbl"><span>Frío · casi sin interacción</span><span>Tibio · atención normal</span><span>Caliente · máxima interacción</span></div>
+<p style="font-size:9pt;color:#555;margin-top:2mm">Escala fija en todas las tiendas, para comparar sin reinterpretar. Siempre con leyenda visible, valores absolutos al pasar el cursor y modo apto para daltonismo.</p>
+<div class="foot"><span>Abrandados Heatmap</span><span>02</span></div></div>
+
+<!-- 2 FASE 1 -->
+<div class="pg"><span class="kicker">02 · Alcance de la versión 1</span>
+<h2>Capturas y mapas de calor, nada más (y bien hecho)</h2>
+<div class="mock"><div style="position:absolute;inset:0;background:linear-gradient(#fff,#f6f6f4)"></div>
+<div style="position:absolute;left:6mm;top:5mm;width:60mm;height:6mm;background:#e5e5e2"></div>
+<div style="position:absolute;left:6mm;top:16mm;width:100mm;height:22mm;background:#eeeeeb"></div>
+<div style="position:absolute;left:112mm;top:16mm;width:55mm;height:36mm;background:#e8e8e5"></div>
+<div class="blob" style="left:20mm;top:10mm;width:30mm;height:14mm;background:rgba(199,5,7,.65)"></div>
+<div class="blob" style="left:40mm;top:18mm;width:44mm;height:20mm;background:rgba(245,155,35,.55)"></div>
+<div class="blob" style="left:118mm;top:30mm;width:30mm;height:18mm;background:rgba(244,224,77,.6)"></div>
+<div class="blob" style="left:78mm;top:42mm;width:36mm;height:14mm;background:rgba(126,248,97,.55)"></div>
+<div class="blob" style="left:150mm;top:6mm;width:20mm;height:12mm;background:rgba(2,191,206,.5)"></div>
+<span class="tag" style="position:absolute;right:3mm;bottom:3mm;background:#090C08">Ejemplo ilustrativo</span></div>
+<div class="grid g2" style="margin-top:5mm">
+<div><h3>Entra en v1</h3><ul>
+<li><b>Mapa de clics</b> con vínculo al elemento real (selector, texto, tipo).</li>
+<li><b>Mapa de scroll</b>: profundidad y % que llega a cada sección.</li>
+<li><b>Mapa de movimiento y atención</b> (cursor y, en móvil, toques).</li>
+<li><b>Clics en vano y muertos</b>: furia, elementos que parecen botón y no lo son.</li>
+<li><b>Capturas automáticas</b> por hora, día, semana, mes, semestre y año, en escritorio, tablet y móvil.</li>
+<li><b>Segmentos</b>: dispositivo, fuente, nuevo/recurrente, con compra/sin compra.</li>
+<li><b>KPIs por página, sección y componente</b> + comparador antes/después.</li>
+<li>Informe PDF mensual por tienda con marca Abrandados.</li></ul></div>
+<div><h3>Queda para después</h3><ul>
+<li>Grabación de sesiones (rrweb), GIF y MP4 livianos, retención de 30 días con estrella para conservar.</li>
+<li>Pruebas A/B integradas.</li>
+<li>Panel central de las seis tiendas.</li>
+<li>Licencias y venta a terceros (la arquitectura ya las prevé).</li></ul>
+<h3>Cómo se hace la "captura"</h3>
+<p>Un snapshot del DOM (no un video) guarda la página tal como la vio el usuario y se renderiza en el panel con el mapa encima. Pesa kilobytes, funciona con LiteSpeed y no necesita un navegador en el servidor.</p></div></div>
+<div class="foot"><span>Abrandados Heatmap</span><span>03</span></div></div>
+
+<!-- 3 KPIs -->
+<div class="pg"><span class="kicker">03 · Analítica</span>
+<h2>KPIs que se convierten en tareas</h2>
+<table><tr><th>Nivel</th><th>Métrica</th><th>Qué decisión habilita</th></tr>
+<tr><td>Página</td><td>Rebote, scroll medio, tiempo activo, conversión, LCP/CLS/INP reales</td><td>Qué páginas rediseñar primero</td></tr>
+<tr><td>Sección</td><td>% que la ve, tiempo de atención, salida</td><td>Reordenar bloques, acortar o subir contenido</td></tr>
+<tr><td>Componente</td><td>Clics por banner, filtro, buscador, tarjeta de producto</td><td>Qué se queda, cambia o se elimina</td></tr>
+<tr><td>Botón / CTA</td><td>Visibilidad, clics, clics en vano, tasa a la compra</td><td>Texto, color, tamaño, posición</td></tr>
+<tr><td>Tipografía</td><td>Tamaño y contraste calculados vs. tiempo de lectura y clics</td><td>Textos ilegibles o ignorados</td></tr>
+<tr><td>Espacio negativo</td><td>Zonas grandes sin interacción, densidad de clic por área</td><td>Aire que sobra o contenido amontonado</td></tr>
+<tr><td>Navegación</td><td>Uso por ítem del menú, rutas frecuentes, búsquedas sin resultado</td><td>Estructura del menú y de categorías</td></tr>
+<tr><td>Embudo</td><td>Producto → carrito → checkout → compra, por dispositivo</td><td>Dónde se fuga el dinero</td></tr>
+<tr><td>Calidad</td><td>Errores JS, formularios abandonados, elementos que se desplazan</td><td>Bugs que cuestan ventas</td></tr></table>
+<h3>Funciones creativas</h3>
+<div class="grid g3">
+<div class="card"><h3>Detective de zonas muertas</h3><p>Marca el espacio sin uso y sugiere qué mover ahí.</p></div>
+<div class="card c2"><h3>Test de legibilidad</h3><p>Cruza fuente y contraste con el tiempo de lectura.</p></div>
+<div class="card"><h3>Antes / después</h3><p>Dos mapas superpuestos tras cada cambio de diseño.</p></div>
+<div class="card c2"><h3>Alertas</h3><p>Cae la conversión o un botón deja de recibir clics.</p></div>
+<div class="card"><h3>Recomendaciones</h3><p>Frases claras por página: "el 70% no ve este botón, subilo".</p></div>
+<div class="card c3"><h3>Línea de tiempo</h3><p>Cada deploy y campaña marcado sobre las curvas.</p></div></div>
+<div class="foot"><span>Abrandados Heatmap</span><span>04</span></div></div>
+
+<!-- 4 RIESGOS -->
+<div class="pg"><span class="kicker">04 · Riesgos y cómo se cubren</span>
+<h2>Las tiendas están vendiendo: el plugin no puede dañarlas</h2>
+<table><tr><th>Riesgo</th><th>Cobertura (decidida desde el diseño)</th></tr>
+<tr><td><b>Datos personales y checkout</b><br><span class="tag" style="background:#C70507">Crítico</span></td><td>Enmascarado por defecto de todo input. Carrito, checkout, cuenta y pedidos <b>excluidos por lista fija</b>, no por configuración. Sin IP completa, sin cookies de identificación personal. Test automático que falla el build si algún input queda sin enmascarar. Integración con el banner de consentimiento y alineación con la Ley 25.326.</td></tr>
+<tr><td><b>Velocidad de la tienda</b><br><span class="tag" style="background:#F59B23">Alto</span></td><td>Script menor a 15 KB, <code>defer</code>, envío por lotes con <code>sendBeacon</code> en tiempo ocioso. Presupuesto de rendimiento: LCP/INP no pueden empeorar más de 2%; si pasa, el plugin se apaga solo (<i>kill switch</i>).</td></tr>
+<tr><td><b>Peso en base de datos y hosting</b><br><span class="tag" style="background:#F59B23">Alto</span></td><td>Tablas propias con índices; eventos agregados cada hora y borrado de crudos a los 30 días; muestreo configurable; tope diario de eventos; limpieza por cron con alternativa por WP-Cron real.</td></tr>
+<tr><td><b>Caché (LiteSpeed, Cloudflare)</b><br><span class="tag" style="background:#F59B23">Alto</span></td><td>Todo dinámico va por un endpoint aparte, nunca dentro del HTML cacheado. Pruebas con caché activa y purga.</td></tr>
+<tr><td><b>Seguridad</b><br><span class="tag" style="background:#C70507">Crítico</span></td><td>Nonce y firma por sesión, validación estricta, límite de frecuencia, sanitización y consultas preparadas. Panel solo para roles autorizados. Auditoría antes del piloto.</td></tr>
+<tr><td><b>Compatibilidad</b><br><span class="tag" style="background:#F59B23">Medio</span></td><td>PHP 7.4 como mínimo (Hardmaster y Astrohard). Matriz de pruebas WooCommerce/WordPress/temas. Sin dependencias pesadas.</td></tr>
+<tr><td><b>Bots y datos sucios</b><br><span class="tag" style="background:#02BFCE">Medio</span></td><td>Filtro de bots y de administradores, mínimo de sesiones antes de mostrar conclusiones y aviso de significancia.</td></tr>
+<tr><td><b>Sitios en cambio constante</b><br><span class="tag" style="background:#02BFCE">Medio</span></td><td>Cada snapshot se versiona con el diseño. Si cambia el layout, se abre un mapa nuevo y se conserva el anterior para comparar.</td></tr>
+<tr><td><b>Despliegue en producción</b><br><span class="tag" style="background:#C70507">Crítico</span></td><td>Piloto en una sola tienda con bajo tráfico, respaldo previo, revisión con <code>php -l</code>, purga de caché y verificación de portada, producto, carrito y checkout. Reversión inmediata si algo falla.</td></tr></table>
+<div class="foot"><span>Abrandados Heatmap</span><span>05</span></div></div>
+
+<!-- 5 ARQUITECTURA + HOJA DE RUTA -->
+<div class="pg"><span class="kicker">05 · Arquitectura y hoja de ruta</span>
+<h2>Cómo se construye</h2>
+<div class="grid g2">
+<div class="card"><h3>Recolector</h3><p>JS liviano en el front. Eventos en lotes, muestreo, enmascarado en el origen.</p></div>
+<div class="card c2"><h3>Endpoint</h3><p>Validación, límite de frecuencia, filtro de bots, escritura en tablas propias.</p></div>
+<div class="card"><h3>Agregador</h3><p>Cron horario: celdas de calor, KPIs y retención. Los crudos se borran a los 30 días.</p></div>
+<div class="card c2"><h3>Panel</h3><p>Mapas, comparador, KPIs, informes PDF y ajustes. Marca Abrandados.</p></div></div>
+<h3>Fases</h3>
+<table><tr><th>Fase</th><th>Entrega</th><th>Estimación</th></tr>
+<tr><td>0 · Base</td><td>Repositorio, estructura, tablas, kill switch, pruebas automáticas, matriz de compatibilidad</td><td>1 semana</td></tr>
+<tr><td>1 · Recolección</td><td>Clics, scroll, movimiento, elemento vinculado, enmascarado y exclusiones</td><td>2–3 semanas</td></tr>
+<tr><td>2 · Capturas</td><td>Snapshots por dispositivo y por período (hora a año), versionado de layouts</td><td>2 semanas</td></tr>
+<tr><td>3 · Mapas y KPIs</td><td>Visualización con escala de color, segmentos, KPIs por nivel, antes/después</td><td>3 semanas</td></tr>
+<tr><td>4 · Inteligencia</td><td>Zonas muertas, legibilidad, alertas, recomendaciones, informe PDF</td><td>2 semanas</td></tr>
+<tr><td>5 · Piloto</td><td>Una tienda, auditoría de seguridad y rendimiento, luego las otras cinco</td><td>2 semanas</td></tr></table>
+<div class="card d" style="margin-top:4mm"><h3 style="color:#7EF861">Criterio de salida de la v1</h3><p>Cero datos personales capturados en pruebas, impacto en velocidad inferior al 2%, las seis tiendas midiendo, y un informe mensual que el equipo pueda usar para decidir un cambio real de diseño.</p></div>
+<h3>Después de la v1</h3><p>Grabación de sesiones con rrweb, GIF/MP4 livianos con retención de 30 días y opción de conservar, pruebas A/B, panel central y licencias para vender el producto.</p>
+<div class="foot"><span>Abrandados | Brand Growth Company</span><span>06</span></div></div>
+</body></html>
