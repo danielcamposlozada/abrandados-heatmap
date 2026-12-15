@@ -4,6 +4,7 @@
   <img src="https://img.shields.io/badge/WordPress-6%2B-blue?style=flat-square" alt="WordPress 6+">
   <img src="https://img.shields.io/badge/PHP-7.4%20a%208.3-777bb3?style=flat-square" alt="PHP 7.4 a 8.3">
   <img src="https://img.shields.io/badge/recolector-7.7%20KB-7EF861?style=flat-square&labelColor=090C08" alt="Recolector de 7.7 KB">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-7EF861?style=flat-square&labelColor=090C08" alt="Licencia MIT"></a>
   <img src="https://img.shields.io/badge/privacidad-sin%20cookies%20ni%20IP-00241B?style=flat-square" alt="Sin cookies ni IP">
   <br><br>
   <img src=".github/assets/hero-mapa.jpg" width="900" alt="Mapa de calor de clics sobre la página de una tienda, con la escala de color y la lectura al costado">
