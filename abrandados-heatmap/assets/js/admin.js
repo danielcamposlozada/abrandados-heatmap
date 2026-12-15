@@ -99,8 +99,8 @@
 	function initTip(host, fr, all, W, H, sc) {
 		var old = host.querySelector('.abhm-tip'); if (old) { old.remove(); }
 		var oldr = host.querySelector('.abhm-ring'); if (oldr) { oldr.remove(); }
-		var tip = d.createElement('div'); tip.className = 'abhm-tip'; tip.style.display = 'none';
-		var ring = d.createElement('div'); ring.className = 'abhm-ring'; ring.style.display = 'none';
+		var tip = d.createElement('div'); tip.className = 'abhm-tip';
+		var ring = d.createElement('div'); ring.className = 'abhm-ring';
 		host.appendChild(ring); host.appendChild(tip);
 		var g = {}, totClk = 0, totRage = 0, scrollTot = 0, scrollHits = [];
 		all.forEach(function (c) { g[c[0] + '_' + c[1] + '_' + c[2]] = c[3]; if (c[0] === 1) { totClk += c[3]; } if (c[0] === 2) { totRage += c[3]; } if (c[0] === 3) { scrollTot += c[3]; scrollHits[c[1]] = (scrollHits[c[1]] || 0) + c[3]; } });
@@ -124,6 +124,7 @@
 			var doc = fr.contentDocument, el = doc && doc.elementFromPoint(x, y), cx = Math.min(99, Math.floor(x / W * 100)), cy = Math.floor(y / 20);
 			var k = el ? kind(el) : ['Bloque', null, false], z = zone(1, cx, cy), rel = z / maxZone, tp = TEMPS.filter(function (t) { return rel >= t[0]; })[0];
 			var zr = zone(2, cx, cy), depth = Math.min(100, Math.round(y / H * 100)), rc = reach(depth), rows = '';
+			if ((S.type === 1 && z === 0) || (S.type === 2 && zr === 0)) { hide(); return; } // sin calor: sin globo
 			function row(a, b) { rows += '<div class="t-row"><span>' + a + '</span><b>' + b + '</b></div>'; }
 			if (S.type === 3) { row('Profundidad', depth + '% de la página'); row('Llegan hasta acá', rc === null ? 's/d' : rc + '% de las visitas'); }
 			else {
@@ -144,8 +145,8 @@
 			var head = S.type === 3 ? '<span class="t-temp" style="background:#2B5166">Scroll</span>' : '<span class="t-temp" style="background:' + tp[2] + (tp[2] === '#7EF861' || tp[2] === '#F59B23' ? ';color:#090C08' : '') + '">' + tp[1] + '</span>';
 			var lb = el ? label(k[1]) : '';
 			tip.innerHTML = head + '<div class="t-title">' + esc(k[0]) + (lb ? ' · “' + esc(lb) + '”' : '') + '</div>' + rows + (adv ? '<div class="t-adv"><b>Sugerencia</b>' + esc(adv) + '</div>' : '');
-			ring.style.display = 'block'; ring.style.left = px + 'px'; ring.style.top = py + 'px';
-			tip.style.display = 'block';
+			ring.style.left = px + 'px'; ring.style.top = py + 'px';
+			ring.classList.add('on'); tip.classList.add('on');
 			var tw = tip.offsetWidth, th = tip.offsetHeight, left = px + 18, top = py + 14;
 			if (left + tw > host.clientWidth - 6) { left = px - tw - 18; }
 			if (left < 6) { left = 6; }
@@ -153,7 +154,7 @@
 			if (top < 6) { top = 6; }
 			tip.style.left = left + 'px'; tip.style.top = top + 'px';
 		}
-		function hide() { tip.style.display = 'none'; ring.style.display = 'none'; }
+		function hide() { tip.classList.remove('on'); ring.classList.remove('on'); }
 		host.onmousemove = move; host.onmouseleave = hide;
 	}
 	function mountFrame() {
