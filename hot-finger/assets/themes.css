@@ -33,3 +33,9 @@
 .abhm-tt .sub{font-size:12px;color:var(--muted)}
 .abhm-tt .sw{display:flex;gap:4px}.abhm-tt .sw em{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
 .abhm-tt .on-tag{align-self:flex-start;font-size:11px;font-weight:700;background:var(--green);color:var(--on-acc);border-radius:999px;padding:2px 8px}
+
+/* Tema Noamdan: identidad de noamdan.com (hueso #dcdcd7, negro, cobalto #1f3fe0, Heebo + IBM Plex Mono, líneas gruesas y esquinas rectas). */
+.abhm[data-theme="noamdan"],.abhm-tt[data-theme="noamdan"]{--ink:#000000;--forest:#141413;--paper:#DCDCD7;--green:#1F3FE0;--on-acc:#FFFFFF;--acc-lt:#93A6FF;--cyan:#1F3FE0;--red:#B3261E;--slate:#3F3F3A;--muted:#3F3F3A;--line:#000000;--soft:#BDBDB4;--alt:#ECECE8;--r:0px;--sh:none;--sh-h:none;--f:'Heebo','Arial Hebrew',Arial,sans-serif;--fh:'Heebo','Arial Hebrew',Arial,sans-serif;--fw:700;--side-text:#BDBDB4;--side-mute:#8a8a82}
+.abhm[data-theme="noamdan"] .abhm-card,.abhm[data-theme="noamdan"] .abhm-kpi,.abhm[data-theme="noamdan"] .abhm-sec{border-width:2px;box-shadow:none}
+.abhm[data-theme="noamdan"] .abhm-kpi .v,.abhm[data-theme="noamdan"] table td:nth-child(n+2){font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+.abhm[data-theme="noamdan"] .pill,.abhm[data-theme="noamdan"] .abhm-btn{border-radius:0}

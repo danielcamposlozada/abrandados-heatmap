@@ -1,22 +1,22 @@
 <?php
 /**
- * Plugin Name: Abrandados Heatmap
- * Plugin URI: https://noamdan.com/abrandados-heatmap
- * Description: Mapas de calor, capturas y KPIs de diseño para tiendas WordPress/WooCommerce. Producto de Abrandados; diseño y desarrollo de Daniel Campos Lozada (noamdan.com).
- * Version: 0.6.2
+ * Plugin Name: Hot Finger
+ * Plugin URI: https://noamdan.com/hot-finger
+ * Description: Hot Finger: mapa de calor gratis para WordPress y WooCommerce. Clics, scroll, clics en vano y muertos, secciones, embudo e informes listos para IA, sin cookies ni IP. Creado por Daniel Campos Lozada (noamdan.com) junto a Abrandados (abrandados.com).
+ * Version: 0.7.0
  * Requires PHP: 7.4
- * Author: Abrandados | Brand Growth Company
- * Author URI: https://abrandados.com
+ * Author: Daniel Campos Lozada (Noamdan)
+ * Author URI: https://noamdan.com
  * License: MIT
  * License URI: https://opensource.org/licenses/MIT
- * Text Domain: abrandados-heatmap
+ * Text Domain: hot-finger
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ABHM_VERSION', '0.6.2' );
+define( 'ABHM_VERSION', '0.7.0' );
 define( 'ABHM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ABHM_URL', plugin_dir_url( __FILE__ ) );
 
@@ -32,7 +32,7 @@ require_once ABHM_DIR . 'admin/class-abhm-api.php';
 
 // Intervalo propio: debe existir antes de programar el cron (activacion y actualizacion).
 add_filter( 'cron_schedules', function ( $s ) {
-	$s['abhm_5min'] = array( 'interval' => 300, 'display' => 'Cada 5 minutos (Abrandados Heatmap)' );
+	$s['abhm_5min'] = array( 'interval' => 300, 'display' => 'Cada 5 minutos (Hot Finger)' );
 	return $s;
 } );
 

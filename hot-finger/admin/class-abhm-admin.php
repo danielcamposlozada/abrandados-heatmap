@@ -17,7 +17,7 @@ class ABHM_Admin {
 		$icon_file = ABHM_DIR . 'assets/img/abrandados-icon.svg';
 		$icon      = is_readable( $icon_file ) ? 'data:image/svg+xml;base64,' . base64_encode( (string) file_get_contents( $icon_file ) ) : 'dashicons-chart-area';
 		// Posicion 2.7: justo debajo de Escritorio, visible aunque haya muchos plugins.
-		add_menu_page( 'Abrandados Heatmap', 'Abrandados Heatmap', 'manage_options', 'abhm', array( __CLASS__, 'page' ), $icon, '2.7' );
+		add_menu_page( 'Hot Finger', 'Hot Finger', 'manage_options', 'abhm', array( __CLASS__, 'page' ), $icon, '2.7' );
 	}
 
 	public static function page(): void {
@@ -42,12 +42,12 @@ class ABHM_Admin {
 		) ) . ';', 'before' );
 	}
 
-	/** Temas disponibles: el de Abrandados (base) y uno por marca. */
-	public const THEMES = array( 'abrandados', 'electropc', 'compumar', 'compumax', 'multiplo', 'hardmaster', 'astrohard' );
+	/** Temas disponibles: el de Noamdan (base), el de Abrandados y uno por marca. */
+	public const THEMES = array( 'noamdan', 'abrandados', 'electropc', 'compumar', 'compumax', 'multiplo', 'hardmaster', 'astrohard' );
 
 	public static function theme(): string {
-		$t = (string) get_option( 'abhm_theme', 'abrandados' );
-		return in_array( $t, self::THEMES, true ) ? $t : 'abrandados';
+		$t = (string) get_option( 'abhm_theme', 'noamdan' );
+		return in_array( $t, self::THEMES, true ) ? $t : 'noamdan';
 	}
 
 	public static function settings(): array {

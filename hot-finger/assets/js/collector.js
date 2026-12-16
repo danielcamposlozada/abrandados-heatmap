@@ -1,4 +1,4 @@
-/* Abrandados Heatmap - recolector v0.3
+/* Hot Finger - recolector v0.3
  * Privacidad: nunca se lee lo que escribe el usuario ni el contenido de la pagina.
  * Solo posiciones, un selector estructural y tiempos de visibilidad por seccion. */
 (function (w, d) {

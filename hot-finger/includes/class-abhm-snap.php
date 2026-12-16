@@ -42,7 +42,7 @@ class ABHM_Snap {
 			return new WP_Error( 'abhm_blocked', 'Esta página no se captura.' );
 		}
 		$url = add_query_arg( 'abhm_view', '1', home_url( $path ) );
-		$res = wp_remote_get( $url, array( 'timeout' => 10, 'redirection' => 2, 'user-agent' => 'Mozilla/5.0 (compatible; AbrandadosHeatmap/1.0)', 'headers' => array( 'Cookie' => '' ) ) );
+		$res = wp_remote_get( $url, array( 'timeout' => 10, 'redirection' => 2, 'user-agent' => 'Mozilla/5.0 (compatible; HotFinger/1.0)', 'headers' => array( 'Cookie' => '' ) ) );
 		if ( is_wp_error( $res ) || (int) wp_remote_retrieve_response_code( $res ) !== 200 ) {
 			return new WP_Error( 'abhm_fetch', 'No se pudo leer la página.' );
 		}

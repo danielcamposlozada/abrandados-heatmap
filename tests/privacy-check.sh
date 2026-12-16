@@ -1,6 +1,6 @@
 #!/bin/sh
 # Falla si el recolector lee contenido del usuario (valores, texto, cookies, storage de formularios).
-F="$(dirname "$0")/../abrandados-heatmap/assets/js/collector.js"
+F="$(dirname "$0")/../hot-finger/assets/js/collector.js"
 BAD='\.value|innerText|textContent|innerHTML|outerHTML|\.placeholder|document\.cookie|\.dataset|\.href|\.src'
 if grep -nE "$BAD" "$F"; then echo "FALLA: el recolector lee contenido del usuario"; exit 1; fi
 # getAttribute solo se permite para el marcador data-abhm (lo pone el desarrollador del tema)

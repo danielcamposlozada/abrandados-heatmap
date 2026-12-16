@@ -10,7 +10,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 class ABHM_Updater {
-	const REPO = 'danielcamposlozada/abrandados-heatmap';
+	const REPO = 'danielcamposlozada/hot-finger';
 	const KEY  = 'abhm_release_info';
 
 	public static function init() {
@@ -25,7 +25,7 @@ class ABHM_Updater {
 		if ( is_array( $c ) ) { return $c ?: null; }
 		$r = wp_remote_get( 'https://api.github.com/repos/' . self::REPO . '/releases/latest', array(
 			'timeout' => 8,
-			'headers' => array( 'Accept' => 'application/vnd.github+json', 'User-Agent' => 'Abrandados-Heatmap' ),
+			'headers' => array( 'Accept' => 'application/vnd.github+json', 'User-Agent' => 'Hot-Finger' ),
 		) );
 		$out = array();
 		if ( ! is_wp_error( $r ) && 200 === wp_remote_retrieve_response_code( $r ) ) {
@@ -46,10 +46,10 @@ class ABHM_Updater {
 
 	public static function inject( $t ) {
 		if ( ! is_object( $t ) ) { return $t; }
-		$base = plugin_basename( ABHM_DIR . 'abrandados-heatmap.php' );
+		$base = plugin_basename( ABHM_DIR . 'hot-finger.php' );
 		$l    = self::latest();
-		$item = (object) array( 'id' => 'github.com/' . self::REPO, 'slug' => 'abrandados-heatmap', 'plugin' => $base, 'new_version' => $l ? $l['version'] : ABHM_VERSION,
-			'url' => 'https://noamdan.com/abrandados-heatmap', 'package' => $l ? $l['zip'] : '', 'tested' => '', 'requires_php' => '7.4' );
+		$item = (object) array( 'id' => 'github.com/' . self::REPO, 'slug' => 'hot-finger', 'plugin' => $base, 'new_version' => $l ? $l['version'] : ABHM_VERSION,
+			'url' => 'https://noamdan.com/hot-finger', 'package' => $l ? $l['zip'] : '', 'tested' => '', 'requires_php' => '7.4' );
 		if ( $l && version_compare( $l['version'], ABHM_VERSION, '>' ) ) {
 			if ( ! isset( $t->response ) ) { $t->response = array(); }
 			$t->response[ $base ] = $item;
@@ -62,12 +62,12 @@ class ABHM_Updater {
 
 	/** Ficha "Ver detalles de la versión". */
 	public static function info( $res, $action, $args ) {
-		if ( 'plugin_information' !== $action || empty( $args->slug ) || 'abrandados-heatmap' !== $args->slug ) { return $res; }
+		if ( 'plugin_information' !== $action || empty( $args->slug ) || 'hot-finger' !== $args->slug ) { return $res; }
 		$l = self::latest(); if ( ! $l ) { return $res; }
 		return (object) array(
-			'name' => 'Abrandados Heatmap', 'slug' => 'abrandados-heatmap', 'version' => $l['version'], 'author' => '<a href="https://abrandados.com">Abrandados | Brand Growth Company</a>',
-			'homepage' => 'https://noamdan.com/abrandados-heatmap', 'download_link' => $l['zip'], 'requires_php' => '7.4',
-			'sections' => array( 'description' => 'Mapa de calor gratuito y de código abierto, con medición que respeta la privacidad.', 'changelog' => nl2br( esc_html( $l['notes'] ) ) ),
+			'name' => 'Hot Finger', 'slug' => 'hot-finger', 'version' => $l['version'], 'author' => '<a href="https://noamdan.com">Daniel Campos Lozada</a> con <a href="https://abrandados.com">Abrandados</a>',
+			'homepage' => 'https://noamdan.com/hot-finger', 'download_link' => $l['zip'], 'requires_php' => '7.4',
+			'sections' => array( 'description' => 'Hot Finger: mapa de calor gratuito y de código abierto para WordPress y WooCommerce, con medición que respeta la privacidad.', 'changelog' => nl2br( esc_html( $l['notes'] ) ) ),
 		);
 	}
 }

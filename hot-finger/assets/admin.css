@@ -259,3 +259,12 @@ svg .dr{stroke-dasharray:1;stroke-dashoffset:0;animation:abhmDraw 700ms var(--ea
 #abhm-backall{margin-bottom:8px;width:100%}
 .abhm-insbar{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:5;background:var(--paper,#F1F1EF);padding:8px 0}
 .abhm-det .dh{margin-bottom:10px}.abhm-det h3{margin:14px 0 8px}
+
+/* Marca Hot Finger (0.7) */
+.abhm-hf{display:flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none}
+.abhm-hf .hfm svg{width:38px;height:auto;display:block}
+.abhm-hf .hft{display:grid;line-height:1.05}.abhm-hf .hft b{font-size:19px;font-weight:800;letter-spacing:-.01em}.abhm-hf .hft i{font-style:normal;font-size:11px;opacity:.75}
+.abhm-rep .rl.abhm-hf{width:auto;min-width:160px}
+.abhm-by{display:flex;align-items:center;gap:10px;margin:0 24px 6px;color:var(--side-text);text-decoration:none;font-size:11px}.abhm-by svg{width:110px;height:auto;color:var(--paper)}
+.abhm-abr svg{width:120px;height:auto;vertical-align:middle;background:var(--forest);color:var(--paper);padding:6px 10px;margin-right:6px}
+@media (max-width:1100px){.abhm-hf .hft,.abhm-by span,.abhm-by svg{display:none}.abhm-logo.abhm-hf{width:40px;overflow:hidden}.abhm-logo.abhm-hf .hfm svg{width:34px}}

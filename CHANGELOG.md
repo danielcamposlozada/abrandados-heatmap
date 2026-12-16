@@ -2,6 +2,11 @@
 
 Formato: Agregado / Cambiado / Corregido. Las versiones siguen `ABHM_VERSION`.
 
+## 0.7.0
+- **Cambiado:** el plugin pasa a llamarse **Hot Finger** (carpeta `hot-finger`, archivo `hot-finger.php`). Autoría de Daniel Campos Lozada (noamdan.com), con Abrandados (abrandados.com) como crédito con su logo y link. Los datos internos conservan el prefijo `abhm`, así que no se pierde nada al migrar.
+- **Agregado:** tema **Noamdan**, con la identidad de noamdan.com (hueso, negro y cobalto, Heebo e IBM Plex Mono, líneas gruesas y esquinas rectas). Es el tema por defecto; los demás se conservan.
+- **Agregado:** marca Hot Finger en el panel (logo con la marca de Noamdan), logo de Abrandados con link en el pie y en "Acerca de y créditos".
+
 ## 0.6.2
 - **Agregado:** al hacer clic en una sección (en la tabla, en el mapa o en la pestaña Secciones) se abre su detalle con los componentes.
 - **Agregado:** botones para volver: "Volver a todas las secciones", "Ver todas las secciones numeradas" y "Quitar marcas del mapa".

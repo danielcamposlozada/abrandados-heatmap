@@ -67,7 +67,7 @@ class ABHM_Alerts {
 				'seen'  => false,
 			);
 			if ( $bad && get_option( 'abhm_alert_email', 0 ) ) {
-				wp_mail( get_option( 'admin_email' ), '[Abrandados Heatmap] Alerta en ' . wp_parse_url( home_url(), PHP_URL_HOST ), end( $list )['text'] );
+				wp_mail( get_option( 'admin_email' ), '[Hot Finger] Alerta en ' . wp_parse_url( home_url(), PHP_URL_HOST ), end( $list )['text'] );
 			}
 		}
 		update_option( 'abhm_alerts', array_slice( $list, -60 ), false );
