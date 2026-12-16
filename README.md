@@ -38,7 +38,9 @@
 - **Capturas históricas**: guarda cómo se veía la página (hace un día, una semana, un mes, un año) y muestra el mapa de calor sobre cada versión.
 - **Embudo**: visitas, producto visto, "Agregar al carrito" y pedidos de WooCommerce, con variación contra el período anterior.
 - **Alertas** cuando algo cambia fuerte (clics por visita, clics en vano, scroll) y **notas** de cambios de diseño marcadas sobre el gráfico.
-- **Informe** listo para imprimir o guardar como PDF.
+- **Informe detallado** para imprimir o guardar como PDF: hallazgos calculados, indicadores contra el período anterior, móvil/tablet/escritorio, zonas calientes por página, elementos con problemas y embudo con tasas.
+- **Datos para IA**: copiá o descargá el informe como Markdown compacto (con glosario e instrucciones) o JSON, listo para pegar en ChatGPT, Claude u otra IA. Pesa unos 6 KB y no incluye datos personales. [Ver un ejemplo](docs/ejemplo-informe-ia.md).
+- **Capturas opcionales** en el informe: las 3 páginas principales con su mapa de calor. Vienen apagadas porque cargan las páginas reales y lo hacen más pesado.
 
 ### Temas de marca
 Abrandados (base), ElectroPC, Compumar, Compumax, Múltiplo, Hardmaster y Astrohard. Los colores y las tipografías de cada marca están en [`assets/themes.css`](abrandados-heatmap/assets/themes.css). La escala del mapa de calor no cambia con el tema: el color significa lo mismo en todas las tiendas.
@@ -61,7 +63,10 @@ Abrandados (base), ElectroPC, Compumar, Compumax, Múltiplo, Hardmaster y Astroh
 ![Versiones guardadas de la página y atajos por época](.github/assets/capturas-historicas.png)
 
 #### Informe
-![Informe del período, listo para guardar como PDF](.github/assets/informe.png)
+![Informe detallado con hallazgos, indicadores, dispositivos y botones para copiar los datos a una IA](.github/assets/informe.png)
+
+#### Créditos dentro del plugin
+![Ajustes con la tarjeta Acerca de y créditos y el pie del panel](.github/assets/ajustes-creditos.png)
 
 #### Temas por marca
 ![Selector de temas en Ajustes](.github/assets/temas.png)
@@ -117,7 +122,7 @@ La vista previa con datos de demostración está en `tests/demo/preview.html` (a
 
 ## Estado
 
-Versión **0.4.2**. En producción en seis tiendas de Abrandados. Ver [`CHANGELOG.md`](CHANGELOG.md).
+Versión **0.5.0**. En producción en seis tiendas de Abrandados. Ver [`CHANGELOG.md`](CHANGELOG.md).
 
 ## English summary
 

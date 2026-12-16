@@ -1,10 +1,14 @@
 <?php
 /**
  * Plugin Name: Abrandados Heatmap
- * Description: Mapas de calor, capturas y KPIs de diseño para tiendas WordPress/WooCommerce. Producto de Abrandados.
- * Version: 0.4.2
+ * Plugin URI: https://noamdan.com/abrandados-heatmap
+ * Description: Mapas de calor, capturas y KPIs de diseño para tiendas WordPress/WooCommerce. Producto de Abrandados; diseño y desarrollo de Daniel Campos Lozada (noamdan.com).
+ * Version: 0.5.0
  * Requires PHP: 7.4
  * Author: Abrandados | Brand Growth Company
+ * Author URI: https://abrandados.com
+ * License: MIT
+ * License URI: https://opensource.org/licenses/MIT
  * Text Domain: abrandados-heatmap
  */
 
@@ -12,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ABHM_VERSION', '0.4.2' );
+define( 'ABHM_VERSION', '0.5.0' );
 define( 'ABHM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ABHM_URL', plugin_dir_url( __FILE__ ) );
 

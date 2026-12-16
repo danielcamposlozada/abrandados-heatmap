@@ -36,6 +36,7 @@ class ABHM_Admin {
 			'api'      => esc_url_raw( rest_url( 'abhm/v1/' ) ),
 			'nonce'    => wp_create_nonce( 'wp_rest' ),
 			'home'     => home_url( '/' ),
+			'version'  => ABHM_VERSION,
 			'settings' => self::settings(),
 			'wc'       => function_exists( 'wc_get_orders' ),
 		) ) . ';', 'before' );

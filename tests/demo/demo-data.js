@@ -14,7 +14,10 @@
 			'<section class="grid"><div class="p" data-hot="' + (v ? 3 : 5) + '"><i data-dead="1.5"></i><b>Notebook Gamer 15"</b><span>$1.499.999</span></div><div class="p" data-hot="3.6"><i></i><b>Placa de video 8GB</b><span>$899.900</span></div><div class="p" data-hot="2.1"><i></i><b>Monitor 27" 144Hz</b><span>$412.300</span></div><div class="p" data-hot=".9"><i></i><b>Teclado mecánico</b><span>$98.700</span></div><div class="p" data-hot="1.3"><i></i><b>Mouse inalámbrico</b><span>$41.200</span></div><div class="p" data-hot=".7"><i></i><b>Auriculares</b><span>$77.000</span></div><div class="p" data-hot=".5"><i></i><b>Silla gamer</b><span>$289.000</span></div><div class="p" data-hot=".4"><i></i><b>Webcam HD</b><span>$52.400</span></div></section>' +
 			'<section class="band">Envío gratis desde $150.000 · Garantía oficial · Retiro en sucursal<small>Consultá condiciones y medios de pago en cada producto.</small></section><footer class="foot"><a href="#">Contacto</a><a href="#">Políticas</a><a href="#">Redes</a><a href="#">Medios de pago</a></footer></body></html>';
 	}
-	function frameDoc() { var f = document.querySelector('.abhm-view iframe'); return f && f.contentDocument; }
+	var ghost = null;
+	function ensureGhost() { if (ghost || !document.body) { return; } ghost = document.createElement('iframe'); ghost.setAttribute('aria-hidden', 'true'); ghost.style.cssText = 'position:fixed;left:-9999px;top:0;width:1280px;height:900px;border:0'; ghost.srcdoc = html(false); ghost.onload = function () { ghost.style.height = ghost.contentDocument.documentElement.scrollHeight + 'px'; }; document.body.appendChild(ghost); }
+	document.addEventListener('DOMContentLoaded', ensureGhost);
+	function frameDoc() { var f = document.querySelector('.abhm-view iframe'); if (f && f.contentDocument) { return f.contentDocument; } ensureGhost(); return ghost && ghost.contentDocument && ghost.contentDocument.body && ghost.contentDocument.body.children.length ? ghost.contentDocument : null; }
 	function cellsFor(doc, W, H, m, dv, variant) {
 		seed = 7 + (variant || 0); var cells = {}, base = 60 * m;
 		function add(t, x, y, h) { var cx = Math.max(0, Math.min(99, Math.floor(x / W * 100))), cy = Math.max(0, Math.floor(y / 20)), k = t + '_' + cx + '_' + cy; if (!cells[k]) { cells[k] = [t, cx, cy, 0]; } cells[k][3] += h; }
@@ -41,7 +44,7 @@
 		pageHtml: function () { return html(false); },
 		api: function (path, opt, S) {
 			var q = {}; (path.split('?')[1] || '').split('&').forEach(function (p) { var kv = p.split('='); q[kv[0]] = decodeURIComponent(kv[1] || ''); });
-			var ep = path.split('?')[0], off = +q.offset || 0, m = (MULT[S.range] || 3.5) * (off ? .88 : 1), dv = S.device === '1' ? .55 : 1;
+			var ep = path.split('?')[0], off = +q.offset || 0, m = (MULT[S.range] || 3.5) * (off ? .88 : 1), dvc = q.device !== undefined ? q.device : S.device, dv = dvc === '1' ? .55 : (dvc === '2' ? .2 : (dvc === '0' ? 1.1 : 1));
 			if (ep === 'settings') { S.settings = Object.assign({}, S.settings, JSON.parse((opt && opt.body) || '{}')); return S.settings; }
 			if (ep === 'alerts') { return ALERTS.slice(); } if (ep === 'alerts/seen') { ALERTS.forEach(function (a) { a.seen = true; }); return ALERTS.slice(); }
 			if (ep === 'notes') { if (opt && opt.method === 'POST') { var b = JSON.parse(opt.body); NOTES.push({ ts: Date.now() / 1000, text: b.text }); } return NOTES.slice().reverse(); }
@@ -62,7 +65,7 @@
 			if (ep === 'data') {
 				var pages = PAGES.map(function (p, i) { var v = Math.round(p[1] * m * dv); return { key: key(i), path: p[0], views: v, clicks: Math.round(p[2] * m * dv), rage: Math.round(p[3] * m * dv), dead: Math.round(p[7] * m * dv), scroll: p[4], r50: p[5], r90: p[6] }; });
 				var res = { pages: pages, series: series(m, off), layout: 1, since: '2026-12-01 00:00:00', until: '2026-12-15 00:00:00', notes: off ? [] : NOTES };
-				if (q.page && doc) { var fr = document.querySelector('.abhm-view iframe'); res.cells = cellsFor(doc, fr.clientWidth, doc.documentElement.scrollHeight, m, dv, off ? 31 : 0); }
+				if (q.page && doc) { var fr = document.querySelector('.abhm-view iframe') || ghost; res.cells = cellsFor(doc, fr.clientWidth, doc.documentElement.scrollHeight, m, dv, off ? 31 : 0); }
 				return res;
 			}
 			return {};

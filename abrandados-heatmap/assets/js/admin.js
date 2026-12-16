@@ -123,11 +123,13 @@
 			}).join('');
 		}).join('');
 	}
+	var SITE_URL = 'https://abrandados.com/?utm_source=plugin&utm_medium=heatmap-footer&utm_campaign=abrandados-heatmap';
+	function footHtml() { return '<footer class="abhm-foot"><span>Abrandados Heatmap' + (A.version ? ' v' + esc(A.version) : '') + '</span><span aria-hidden="true">·</span><span>Hecho por <a href="' + SITE_URL + '" target="_blank" rel="noopener">Abrandados | Brand Growth Company</a></span><span aria-hidden="true">·</span><a href="#" data-credits>Créditos</a></footer>'; }
 	function shell(title, kick) {
 		applyTheme();
 		root.innerHTML = '<aside class="abhm-side"><div class="abhm-logo">' + LOGO + '</div><div class="abhm-prod">Heatmap</div><nav class="abhm-nav" aria-label="Secciones del panel">' + navHtml() +
 			'</nav><div class="abhm-grow"></div><div class="abhm-status"><span class="abhm-dot ' + (S.settings.enabled && !S.settings.killed ? 'on' : '') + '"></span><span>' + (S.settings.killed ? 'Apagado (wp-config)' : (S.settings.enabled ? 'Midiendo' : 'En pausa')) + '</span></div><div class="abhm-tag">Creamos marcas que se instalan y crecen.</div></aside>' +
-			'<main class="abhm-main"><header class="abhm-top"><div><span class="abhm-kick">' + kick + '</span><h1>' + title + '</h1></div><div class="abhm-filters">' + (NOFILTER[S.tab] ? '' : seg(RANGES, S.range, 'range') + seg(DEV, S.device, 'device')) + '</div></header><div id="abhm-body">' + skel() + '</div></main>';
+			'<main class="abhm-main"><header class="abhm-top"><div><span class="abhm-kick">' + kick + '</span><h1>' + title + '</h1></div><div class="abhm-filters">' + (NOFILTER[S.tab] ? '' : seg(RANGES, S.range, 'range') + seg(DEV, S.device, 'device')) + '</div></header><div id="abhm-body">' + skel() + '</div>' + footHtml() + '</main>';
 	}
 	var REDUCED = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	function animate(body) {
@@ -243,14 +245,14 @@
 			var col = v > 0 ? '199,5,7' : '2,191,206', g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, 'rgba(' + col + ',' + a + ')'); g.addColorStop(1, 'rgba(' + col + ',0)'); ctx.fillStyle = g; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
 		});
 	}
-	function mountFrame(host, ready) {
+	function mountFrame(host, ready, key) {
 		var W = WIDTH[S.device] || 1280;
 		host.classList.toggle('phone', S.device === '1');
 		var wrap = d.createElement('div'); wrap.className = 'abhm-wrap'; wrap.style.width = W + 'px';
 		var fr = d.createElement('iframe'); fr.style.width = W + 'px'; fr.style.height = '900px'; fr.setAttribute('tabindex', '-1');
-		var cv = d.createElement('canvas'), hl = d.createElement('div'), vl = d.createElement('div'); hl.className = 'abhm-hlbox'; vl.className = 'abhm-veil'; vl.style.opacity = (S.tab === 'map' && S.heat) ? S.veil : 0;
+		var cv = d.createElement('canvas'), hl = d.createElement('div'), vl = d.createElement('div'); hl.className = 'abhm-hlbox'; vl.className = 'abhm-veil'; vl.style.opacity = (key || (S.tab === 'map' && S.heat)) ? S.veil : 0;
 		wrap.appendChild(fr); wrap.appendChild(vl); wrap.appendChild(cv); wrap.appendChild(hl); host.innerHTML = ''; host.appendChild(wrap);
-		var pg = pageObj(), done = false;
+		var pg = key ? (S.data.pages.filter(function (x) { return x.key === key; })[0] || {}) : pageObj(), done = false;
 		function fit() { var doc = fr.contentDocument, H = Math.max(600, doc.documentElement.scrollHeight), sc = host.clientWidth / W; fr.style.height = H + 'px'; wrap.style.transform = 'scale(' + sc + ')'; host.style.height = (H * sc) + 'px'; return { fr: fr, doc: doc, W: W, H: H, sc: sc, wrap: wrap, cv: cv, hl: hl, host: host }; }
 		/* El alto de la página debe ser el que vio la gente: se fijan las unidades vh (si no, crecen al agrandar el iframe) y se cargan las imágenes diferidas. */
 		function freeze(doc) {
@@ -264,7 +266,7 @@
 			var last = 0, tries = 0;
 			(function settle() { var c = fit(); tries++; if (tries < 6 && Math.abs(c.H - last) > 8) { last = c.H; w.setTimeout(settle, 650); return; } ready(c); })();
 		};
-		if (S.snap !== 'live') { api('snap?id=' + S.snap).then(function (r) { fr.srcdoc = r.html || '<p>La captura no tiene contenido.</p>'; }).catch(function () { S.snap = 'live'; fr.src = frameUrl(pg); }); }
+		if (!key && S.snap !== 'live') { api('snap?id=' + S.snap).then(function (r) { fr.srcdoc = r.html || '<p>La captura no tiene contenido.</p>'; }).catch(function () { S.snap = 'live'; fr.src = frameUrl(pg); }); }
 		else if (A.demo) { fr.srcdoc = w.ABHM_DEMO.pageHtml(); } else { fr.src = frameUrl(pg); }
 	}
 	function frameUrl(pg) { var p = pg.path || '/'; return (A.home || '/').replace(/\/$/, '') + p + (p.indexOf('?') < 0 ? '?abhm_view=1' : '&abhm_view=1'); }
@@ -583,22 +585,156 @@
 		}
 	};
 
-	/* ---------- Informe (para imprimir o guardar como PDF) ---------- */
+	/* ---------- Informe: detallado, para PDF, para IA y con capturas opcionales ---------- */
+	function rpD(a, b) { return b ? Math.round((a - b) / b * 1000) / 10 : null; }
+	function rpT(data) {
+		var o = { v: 0, c: 0, r: 0, dd: 0, sd: 0, a50: 0, a90: 0 };
+		(data && data.pages ? data.pages : []).forEach(function (x) { o.v += x.views; o.c += x.clicks; o.r += x.rage; o.dd += x.dead; o.sd += x.scroll * x.views; o.a50 += x.r50 * x.views; o.a90 += x.r90 * x.views; });
+		o.scroll = o.v ? Math.round(o.sd / o.v) : 0; o.reach50 = o.v ? Math.round(o.a50 / o.v) : 0; o.reach90 = o.v ? Math.round(o.a90 / o.v) : 0;
+		o.cpv = o.v ? Math.round(o.c / o.v * 100) / 100 : 0; o.rageRate = o.c ? Math.round(o.r / o.c * 1000) / 10 : 0; o.deadRate = o.c ? Math.round(o.dd / o.c * 1000) / 10 : 0;
+		delete o.sd; delete o.a50; delete o.a90; return o;
+	}
+	function rpZones(cells) {
+		var tot = { 1: 0, 2: 0, 4: 0 }, by = { 1: {}, 2: {}, 4: {} }, dec = [], t3 = 0, i;
+		cells.forEach(function (x) {
+			if (by[x[0]]) { var b = Math.floor(x[2] * 20 / 500); by[x[0]][b] = (by[x[0]][b] || 0) + x[3]; tot[x[0]] += x[3]; }
+			else if (x[0] === 3) { t3 += x[3]; dec[x[1]] = (dec[x[1]] || 0) + x[3]; }
+		});
+		function top(ty, n) { return Object.keys(by[ty]).map(function (k) { return { from_px: +k * 500, to_px: (+k + 1) * 500, count: by[ty][k], share_pct: tot[ty] ? Math.round(by[ty][k] / tot[ty] * 1000) / 10 : 0 }; }).sort(function (a, b) { return b.count - a.count; }).slice(0, n); }
+		var reach = {}; [10, 30, 50, 70, 90].forEach(function (p) { var s = 0; for (i = Math.floor(p / 10); i < 10; i++) { s += dec[i] || 0; } reach[p] = t3 ? Math.round(s / t3 * 100) : null; });
+		return { hot_clicks: top(1, 3), hot_rage: top(2, 2), hot_dead: top(4, 2), reach_pct: reach };
+	}
+	function rpBuild(r) {
+		var els = (r[0] && r[0].elements) || [], f = r[1] || {}, fp = r[2] || {}, devs = r[4] || [], pcs = r[5] || [], data = S.data, prev = S.prev;
+		var cur = rpT(data), pr = prev ? rpT(prev) : null, host = (A.home || '').replace(/^https?:\/\//, '').replace(/\/$/, '') || 'la tienda';
+		var since = data.since, until = data.until, ms = Date.parse(since.replace(' ', 'T') + 'Z'), me = Date.parse(until.replace(' ', 'T') + 'Z');
+		var rg = RANGES.filter(function (x) { return x[0] === S.range; })[0][1], dv = DEV.filter(function (x) { return x[0] === S.device; })[0][1];
+		var pbk = {}; if (prev) { prev.pages.forEach(function (x) { pbk[x.key] = x; }); }
+		var pages = data.pages.slice(0, 10).map(function (x) {
+			var pp = pbk[x.key], fl = [];
+			if (x.views >= MIN_VIEWS) { if (x.clicks >= 20 && x.rage / x.clicks >= .08) { fl.push('clics en vano altos'); } if (x.clicks >= 20 && x.dead / x.clicks >= .15) { fl.push('clics muertos altos'); } if (x.scroll < 35) { fl.push('scroll bajo'); } } else { fl.push('pocos datos'); }
+			return { path: x.path, key: x.key, views: x.views, clicks: x.clicks, clicks_per_view: x.views ? Math.round(x.clicks / x.views * 100) / 100 : 0, rage: x.rage, dead: x.dead, scroll_avg_pct: x.scroll, reach_50_pct: x.r50, reach_90_pct: x.r90, views_change_pct: pp ? rpD(x.views, pp.views) : null, flags: fl };
+		});
+		var rows = els.map(function (x) { var h = humanSel(x.selector); return { kind: h[0], selector: h[1], path: x.path, clicks: x.clicks, share_pct: r[0].total_clicks ? Math.round(x.clicks / r[0].total_clicks * 1000) / 10 : 0, rage: x.rage, dead: x.dead }; });
+		var issues = rows.filter(function (x) { return x.rage + x.dead >= 5 && (x.rage + x.dead) / Math.max(1, x.clicks) >= .1; }).sort(function (a, b) { return (b.rage + b.dead) - (a.rage + a.dead); }).slice(0, 8);
+		var dtot = devs.reduce(function (a, x) { return a + rpT(x).v; }, 0);
+		var devices = devs.map(function (x, i) { var t = rpT(x); return { device: DEV[i + 1][1], views: t.v, share_pct: dtot ? Math.round(t.v / dtot * 1000) / 10 : 0, clicks: t.c, clicks_per_view: t.cpv, rage_rate_pct: t.rageRate, dead_rate_pct: t.deadRate, scroll_avg_pct: t.scroll }; });
+		var zones = data.pages.slice(0, 3).map(function (x, i) { var cl = (pcs[i] && pcs[i].cells) || []; S.repCells = S.repCells || {}; S.repCells[x.key] = cl; var z = rpZones(cl); z.path = x.path; z.key = x.key; z.views = x.views; return z; });
+		var fr = { views: f.views || 0, categories: f.categories || 0, product_views: f.products || 0, add_to_cart_clicks: f.add_to_cart || 0, orders: f.orders === undefined ? null : f.orders };
+		fr.rates = { product_view_per_visit_pct: fr.views ? Math.round(fr.product_views / fr.views * 1000) / 10 : null, add_to_cart_per_product_view_pct: fr.product_views ? Math.round(fr.add_to_cart_clicks / fr.product_views * 1000) / 10 : null, orders_per_add_to_cart_pct: fr.orders !== null && fr.add_to_cart_clicks ? Math.round(fr.orders / fr.add_to_cart_clicks * 1000) / 10 : null };
+		var fprev = prev ? { views: fp.views || 0, product_views: fp.products || 0, add_to_cart_clicks: fp.add_to_cart || 0, orders: fp.orders === undefined ? null : fp.orders } : null;
+		var alerts = (S.alerts || []).filter(function (a) { return a.ts * 1000 >= ms && a.ts * 1000 <= me; }).slice(0, 8).map(function (a) { return { date: new Date(a.ts * 1000).toISOString().slice(0, 10), level: a.level === 'bad' ? 'negativa' : 'positiva', text: a.text }; });
+		var R = {
+			schema: 'abrandados-heatmap-report/1', version: A.version || '', generated: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC', site: host,
+			period: { label: rg, since: since.slice(0, 10), until: until.slice(0, 10), days: Math.max(1, Math.round((me - ms) / 864e5)), device_filter: dv }, sampling_pct: (S.settings && S.settings.sample) || 100,
+			kpis: { current: cur, previous: pr }, devices: devices, pages: pages, zones: zones, elements: { top: rows.slice(0, 12), issues: issues }, funnel: { current: fr, previous: fprev },
+			series: data.series, notes: (data.notes || []).map(function (n) { return { date: new Date(n.ts * 1000).toISOString().slice(0, 10), text: n.text }; }), alerts: alerts
+		};
+		R.insights = rpInsights(R); return R;
+	}
+	function rpInsights(R) {
+		var L = [], c = R.kpis.current, p = R.kpis.previous, fx = function (n) { return Math.abs(n).toLocaleString('es-AR'); };
+		function add(l, t) { L.push({ level: l, text: t }); }
+		if (c.v < MIN_VIEWS) { add('info', 'Hay pocos datos (' + num(c.v) + ' vistas medidas). Tomá las tendencias como orientativas.'); }
+		if (p && p.v >= MIN_VIEWS) {
+			var dv = rpD(c.v, p.v), dc = rpD(c.cpv, p.cpv);
+			if (dv !== null && Math.abs(dv) >= 20) { add(dv > 0 ? 'ok' : 'warn', 'Las vistas medidas ' + (dv > 0 ? 'subieron ' : 'bajaron ') + fx(dv) + '% contra el período anterior (' + num(p.v) + ' a ' + num(c.v) + ').'); }
+			if (dc !== null && Math.abs(dc) >= 15) { add(dc > 0 ? 'ok' : 'warn', 'Los clics por visita ' + (dc > 0 ? 'subieron ' : 'bajaron ') + fx(dc) + '% (' + p.cpv + ' a ' + c.cpv + ').'); }
+		}
+		if (c.c >= 50 && c.rageRate >= 5) {
+			var pr = R.pages.slice().sort(function (a, b) { return b.rage - a.rage; })[0];
+			add('bad', 'El ' + c.rageRate + '% de los clics son en vano (repetidos sobre algo que no responde).' + (pr && pr.rage ? ' La página con más casos es ' + pr.path + ' (' + num(pr.rage) + ').' : ''));
+		}
+		if (c.c >= 50 && c.deadRate >= 10) {
+			var de = R.elements.issues.slice().sort(function (a, b) { return b.dead - a.dead; })[0];
+			add('bad', 'El ' + c.deadRate + '% de los clics son muertos (sobre algo que no es clicable).' + (de && de.dead ? ' El elemento con más casos: ' + de.kind.toLowerCase() + ' ' + de.selector + ' en ' + de.path + ' (' + num(de.dead) + ').' : ''));
+		}
+		var tp = R.pages[0]; if (tp && tp.views >= MIN_VIEWS && tp.scroll_avg_pct < 40) { add('warn', 'En ' + tp.path + ' (la más vista) el scroll medio llega solo al ' + tp.scroll_avg_pct + '%: lo importante tiene que estar arriba.'); }
+		var dd = R.devices.filter(function (x) { return x.device === 'Escritorio'; })[0], dm = R.devices.filter(function (x) { return x.device === 'Móvil'; })[0];
+		if (dd && dm && dm.views >= MIN_VIEWS && dd.views >= MIN_VIEWS) {
+			if (dm.rage_rate_pct >= 5 && dm.rage_rate_pct >= dd.rage_rate_pct * 1.5) { add('warn', 'En móvil los clics en vano son ' + dm.rage_rate_pct + '% contra ' + dd.rage_rate_pct + '% en escritorio: revisá zonas táctiles y respuesta de los botones.'); }
+			if (dm.share_pct >= 50) { add('info', 'El ' + dm.share_pct + '% de las vistas es móvil: el diseño móvil es el principal.'); }
+		}
+		var fr = R.funnel.current, rt = fr.rates;
+		if (fr.product_views >= 30 && rt.add_to_cart_per_product_view_pct !== null && rt.add_to_cart_per_product_view_pct < 5) { add('warn', 'Solo el ' + rt.add_to_cart_per_product_view_pct + '% de quienes ven un producto hace clic en "Agregar al carrito". Revisá precio, fotos y el botón en la ficha.'); }
+		if (fr.orders !== null && fr.add_to_cart_clicks >= 30 && rt.orders_per_add_to_cart_pct !== null && rt.orders_per_add_to_cart_pct < 20) { add('info', 'Hay ' + num(fr.add_to_cart_clicks) + ' clics en "Agregar al carrito" y ' + num(fr.orders) + ' pedidos (' + rt.orders_per_add_to_cart_pct + '%). El carrito y el pago no se miden, por privacidad.'); }
+		if (!L.length) { add('info', 'Sin cambios fuertes en este período.'); }
+		return L;
+	}
+	var RP_GLOSS = { views: 'Vistas medidas: visitas a páginas en las que se registró scroll (no son sesiones únicas).', clicks: 'Clics: clics sobre la página.', rage: 'Clics en vano: ráfagas de clics repetidos sobre el mismo punto; suelen indicar algo que parece interactivo y no responde.', dead: 'Clics muertos: clics sobre elementos que no son clicables.', scroll_avg_pct: 'Scroll medio: profundidad media alcanzada en la página, en porcentaje de su alto.', reach_pct: 'Llegan al N%: porcentaje de visitas que llegó al menos hasta ese porcentaje de la página.', hot_bands: 'Franjas: tramos de 500 px medidos desde el inicio de la página (en escritorio).', sampling_pct: 'Muestreo: porcentaje de visitas que se miden. Si es menor a 100, los números son una muestra.' };
+	function rpMd(R) {
+		var L = [], c = R.kpis.current, p = R.kpis.previous;
+		function T(h, rs) { L.push('| ' + h.join(' | ') + ' |'); L.push('|' + h.map(function () { return '---'; }).join('|') + '|'); rs.forEach(function (x) { L.push('| ' + x.join(' | ') + ' |'); }); L.push(''); }
+		function ch(a, b) { var v = rpD(a, b); return v === null ? 's/d' : (v > 0 ? '+' : '') + v + '%'; }
+		var band = function (x) { return x.from_px + '-' + x.to_px + 'px ' + x.share_pct + '%'; };
+		L.push('# Informe de comportamiento: ' + R.site, '');
+		L.push('Período: ' + R.period.since + ' a ' + R.period.until + ' (' + R.period.label + ', ' + R.period.days + ' días). Dispositivo: ' + R.period.device_filter + '. Muestreo: ' + R.sampling_pct + '%. Generado ' + R.generated + ' por Abrandados Heatmap' + (R.version ? ' v' + R.version : '') + '. Sin datos personales: no hay IP, cookies ni contenido escrito por las personas.', '');
+		L.push('## Instrucciones para la IA', '', 'Actuá como analista de CRO y UX de e-commerce. Con estos datos: 1) priorizá los 5 problemas con más impacto probable en ventas, con la evidencia numérica de cada uno; 2) proponé un cambio concreto por problema y cómo medir si funcionó; 3) indicá qué datos faltan o son poco confiables. Respondé en español y no inventes cifras que no estén acá.', '');
+		L.push('## Glosario', ''); Object.keys(RP_GLOSS).forEach(function (k) { L.push('- ' + RP_GLOSS[k]); }); L.push('');
+		L.push('## Hallazgos calculados', ''); R.insights.forEach(function (x) { L.push('- [' + x.level + '] ' + x.text); }); L.push('');
+		L.push('## Indicadores (actual vs anterior)', '');
+		var kr = [['Vistas medidas', 'v'], ['Clics', 'c'], ['Clics por visita', 'cpv'], ['Clics en vano', 'r'], ['% en vano sobre clics', 'rageRate'], ['Clics muertos', 'dd'], ['% muertos sobre clics', 'deadRate'], ['Scroll medio %', 'scroll'], ['Llegan al 50% de la página %', 'reach50'], ['Llegan al 90% %', 'reach90']];
+		T(['Indicador', 'Actual', 'Anterior', 'Cambio'], kr.map(function (k) { return [k[0], c[k[1]], p ? p[k[1]] : 's/d', p ? ch(c[k[1]], p[k[1]]) : 's/d']; }));
+		L.push('## Dispositivos', ''); T(['Dispositivo', 'Vistas', '% vistas', 'Clics/visita', '% en vano', '% muertos', 'Scroll %'], R.devices.map(function (x) { return [x.device, x.views, x.share_pct, x.clicks_per_view, x.rage_rate_pct, x.dead_rate_pct, x.scroll_avg_pct]; }));
+		L.push('## Páginas (top 10 por vistas)', ''); T(['Página', 'Vistas', 'Cambio vistas', 'Clics', 'En vano', 'Muertos', 'Scroll %', '50%', '90%', 'Señales'], R.pages.map(function (x) { return [x.path, x.views, x.views_change_pct === null ? 's/d' : x.views_change_pct + '%', x.clicks, x.rage, x.dead, x.scroll_avg_pct, x.reach_50_pct, x.reach_90_pct, x.flags.join(', ') || '-']; }));
+		L.push('## Zonas por página (top 3)', ''); R.zones.forEach(function (z) { L.push('- ' + z.path + ' (' + z.views + ' vistas). Clics más densos: ' + (z.hot_clicks.map(band).join('; ') || 's/d') + '. En vano: ' + (z.hot_rage.map(band).join('; ') || 'ninguno') + '. Muertos: ' + (z.hot_dead.map(band).join('; ') || 'ninguno') + '. Llegan al 30/50/70/90% de la página: ' + [30, 50, 70, 90].map(function (k) { return z.reach_pct[k] === null ? 's/d' : z.reach_pct[k] + '%'; }).join(' / ') + '.'); }); L.push('');
+		L.push('## Elementos más usados', ''); T(['Tipo', 'Selector', 'Página', 'Clics', '% clics', 'En vano', 'Muertos'], R.elements.top.map(function (x) { return [x.kind, '`' + x.selector + '`', x.path, x.clicks, x.share_pct, x.rage, x.dead]; }));
+		if (R.elements.issues.length) { L.push('## Elementos con problemas (en vano + muertos)', ''); T(['Tipo', 'Selector', 'Página', 'Clics', 'En vano', 'Muertos'], R.elements.issues.map(function (x) { return [x.kind, '`' + x.selector + '`', x.path, x.clicks, x.rage, x.dead]; })); }
+		var f = R.funnel.current, fp = R.funnel.previous; L.push('## Embudo (sin carrito ni pago: no se miden)', '');
+		T(['Etapa', 'Actual', 'Anterior'], [['Visitas medidas', f.views, fp ? fp.views : 's/d'], ['Vieron un producto', f.product_views, fp ? fp.product_views : 's/d'], ['Clic en Agregar al carrito', f.add_to_cart_clicks, fp ? fp.add_to_cart_clicks : 's/d'], ['Pedidos (WooCommerce)', f.orders === null ? 's/d' : f.orders, fp && fp.orders !== null ? fp.orders : 's/d']]);
+		L.push('Tasas: producto visto por visita ' + f.rates.product_view_per_visit_pct + '%; agregar al carrito por producto visto ' + f.rates.add_to_cart_per_product_view_pct + '%; pedidos por clic en agregar ' + f.rates.orders_per_add_to_cart_pct + '%.', '');
+		L.push('## Serie temporal', ''); T(['Fecha', 'Vistas', 'Clics', 'En vano'], R.series.map(function (x) { return [x.t, x.views, x.clicks, x.rage]; }));
+		if (R.notes.length) { L.push('## Notas de cambios de diseño', ''); R.notes.forEach(function (n) { L.push('- ' + n.date + ': ' + n.text); }); L.push(''); }
+		if (R.alerts.length) { L.push('## Alertas del período', ''); R.alerts.forEach(function (n) { L.push('- ' + n.date + ' (' + n.level + '): ' + n.text); }); L.push(''); }
+		L.push('## Preguntas sugeridas', '', '- ¿Qué cambio en las páginas con más clics en vano o muertos aumentaría más las ventas?', '- ¿Qué pasó en los días con picos o caídas, y las notas de cambios lo explican?', '- ¿Qué diferencias de comportamiento hay entre móvil y escritorio, y qué haría distinto en cada uno?', '');
+		return L.join('\n');
+	}
+	function rpJson(R) { var o = {}; Object.keys(R).forEach(function (k) { o[k] = R[k]; }); o.glossary = RP_GLOSS; return JSON.stringify(o, null, 1); }
+	function rpSave(name, text, mime) { var b = new Blob([text], { type: mime + ';charset=utf-8' }), u = URL.createObjectURL(b), a = d.createElement('a'); a.href = u; a.download = name; d.body.appendChild(a); a.click(); a.remove(); w.setTimeout(function () { URL.revokeObjectURL(u); }, 2000); }
+	function rpName(R, ext) { return 'informe-heatmap-' + R.site.replace(/[^a-z0-9]+/gi, '-') + '-' + R.period.until + '.' + ext; }
+	function rpMsg(t) { var m = d.getElementById('abhm-aimsg'); if (m) { m.textContent = t; } }
+	function rpCopy(text) {
+		function fb() { var ta = d.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; d.body.appendChild(ta); ta.select(); var ok = false; try { ok = d.execCommand('copy'); } catch (e) { ok = false; } ta.remove(); rpMsg(ok ? 'Copiado. Pegalo en tu IA.' : 'No se pudo copiar: usá "Descargar .md".'); }
+		if (w.navigator.clipboard && w.navigator.clipboard.writeText) { w.navigator.clipboard.writeText(text).then(function () { rpMsg('Copiado. Pegalo en tu IA.'); }, fb); } else { fb(); }
+	}
+	function rpShots() {
+		var box = d.getElementById('abhm-shots'), R = S.rep; if (!box) { return; }
+		if (!S.shots || !R) { box.innerHTML = ''; return; }
+		box.innerHTML = '<h2>Capturas con mapa de calor de clics</h2><div class="abhm-shotgrid">' + R.zones.map(function (z, i) { return '<figure class="abhm-shot"><div class="abhm-view mini" id="abhm-shot-' + i + '"></div><figcaption>' + esc(z.path) + ' · primeros 1700 px de la página</figcaption></figure>'; }).join('') + '</div>';
+		R.zones.forEach(function (z, i) {
+			var host = d.getElementById('abhm-shot-' + i); if (!host) { return; }
+			mountFrame(host, function (c) { drawHeat(c.cv, (S.repCells && S.repCells[z.key]) || [], c.W, c.H, 1); c.host.style.height = Math.min(c.H, 1700) * c.sc + 'px'; c.host.style.overflow = 'hidden'; }, z.key);
+		});
+	}
 	VIEWS.report = {
-		title: 'Informe del período', kick: 'Listo para compartir',
-		load: function () { return Promise.all([loadData(), api('elements?' + qs()), api('funnel?' + qs()), refreshAlerts()]); },
-		html: function (r) {
-			var t = totals(S.data), p = totals(S.prev), els = r[1].elements.slice(0, 8), f = r[2], rg = RANGES.filter(function (x) { return x[0] === S.range; })[0][1], host = (A.home || '').replace(/^https?:\/\//, '').replace(/\/$/, '') || 'la tienda';
-			var top = S.data.pages.slice(0, 8), notes = S.data.notes || [];
-			return '<div class="abhm-card abhm-rep"><div class="rhead"><div class="rl">' + LOGO + '</div><div><b>Informe de comportamiento</b><div class="mut">' + esc(host) + ' · ' + rg.toLowerCase() + ' · ' + esc(S.data.since.slice(0, 10)) + ' a ' + esc(S.data.until.slice(0, 10)) + '</div></div><button class="abhm-btn g noprint" data-print>Descargar PDF</button></div>' +
-				'<h2>Resumen</h2><table><tr><th>Indicador</th><th>Este período</th><th>Anterior</th><th>Cambio</th></tr>' +
-				[['Vistas medidas', t.v, p.v, false], ['Clics', t.c, p.c, false], ['Clics en vano', t.r, p.r, true], ['Clics muertos', t.dd, p.dd, true]].map(function (x) { return '<tr><td>' + x[0] + '</td><td><b>' + num(x[1]) + '</b></td><td>' + num(x[2]) + '</td><td>' + delta(x[1], x[2], x[3]) + '</td></tr>'; }).join('') + '</table>' +
+		title: 'Informe del período', kick: 'Detallado, listo para compartir y para IA',
+		load: function () {
+			S.shots = false;
+			return loadData().then(function () {
+				var top3 = S.data.pages.slice(0, 3);
+				return Promise.all([api('elements?' + qs()), api('funnel?' + qs()), api('funnel?' + qs('&offset=1')), refreshAlerts(), Promise.all(DEV.slice(1).map(function (x) { return api('data?range=' + S.range + '&device=' + x[0]); })), Promise.all(top3.map(function (x) { return api('data?' + qs('&page=' + x.key)); }))]);
+			}).then(function (r) { S.rep = rpBuild(r); return S.rep; });
+		},
+		html: function (R) {
+			var c = R.kpis.current, p = R.kpis.previous, f = R.funnel.current, fp = R.funnel.previous, notes = S.data.notes || [], band = function (x) { return x.from_px + '–' + x.to_px + ' px: <b>' + x.share_pct + '%</b>'; };
+			var md = rpMd(R), kb = Math.round(md.length / 102.4) / 10, tok = Math.round(md.length / 4 / 100) * 100;
+			function kr(n, k, inv, suf) { return '<tr><td>' + n + '</td><td><b>' + num(c[k]) + (suf || '') + '</b></td><td>' + (p ? num(p[k]) + (suf || '') : '—') + '</td><td>' + (p ? delta(c[k], p[k], inv) : '') + '</td></tr>'; }
+			var ins = R.insights.map(function (x) { var lab = { bad: 'Revisar', warn: 'Atención', ok: 'Bien', info: 'Nota' }[x.level]; return '<li><span class="pill ' + (x.level === 'info' ? 'n' : x.level) + '">' + lab + '</span> ' + esc(x.text) + '</li>'; }).join('');
+			return '<div class="abhm-card abhm-rep"><div class="rhead"><div class="rl">' + LOGO + '</div><div><b>Informe de comportamiento</b><div class="mut">' + esc(R.site) + ' · ' + R.period.label.toLowerCase() + ' · ' + R.period.since + ' a ' + R.period.until + ' · ' + R.period.device_filter + '</div></div><button class="abhm-btn g noprint" data-print>Descargar PDF</button></div>' +
+				'<h2>Lo más importante</h2><ul class="ex rins">' + ins + '</ul>' +
+				'<h2>Indicadores</h2><table><tr><th>Indicador</th><th>Este período</th><th>Anterior</th><th>Cambio</th></tr>' + kr('Vistas medidas', 'v') + kr('Clics', 'c') + kr('Clics por visita', 'cpv') + kr('Clics en vano', 'r', true) + kr('Clics en vano sobre el total', 'rageRate', true, '%') + kr('Clics muertos', 'dd', true) + kr('Clics muertos sobre el total', 'deadRate', true, '%') + kr('Scroll medio', 'scroll', false, '%') + kr('Llegan a la mitad de la página', 'reach50', false, '%') + kr('Llegan al 90% de la página', 'reach90', false, '%') + '</table>' +
+				'<h2>Móvil, tablet y escritorio</h2><table><tr><th>Dispositivo</th><th>Vistas</th><th>% vistas</th><th>Clics por visita</th><th>% en vano</th><th>% muertos</th><th>Scroll</th></tr>' + R.devices.map(function (x) { return '<tr><td>' + x.device + '</td><td>' + num(x.views) + '</td><td>' + x.share_pct + '%</td><td>' + x.clicks_per_view + '</td><td>' + x.rage_rate_pct + '%</td><td>' + x.dead_rate_pct + '%</td><td>' + x.scroll_avg_pct + '%</td></tr>'; }).join('') + '</table>' +
 				'<h2>Tendencia</h2>' + chart(S.data.series, notes) +
-				'<h2>Páginas más vistas</h2><table><tr><th>Página</th><th>Vistas</th><th>Clics</th><th>En vano</th><th>Scroll medio</th></tr>' + top.map(function (x) { return '<tr><td>' + esc(x.path) + '</td><td>' + num(x.views) + '</td><td>' + num(x.clicks) + '</td><td>' + num(x.rage) + '</td><td>' + x.scroll + '%</td></tr>'; }).join('') + '</table>' +
-				'<h2>Elementos más usados</h2><table><tr><th>Elemento</th><th>Página</th><th>Clics</th></tr>' + els.map(function (x) { var h = humanSel(x.selector); return '<tr><td><b>' + h[0] + '</b> <code>' + esc(h[1]) + '</code></td><td>' + esc(x.path) + '</td><td>' + num(x.clicks) + '</td></tr>'; }).join('') + '</table>' +
-				'<h2>Embudo</h2><table><tr><th>Etapa</th><th>Cantidad</th></tr><tr><td>Visitas medidas</td><td>' + num(f.views) + '</td></tr><tr><td>Vieron un producto</td><td>' + num(f.products) + '</td></tr><tr><td>Clic en "Agregar al carrito"</td><td>' + num(f.add_to_cart) + '</td></tr><tr><td>Pedidos creados</td><td>' + (f.orders === null ? '—' : num(f.orders)) + '</td></tr></table>' +
+				'<h2>Páginas más vistas</h2><table><tr><th>Página</th><th>Vistas</th><th>Cambio</th><th>Clics</th><th>En vano</th><th>Muertos</th><th>Scroll</th><th>Señales</th></tr>' + R.pages.map(function (x) { return '<tr><td>' + esc(x.path) + '</td><td>' + num(x.views) + '</td><td>' + (x.views_change_pct === null ? '—' : (x.views_change_pct > 0 ? '+' : '') + x.views_change_pct + '%') + '</td><td>' + num(x.clicks) + '</td><td>' + num(x.rage) + '</td><td>' + num(x.dead) + '</td><td>' + x.scroll_avg_pct + '%</td><td>' + (x.flags.length ? esc(x.flags.join(', ')) : '—') + '</td></tr>'; }).join('') + '</table>' +
+				'<h2>Dónde pasa en las páginas principales</h2><table><tr><th>Página</th><th>Franjas con más clics</th><th>En vano / muertos</th><th>Llegan al 30 / 50 / 70 / 90%</th></tr>' + R.zones.map(function (z) { return '<tr><td>' + esc(z.path) + '</td><td>' + (z.hot_clicks.map(band).join('<br>') || '—') + '</td><td>' + (z.hot_rage.concat(z.hot_dead).map(band).join('<br>') || '—') + '</td><td>' + [30, 50, 70, 90].map(function (k) { return z.reach_pct[k] === null ? '—' : z.reach_pct[k] + '%'; }).join(' / ') + '</td></tr>'; }).join('') + '</table><p class="mut">Franjas de 500 px medidas desde el inicio de la página, en porcentaje de los clics de esa página.</p>' +
+				'<h2>Elementos más usados</h2><table><tr><th>Elemento</th><th>Página</th><th>Clics</th><th>% clics</th><th>En vano</th><th>Muertos</th></tr>' + R.elements.top.map(function (x) { return '<tr><td><b>' + x.kind + '</b> <code>' + esc(x.selector) + '</code></td><td>' + esc(x.path) + '</td><td>' + num(x.clicks) + '</td><td>' + x.share_pct + '%</td><td>' + num(x.rage) + '</td><td>' + num(x.dead) + '</td></tr>'; }).join('') + '</table>' +
+				(R.elements.issues.length ? '<h2>Elementos con problemas</h2><table><tr><th>Elemento</th><th>Página</th><th>Clics</th><th>En vano</th><th>Muertos</th></tr>' + R.elements.issues.map(function (x) { return '<tr><td><b>' + x.kind + '</b> <code>' + esc(x.selector) + '</code></td><td>' + esc(x.path) + '</td><td>' + num(x.clicks) + '</td><td>' + num(x.rage) + '</td><td>' + num(x.dead) + '</td></tr>'; }).join('') + '</table>' : '') +
+				'<h2>Embudo</h2><table><tr><th>Etapa</th><th>Este período</th><th>Anterior</th><th>Tasa</th></tr><tr><td>Visitas medidas</td><td>' + num(f.views) + '</td><td>' + (fp ? num(fp.views) : '—') + '</td><td></td></tr><tr><td>Vieron un producto</td><td>' + num(f.product_views) + '</td><td>' + (fp ? num(fp.product_views) : '—') + '</td><td>' + (f.rates.product_view_per_visit_pct === null ? '' : f.rates.product_view_per_visit_pct + '% de las visitas') + '</td></tr><tr><td>Clic en "Agregar al carrito"</td><td>' + num(f.add_to_cart_clicks) + '</td><td>' + (fp ? num(fp.add_to_cart_clicks) : '—') + '</td><td>' + (f.rates.add_to_cart_per_product_view_pct === null ? '' : f.rates.add_to_cart_per_product_view_pct + '% de los productos vistos') + '</td></tr><tr><td>Pedidos creados</td><td>' + (f.orders === null ? '—' : num(f.orders)) + '</td><td>' + (fp && fp.orders !== null ? num(fp.orders) : '—') + '</td><td>' + (f.rates.orders_per_add_to_cart_pct === null ? '' : f.rates.orders_per_add_to_cart_pct + '% de los clics en agregar') + '</td></tr></table><p class="mut">El carrito y el pago no se miden, por privacidad.</p>' +
+				(R.alerts.length ? '<h2>Alertas del período</h2><ul class="ex">' + R.alerts.map(function (a) { return '<li><b>' + a.date + '</b> · ' + esc(a.text) + '</li>'; }).join('') + '</ul>' : '') +
 				(notes.length ? '<h2>Cambios y notas</h2><ul class="ex">' + notes.map(function (n) { return '<li><b>' + dateTxt(n.ts) + '</b> · ' + esc(n.text) + '</li>'; }).join('') + '</ul>' : '') +
-				'<p class="mut">Abrandados | Brand Growth Company · Creamos marcas que se instalan y crecen.</p></div>';
+				'<div class="noprint abhm-repopt"><label class="chk"><input type="checkbox" data-shots> Incluir capturas de las 3 páginas principales con su mapa de calor</label><p class="mut">Opcional. Carga las páginas reales para dibujar el calor encima y hace el informe más pesado: dejalo apagado si solo querés los datos.</p></div><div id="abhm-shots"></div>' +
+				'<p class="mut">Muestreo: ' + R.sampling_pct + '% de las visitas. Abrandados | Brand Growth Company · Creamos marcas que se instalan y crecen.</p></div>' +
+				'<div class="abhm-card noprint"><h2>Datos para IA</h2><p class="mut">Una versión compacta de este informe para pegar en ChatGPT, Claude u otra IA: sin HTML, con glosario, instrucciones y los hallazgos ya calculados. Pesa unos ' + kb + ' KB (≈ ' + num(tok) + ' tokens). No incluye capturas ni datos personales.</p><div class="abhm-row"><button class="abhm-btn g" data-copyai>Copiar para IA</button><button class="abhm-btn" data-dlmd>Descargar .md</button><button class="abhm-btn" data-dljson>Descargar .json</button><span class="mut" id="abhm-aimsg" role="status"></span></div></div>';
 		}
 	};
 
@@ -629,7 +765,8 @@
 				'<label><span>Capturas automáticas<small>Guarda una captura diaria de las páginas más vistas para poder comparar versiones.</small></span>' + sw('snap_auto', s.snap_auto) + '</label>' +
 				'<label><span>Avisar por email<small>Envía las alertas negativas al email del administrador del sitio.</small></span>' + sw('alert_email', s.alert_email) + '</label>' +
 				'<label><span>Versión de diseño: ' + s.layout + '<small>Si cambiaste el diseño, abrí una versión nueva: el mapa anterior queda guardado para comparar.</small></span><button class="abhm-btn" data-newlayout>Nueva versión</button></label></div>' +
-				'<div class="abhm-card" style="max-width:760px"><h2>Privacidad (no configurable)</h2><ul class="ex"><li>No se lee lo que escriben las personas ni ningún texto de la página.</li><li>Carrito, checkout, mi cuenta y accesos nunca se miden.</li><li>No se guarda la IP ni se usan cookies; la sesión se guarda como un código irreconocible.</li><li>Administradores y bots quedan fuera.</li><li>Marcá una sección propia con <code>data-abhm="nombre"</code> en el HTML del tema para que el panel la distinga con ese nombre.</li></ul></div>';
+				'<div class="abhm-card" style="max-width:760px"><h2>Privacidad (no configurable)</h2><ul class="ex"><li>No se lee lo que escriben las personas ni ningún texto de la página.</li><li>Carrito, checkout, mi cuenta y accesos nunca se miden.</li><li>No se guarda la IP ni se usan cookies; la sesión se guarda como un código irreconocible.</li><li>Administradores y bots quedan fuera.</li><li>Marcá una sección propia con <code>data-abhm="nombre"</code> en el HTML del tema para que el panel la distinga con ese nombre.</li></ul></div>' +
+				'<div class="abhm-card abhm-about" id="abhm-about" style="max-width:760px"><h2>Acerca de y créditos</h2><p><b>Abrandados Heatmap</b>' + (A.version ? ' v' + esc(A.version) : '') + ' es un producto de <a href="' + SITE_URL + '" target="_blank" rel="noopener">Abrandados | Brand Growth Company</a>. <i>Creamos marcas que se instalan y crecen.</i></p><ul class="ex"><li><b>Autoría:</b> Abrandados | Brand Growth Company.</li><li><b>Diseño y desarrollo:</b> Daniel Campos Lozada, director creativo en Buenos Aires · <a href="https://noamdan.com/abrandados-heatmap" target="_blank" rel="noopener">noamdan.com</a>.</li><li><b>Código abierto:</b> licencia MIT · <a href="https://github.com/danielcamposlozada/abrandados-heatmap" target="_blank" rel="noopener">GitHub</a>.</li></ul></div>';
 		}
 	};
 
@@ -639,7 +776,8 @@
 		box.innerHTML = open ? '<div class="abhm-noteform"><input type="text" id="abhm-nt" maxlength="140" placeholder="Ej.: Nuevo banner de ofertas"><input type="date" id="abhm-nd"><button class="abhm-btn g sm" data-notesave>Guardar</button></div>' : '';
 	}
 	root.addEventListener('click', function (e) {
-		var t = e.target.closest('[data-tab],[data-range],[data-device],[data-type],[data-open],[data-sw],[data-settheme],[data-newlayout],[data-kind],[data-note],[data-notesave],[data-capture],[data-snapview],[data-seen],[data-comp],[data-hl],[data-el],[data-print],[data-si]'); if (!t) { return; }
+		var cr = e.target.closest('[data-credits]'); if (cr) { e.preventDefault(); S.tab = 'settings'; render(); w.setTimeout(function () { var ab = d.getElementById('abhm-about'); if (ab) { ab.scrollIntoView({ block: 'center' }); } }, 400); return; }
+		var t = e.target.closest('[data-tab],[data-range],[data-device],[data-type],[data-open],[data-sw],[data-settheme],[data-newlayout],[data-kind],[data-note],[data-notesave],[data-capture],[data-snapview],[data-seen],[data-comp],[data-hl],[data-el],[data-print],[data-si],[data-copyai],[data-dlmd],[data-dljson]'); if (!t) { return; }
 		var a = t.dataset;
 		if (a.tab) { S.tab = a.tab; S.hl = ''; }
 		else if (a.range) { S.range = a.range; }
@@ -659,6 +797,9 @@
 		else if (t.hasAttribute('data-hl')) { var c0 = S.secCtx && S.secCtx.c; if (c0) { drawHl(c0, t.getAttribute('data-hl')); c0.hl.className = 'abhm-hlbox'; } return; }
 		else if (t.hasAttribute('data-el')) { S.page = a.elp; S.snap = 'live'; S.hl = a.el; S.tab = 'map'; S.type = 1; }
 		else if (t.hasAttribute('data-print')) { return w.print(); }
+		else if (t.hasAttribute('data-copyai') && S.rep) { return rpCopy(rpMd(S.rep)); }
+		else if (t.hasAttribute('data-dlmd') && S.rep) { return rpSave(rpName(S.rep, 'md'), rpMd(S.rep), 'text/markdown'); }
+		else if (t.hasAttribute('data-dljson') && S.rep) { return rpSave(rpName(S.rep, 'json'), rpJson(S.rep), 'application/json'); }
 		else if (t.hasAttribute('data-si')) { return; }
 		render();
 	});
@@ -674,6 +815,7 @@
 		else if (a.cmp !== undefined) { S.cmp = t.checked; render(); }
 		else if (a.heat !== undefined) { S.heat = t.checked; var cv = d.querySelector('.abhm-wrap canvas'); if (cv) { cv.style.opacity = S.heat ? '' : '0'; } var vv = d.querySelector('.abhm-veil'); if (vv) { vv.style.opacity = S.heat ? S.veil : 0; } }
 		else if (a.problems !== undefined) { S.problems = t.checked; var tb = d.getElementById('abhm-eltable'); if (tb) { tb.innerHTML = elTable(); } }
+		else if (a.shots !== undefined) { S.shots = t.checked; rpShots(); }
 		else if (a.num) { var p = {}; p[a.num] = +t.value; save(p); }
 	});
 	root.addEventListener('input', function (e) { if (e.target.dataset && e.target.dataset.veil !== undefined) { S.veil = +e.target.value; var vv = d.querySelector('.abhm-veil'); if (vv) { vv.style.opacity = S.heat ? S.veil : 0; } saveState(); } });
@@ -684,7 +826,7 @@
 		else if (a.q !== undefined) { S.q = t.value; var pt = d.getElementById('abhm-pages'); if (pt) { pt.innerHTML = pagesTable(); } }
 		else if (a.eq !== undefined) { S.eq = t.value; var tb = d.getElementById('abhm-eltable'); if (tb) { tb.innerHTML = elTable(); } }
 	});
-	w.ABHM_UI = { state: S, render: render };
+	w.ABHM_UI = { state: S, render: render, report: function () { return S.rep ? { md: rpMd(S.rep), json: rpJson(S.rep) } : null; } };
 	loadState();
 	refreshAlerts().then(render, render);
 })(window, document);

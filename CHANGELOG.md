@@ -2,6 +2,13 @@
 
 Formato: Agregado / Cambiado / Corregido. Las versiones siguen `ABHM_VERSION`.
 
+## 0.5.0
+- **Agregado:** informe mucho más detallado: hallazgos calculados en español, indicadores con tasas (clics por visita, % en vano y muertos, alcance de scroll), comparación de móvil, tablet y escritorio, zonas calientes por página, elementos con problemas, embudo con tasas, alertas y notas.
+- **Agregado:** "Datos para IA": el informe se copia o descarga como Markdown compacto (con glosario e instrucciones) o como JSON.
+- **Agregado:** capturas opcionales en el informe, con el mapa de calor de las 3 páginas principales (apagadas por defecto).
+- **Agregado:** pie del panel con enlace a Abrandados y tarjeta "Acerca de y créditos" en Ajustes (autoría de Abrandados, diseño y desarrollo de Daniel Campos Lozada, noamdan.com, licencia MIT).
+- **Cambiado:** cabecera del plugin con autor, URL del autor, URL del plugin y licencia.
+
 ## 0.4.2
 - **Agregado:** velo oscuro ajustable entre la página y el calor, para leer mejor.
 
