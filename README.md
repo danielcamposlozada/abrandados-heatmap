@@ -85,6 +85,8 @@ Abrandados (base), ElectroPC, Compumar, Compumax, Múltiplo, Hardmaster y Astroh
 
 Después de actualizar archivos del plugin, dejá las carpetas en `755` y los archivos en `644`, o el servidor web no podrá leer el recolector ni el CSS.
 
+> **Actualizaciones:** el plugin consulta los releases de este repositorio (API pública de GitHub, sin datos del sitio) y WordPress avisa cuando hay una versión nueva. Para desactivarlo: `define( 'ABHM_NO_UPDATES', true );` en `wp-config.php`.
+
 ## Cómo funciona
 
 1. Un recolector liviano envía eventos con `sendBeacon` cada 10 segundos y al salir de la página.
