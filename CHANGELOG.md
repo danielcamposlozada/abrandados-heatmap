@@ -2,6 +2,9 @@
 
 Formato: Agregado / Cambiado / Corregido. Las versiones siguen `ABHM_VERSION`.
 
+## 0.6.1
+- **Agregado:** actualizaciones desde GitHub: WordPress avisa en Plugins cuando hay un release nuevo y lo instala con el botón habitual. Consulta solo la API pública de GitHub, sin enviar datos del sitio ni de las visitas. Se desactiva con `define( 'ABHM_NO_UPDATES', true );`.
+
 ## 0.6.0
 - **Agregado:** inspector dentro del Mapa de calor: debajo del mapa de cada página hay un **Plan de mejoras** (top 5 con impacto, esfuerzo y confianza), las **secciones** de la página y los **elementos más usados**.
 - **Agregado:** nombres humanos para los elementos ("Botón: Agregar al carrito", "Producto: Notebook Gamer 15") en lugar de selectores técnicos, con reconocimiento de piezas típicas de WooCommerce.

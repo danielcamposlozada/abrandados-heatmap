@@ -3,7 +3,7 @@
  * Plugin Name: Abrandados Heatmap
  * Plugin URI: https://noamdan.com/abrandados-heatmap
  * Description: Mapas de calor, capturas y KPIs de diseño para tiendas WordPress/WooCommerce. Producto de Abrandados; diseño y desarrollo de Daniel Campos Lozada (noamdan.com).
- * Version: 0.6.0
+ * Version: 0.6.1
  * Requires PHP: 7.4
  * Author: Abrandados | Brand Growth Company
  * Author URI: https://abrandados.com
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ABHM_VERSION', '0.6.0' );
+define( 'ABHM_VERSION', '0.6.1' );
 define( 'ABHM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ABHM_URL', plugin_dir_url( __FILE__ ) );
 
@@ -27,6 +27,7 @@ require_once ABHM_DIR . 'includes/class-abhm-rest.php';
 require_once ABHM_DIR . 'includes/class-abhm-aggregator.php';
 require_once ABHM_DIR . 'includes/class-abhm-alerts.php';
 require_once ABHM_DIR . 'includes/class-abhm-snap.php';
+require_once ABHM_DIR . 'includes/class-abhm-updater.php';
 require_once ABHM_DIR . 'admin/class-abhm-api.php';
 
 // Intervalo propio: debe existir antes de programar el cron (activacion y actualizacion).
@@ -44,6 +45,7 @@ add_action( 'plugins_loaded', function () {
 	ABHM_Rest::init();
 	ABHM_Aggregator::init();
 	ABHM_Snap::init();
+	ABHM_Updater::init();
 	ABHM_Api::init();
 	// La clase se carga siempre: las rutas REST del panel no corren en contexto admin.
 	require_once ABHM_DIR . 'admin/class-abhm-admin.php';
