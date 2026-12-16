@@ -1,6 +1,6 @@
 # Informe de comportamiento: la tienda
 
-Período: 2026-12-01 a 2026-12-15 (Semana, 14 días). Dispositivo: Todos. Muestreo: 100%. Generado 2026-12-16 02:40 UTC por Abrandados Heatmap. Sin datos personales: no hay IP, cookies ni contenido escrito por las personas.
+Período: 2026-12-01 a 2026-12-15 (Semana, 14 días). Dispositivo: Todos. Muestreo: 100%. Generado 2026-12-16 02:40 UTC por Hot Finger (noamdan.com, con Abrandados). Sin datos personales: no hay IP, cookies ni contenido escrito por las personas.
 
 ## Instrucciones para la IA
 

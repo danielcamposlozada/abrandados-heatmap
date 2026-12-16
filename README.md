@@ -1,16 +1,23 @@
 <div align="center">
-  <h1>Abrandados Heatmap</h1>
-  <p><b>Mapas de calor y feedback de diseño para tiendas WordPress y WooCommerce.<br>Mide dónde hace clic la gente y te dice qué sección de la página mejorar.</b></p>
+  <h1>Hot Finger</h1>
+  <p><b>Mapa de calor gratis para WordPress y WooCommerce.<br>Mide dónde hace clic la gente y te dice qué sección de la página mejorar.</b></p>
   <img src="https://img.shields.io/badge/WordPress-6%2B-blue?style=flat-square" alt="WordPress 6+">
   <img src="https://img.shields.io/badge/PHP-7.4%20a%208.3-777bb3?style=flat-square" alt="PHP 7.4 a 8.3">
-  <img src="https://img.shields.io/badge/recolector-7.7%20KB-7EF861?style=flat-square&labelColor=090C08" alt="Recolector de 7.7 KB">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-7EF861?style=flat-square&labelColor=090C08" alt="Licencia MIT"></a>
-  <img src="https://img.shields.io/badge/privacidad-sin%20cookies%20ni%20IP-00241B?style=flat-square" alt="Sin cookies ni IP">
+  <img src="https://img.shields.io/badge/recolector-7.7%20KB-1f3fe0?style=flat-square&labelColor=141413" alt="Recolector de 7.7 KB">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-1f3fe0?style=flat-square&labelColor=141413" alt="Licencia MIT"></a>
+  <img src="https://img.shields.io/badge/privacidad-sin%20cookies%20ni%20IP-141413?style=flat-square" alt="Sin cookies ni IP">
   <br><br>
-  <img src=".github/assets/hero-mapa.jpg" width="900" alt="Mapa de calor de clics sobre la página de una tienda, con la escala de color y la lectura al costado">
+  <img src=".github/assets/hero-mapa.jpg" width="900" alt="Hot Finger: mapa de calor de clics sobre la página de una tienda, con las secciones numeradas y la lectura al costado">
 </div>
 
-**Gratis y de código abierto (MIT).** Un heatmap hecho por [Daniel Campos Lozada (Noamdan)](https://noamdan.com/abrandados-heatmap) para [Abrandados | Brand Growth Company](https://abrandados.com). *Creamos marcas que se instalan y crecen.*
+**Hot Finger es un plugin gratuito y de código abierto (MIT) que agrega mapas de calor, feedback de diseño por sección e informes listos para IA a sitios WordPress y tiendas WooCommerce, sin cookies, sin guardar la IP y sin leer lo que escribe la gente.**
+
+Creado por [Daniel Campos Lozada (Noamdan)](https://noamdan.com/hot-finger), director creativo en Buenos Aires, junto a [Abrandados | Brand Growth Company](https://abrandados.com), la agencia que lo usa en producción.
+
+<p>
+  <a href="https://noamdan.com/hot-finger"><b>noamdan.com</b></a> &nbsp;·&nbsp;
+  <a href="https://abrandados.com"><img src=".github/assets/abrandados-logo.svg" height="22" alt="Abrandados | Brand Growth Company" align="center"></a>
+</p>
 
 ## Por qué
 
@@ -42,8 +49,8 @@
 - **Datos para IA**: copiá o descargá el informe como Markdown compacto (con glosario e instrucciones) o JSON, listo para pegar en ChatGPT, Claude u otra IA. Pesa unos 6 KB y no incluye datos personales. [Ver un ejemplo](docs/ejemplo-informe-ia.md).
 - **Capturas opcionales** en el informe: las 3 páginas principales con su mapa de calor. Vienen apagadas porque cargan las páginas reales y lo hacen más pesado.
 
-### Temas de marca
-Abrandados (base), ElectroPC, Compumar, Compumax, Múltiplo, Hardmaster y Astrohard. Los colores y las tipografías de cada marca están en [`assets/themes.css`](abrandados-heatmap/assets/themes.css). La escala del mapa de calor no cambia con el tema: el color significa lo mismo en todas las tiendas.
+### Temas
+Noamdan (por defecto, la identidad de noamdan.com), Abrandados, ElectroPC, Compumar, Compumax, Múltiplo, Hardmaster y Astrohard. Los colores y las tipografías de cada marca están en [`assets/themes.css`](hot-finger/assets/themes.css). La escala del mapa de calor no cambia con el tema: el color significa lo mismo en todas las tiendas.
 
 ## Galería
 
@@ -79,8 +86,8 @@ Abrandados (base), ElectroPC, Compumar, Compumax, Múltiplo, Hardmaster y Astroh
 
 ## Instalación
 
-1. Descargá el repo (**Code → Download ZIP**), copiá la carpeta [`abrandados-heatmap/`](abrandados-heatmap) en `wp-content/plugins/` y activá el plugin.
-2. Entrá en **Abrandados Heatmap → Ajustes** y activá **Medir visitas** (viene apagado).
+1. Descargá el repo (**Code → Download ZIP**), copiá la carpeta [`hot-finger/`](hot-finger) en `wp-content/plugins/` (o bajá el `.zip` del [último release](https://github.com/danielcamposlozada/hot-finger/releases/latest) desde **Plugins → Añadir nuevo → Subir plugin**) y activá el plugin.
+2. Entrá en **Hot Finger → Ajustes** y activá **Medir visitas** (viene apagado).
 3. Elegí el tema de la marca y el muestreo (porcentaje de visitas que se miden).
 
 Después de actualizar archivos del plugin, dejá las carpetas en `755` y los archivos en `644`, o el servidor web no podrá leer el recolector ni el CSS.
@@ -118,20 +125,36 @@ La vista previa con datos de demostración está en `tests/demo/preview.html` (a
 
 | Carpeta | Contenido |
 |---|---|
-| `abrandados-heatmap/` | El plugin: recolector, API REST, agregación, capturas, alertas y panel |
+| `hot-finger/` | El plugin: recolector, API REST, agregación, capturas, alertas y panel |
 | `tests/` | Pruebas de privacidad, de sincronía de secciones y la vista previa de demostración |
 | `docs/` | Plan de desarrollo (PDF), sistema de diseño y capturas de trabajo |
 
 ## Estado
 
-Versión **0.5.0**. En producción en seis tiendas de Abrandados. Ver [`CHANGELOG.md`](CHANGELOG.md).
+Versión **0.7.0**. En producción en seis tiendas de Abrandados. Ver [`CHANGELOG.md`](CHANGELOG.md).
+
+## Preguntas frecuentes
+
+**¿Qué es Hot Finger?** Un plugin de WordPress que muestra dónde hacen clic, hasta dónde bajan y qué ignoran las personas que visitan tu sitio, con un puntaje y recomendaciones por cada sección.
+
+**¿Es gratis?** Sí. Es de código abierto con licencia MIT: podés usarlo, modificarlo y distribuirlo sin costo.
+
+**¿Necesita cookies o un aviso de cookies?** No usa cookies ni guarda la IP. Aun así, revisá la normativa de tu país con tu asesor legal.
+
+**¿Funciona con WooCommerce?** Sí. Mide categorías y fichas de producto, y suma un embudo de visitas, producto visto, agregar al carrito y pedidos. Carrito, checkout y mi cuenta nunca se miden.
+
+**¿Hace más lento el sitio?** El recolector pesa 7,7 KB y envía datos en segundo plano. Podés bajar el muestreo si el sitio tiene mucho tráfico.
+
+**¿Puedo usarlo con ChatGPT o Claude?** Sí. El informe se exporta en Markdown o JSON compactos, sin datos personales, para pegarlos en una IA y pedirle un plan de mejoras.
+
+**¿Cómo se actualiza?** WordPress avisa cuando hay un release nuevo en este repositorio.
 
 ## English summary
 
-Abrandados Heatmap is a free, open-source (MIT) WordPress/WooCommerce heatmap plugin with per-section design feedback: clicks, rage clicks, dead clicks, scroll depth and cursor movement, period comparison, historical page snapshots, a purchase funnel, alerts and printable reports. The collector is 7.7 KB, cookieless, IP-free and never reads user content; cart, checkout and account pages are never measured. Requires WordPress 6+ and PHP 7.4–8.3.
+Hot Finger is a free, open-source (MIT) WordPress/WooCommerce heatmap plugin with per-section design feedback: clicks, rage clicks, dead clicks, scroll depth and cursor movement, period comparison, historical page snapshots, a purchase funnel, alerts, printable reports and AI-ready exports (Markdown/JSON). The collector is 7.7 KB, cookieless, IP-free and never reads user content; cart, checkout and account pages are never measured. Created by [Daniel Campos Lozada (Noamdan)](https://noamdan.com/hot-finger) with [Abrandados | Brand Growth Company](https://abrandados.com).
 
 ## Autor y licencia
 
-Hecho por [Daniel Campos Lozada](https://noamdan.com), director creativo en Buenos Aires, dentro del [Laboratorio de Noamdan](https://noamdan.com/laboratorio#herramientas), para [Abrandados | Brand Growth Company](https://abrandados.com).
+Creado por [Daniel Campos Lozada](https://noamdan.com), director creativo en Buenos Aires, dentro del [Laboratorio de Noamdan](https://noamdan.com/laboratorio#herramientas), junto a [Abrandados | Brand Growth Company](https://abrandados.com).
 
 Licencia [MIT](LICENSE): es gratis, podés usarlo, modificarlo y distribuirlo.
