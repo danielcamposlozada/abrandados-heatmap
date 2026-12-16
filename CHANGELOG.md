@@ -2,6 +2,11 @@
 
 Formato: Agregado / Cambiado / Corregido. Las versiones siguen `ABHM_VERSION`.
 
+## 0.8.1
+- **Nuevo logo:** isotipo propio de Hot Finger (una grilla de celdas de calor: de azul a rojo, con la celda más caliente en una esquina). Reemplaza al isotipo de Noamdan en el panel, el menú de WordPress y el informe.
+- **Agregado:** `icon.png` e imagen para redes (`social-preview.png`, 1280×640) en `.github/assets/`.
+- **Corregido:** las capturas de la documentación salían con un borde sobrante arriba y a los lados; ahora salen a ras del panel.
+
 ## 0.8.0
 - **Agregado:** panel lateral junto al mapa con tres pestañas: **Lectura**, **Plan** (los 5 cambios más importantes) y **Sección** (detalle y componentes de la sección elegida).
 - **Cambiado:** al hacer clic en una sección del mapa se abre su detalle en el panel lateral, sin tener que bajar; "← Todas las secciones" vuelve al panel general con las secciones numeradas y con color.

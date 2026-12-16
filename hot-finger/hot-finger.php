@@ -3,7 +3,7 @@
  * Plugin Name: Hot Finger
  * Plugin URI: https://noamdan.com/hot-finger
  * Description: Hot Finger: mapa de calor gratis para WordPress y WooCommerce. Clics, scroll, clics en vano y muertos, secciones, embudo e informes listos para IA, sin cookies ni IP. Creado por Daniel Campos Lozada (noamdan.com) junto a Abrandados (abrandados.com).
- * Version: 0.8.0
+ * Version: 0.8.1
  * Requires PHP: 7.4
  * Author: Daniel Campos Lozada (Noamdan)
  * Author URI: https://noamdan.com
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ABHM_VERSION', '0.8.0' );
+define( 'ABHM_VERSION', '0.8.1' );
 define( 'ABHM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ABHM_URL', plugin_dir_url( __FILE__ ) );
 

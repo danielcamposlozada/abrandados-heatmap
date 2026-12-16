@@ -14,7 +14,7 @@ class ABHM_Admin {
 	}
 
 	public static function menu(): void {
-		$icon_file = ABHM_DIR . 'assets/img/abrandados-icon.svg';
+		$icon_file = ABHM_DIR . 'assets/img/hot-finger-icon.svg';
 		$icon      = is_readable( $icon_file ) ? 'data:image/svg+xml;base64,' . base64_encode( (string) file_get_contents( $icon_file ) ) : 'dashicons-chart-area';
 		// Posicion 2.7: justo debajo de Escritorio, visible aunque haya muchos plugins.
 		add_menu_page( 'Hot Finger', 'Hot Finger', 'manage_options', 'abhm', array( __CLASS__, 'page' ), $icon, '2.7' );

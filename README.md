@@ -1,4 +1,5 @@
 <div align="center">
+  <img src=".github/assets/icon.png" width="112" alt="Logo de Hot Finger: grilla de celdas de calor, de azul a rojo, con la celda más caliente abajo a la derecha">
   <h1>Hot Finger</h1>
   <p><b>Mapa de calor gratis para WordPress y WooCommerce.<br>Mide dónde hace clic la gente y te dice qué sección de la página mejorar.</b></p>
   <img src="https://img.shields.io/badge/WordPress-6%2B-blue?style=flat-square" alt="WordPress 6+">
