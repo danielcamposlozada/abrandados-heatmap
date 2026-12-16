@@ -2,6 +2,11 @@
 
 Formato: Agregado / Cambiado / Corregido. Las versiones siguen `ABHM_VERSION`.
 
+## 0.6.2
+- **Agregado:** al hacer clic en una sección (en la tabla, en el mapa o en la pestaña Secciones) se abre su detalle con los componentes.
+- **Agregado:** botones para volver: "Volver a todas las secciones", "Ver todas las secciones numeradas" y "Quitar marcas del mapa".
+- **Cambiado:** las secciones se marcan numeradas y con el color de su estado (verde, ámbar, rojo) sobre el mapa.
+
 ## 0.6.1
 - **Agregado:** actualizaciones desde GitHub: WordPress avisa en Plugins cuando hay un release nuevo y lo instala con el botón habitual. Consulta solo la API pública de GitHub, sin enviar datos del sitio ni de las visitas. Se desactiva con `define( 'ABHM_NO_UPDATES', true );`.
 

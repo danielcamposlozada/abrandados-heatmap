@@ -248,3 +248,14 @@ svg .dr{stroke-dasharray:1;stroke-dashoffset:0;animation:abhmDraw 700ms var(--ea
 .abhm-plan li:before{content:counter(p);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--white);display:grid;place-items:center;font-weight:700;font-size:13px}
 .abhm-plan li span{color:var(--ink)}.abhm-plan li em{font-style:normal;color:var(--mut,#565B55);font-size:12.5px}
 .abhm-plan .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+
+/* Secciones numeradas con color de estado y vuelta atrás (0.6.2) */
+.abhm [hidden]{display:none!important}
+.abhm-hlbox.all i.ok{outline-color:#1E7A0E;background:color-mix(in srgb,#2fb344 16%,transparent)}
+.abhm-hlbox.all i.warn{outline-color:#B7791F;background:color-mix(in srgb,#F2B134 22%,transparent)}
+.abhm-hlbox.all i.bad{outline-color:#C70507;background:color-mix(in srgb,#C70507 20%,transparent)}
+.abhm-hlbox.all i.on{outline-width:5px;background:color-mix(in srgb,var(--green) 30%,transparent)}
+.abhm-hlbox.all i.ok em{background:#1E7A0E}.abhm-hlbox.all i.warn em{background:#B7791F}.abhm-hlbox.all i.bad em{background:#C70507}
+#abhm-backall{margin-bottom:8px;width:100%}
+.abhm-insbar{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:5;background:var(--paper,#F1F1EF);padding:8px 0}
+.abhm-det .dh{margin-bottom:10px}.abhm-det h3{margin:14px 0 8px}
