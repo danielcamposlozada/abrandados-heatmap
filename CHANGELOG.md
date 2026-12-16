@@ -2,6 +2,12 @@
 
 Formato: Agregado / Cambiado / Corregido. Las versiones siguen `ABHM_VERSION`.
 
+## 0.8.2
+- **Cambiado:** el tema Noamdan ahora tiene todas las esquinas rectas (menú, botones, etiquetas, puntos, globo informativo) y el indicador de puntaje de cada sección es un cuadrado, como en noamdan.com.
+- **Cambiado:** "Hot" va en rojo en el logotipo del panel.
+- **Cambiado:** README reescrito con la voz de noamdan.com y la galería nueva, con el panel lateral.
+- **Corregido:** capturas de la documentación y de noamdan.com actualizadas; algunas mostraban el panel anterior.
+
 ## 0.8.1
 - **Nuevo logo:** isotipo propio de Hot Finger (una grilla de celdas de calor: de azul a rojo, con la celda más caliente en una esquina). Reemplaza al isotipo de Noamdan en el panel, el menú de WordPress y el informe.
 - **Agregado:** `icon.png` e imagen para redes (`social-preview.png`, 1280×640) en `.github/assets/`.

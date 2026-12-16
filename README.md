@@ -11,73 +11,82 @@
   <img src=".github/assets/hero-mapa.jpg" width="900" alt="Hot Finger: mapa de calor de clics sobre la página de una tienda, con las secciones numeradas y la lectura al costado">
 </div>
 
-**Hot Finger es un plugin gratuito y de código abierto (MIT) que agrega mapas de calor, feedback de diseño por sección e informes listos para IA a sitios WordPress y tiendas WooCommerce, sin cookies, sin guardar la IP y sin leer lo que escribe la gente.**
+**Hot Finger es un plugin gratuito y de código abierto (MIT) que muestra con un mapa de calor dónde hace clic la gente en tu sitio WordPress o tu tienda WooCommerce, y qué sección de cada página conviene mejorar.** No usa cookies, no guarda la IP y nunca lee lo que escribe una persona.
 
-Creado por [Daniel Campos Lozada (Noamdan)](https://noamdan.com/hot-finger), director creativo en Buenos Aires, junto a [Abrandados | Brand Growth Company](https://abrandados.com), la agencia que lo usa en producción.
+Si tienes una tienda, seguro conoces la sensación: sabes cuántas visitas entran, pero no qué hacen una vez adentro. Si tocan lo que no es un botón, si nunca llegan a la ficha técnica o si el banner que tanto costó hacer pasa desapercibido. Hot Finger responde eso sobre la página real, con un puntaje y una recomendación por cada sección, escritos en español y sin jerga.
+
+Lo hice junto a [Abrandados | Brand Growth Company](https://abrandados.com), la agencia que hoy lo usa en seis tiendas WooCommerce, porque las herramientas que probamos pedían cookies, cobraban por visita o mandaban los datos a un servidor ajeno. Está pensado para que lo instales, lo actives y empieces a ver resultados en una tarde. Más información en [noamdan.com/hot-finger](https://noamdan.com/hot-finger).
 
 <p>
-  <a href="https://noamdan.com/hot-finger"><b>noamdan.com</b></a> &nbsp;·&nbsp;
+  <a href="https://noamdan.com/hot-finger"><b>noamdan.com/hot-finger</b></a> &nbsp;·&nbsp;
   <a href="https://abrandados.com"><img src=".github/assets/abrandados-logo.svg" height="22" alt="Abrandados | Brand Growth Company" align="center"></a>
 </p>
 
-## Por qué
+## Por qué usarlo
 
-- **Ves lo que la gente hace, no lo que suponés.** Clics, clics en vano, clics muertos, scroll y movimiento del cursor sobre la página real.
-- **Feedback por sección y por componente.** Cada bloque de la página recibe un puntaje y recomendaciones en español: qué se ve, qué se usa, qué estorba.
-- **Liviano y privado.** Un recolector de 7,7 KB, sin cookies, sin IP y sin leer nunca lo que escribe la persona. Carrito, checkout y mi cuenta quedan fuera.
-- **Una marca, un panel.** El panel se viste con los colores y la tipografía de cada tienda.
+- **Ves lo que la gente hace, no lo que supones.** Clics, clics en vano, clics muertos, scroll y movimiento del cursor sobre la página real.
+- **Cada sección tiene su propio diagnóstico.** Un puntaje y recomendaciones concretas: qué se ve, qué se usa y qué estorba.
+- **Es liviano y respeta a quien visita.** El recolector pesa 7,7 KB, no usa cookies, no guarda la IP y deja fuera el carrito, el checkout y la cuenta.
+- **Se ve como tu marca.** El panel toma los colores y la tipografía de cada tienda, o la identidad de Noamdan por defecto.
 
-## Funciones
+## Qué hace
 
 ### Mapas de calor
 - Cinco capas: **Clics**, **En vano** (clics repetidos), **Muertos** (clics en algo que no responde), **Movimiento** y **Scroll**.
-- Globo informativo que aparece solo donde hay calor: qué elemento es, cuánta gente lo usa y una sugerencia.
-- **Comparación con el período anterior**: rojo donde ganó clics, celeste donde perdió.
-- **Velo oscuro** ajustable para leer el calor sobre cualquier diseño, e intensidad regulable.
+- Un globo que aparece solo donde hay calor: te dice qué elemento es, cuánta gente lo usa y qué hacer.
+- **Comparación con el período anterior:** rojo donde ganó clics, celeste donde perdió.
+- Velo oscuro e intensidad regulables, para leer el calor sobre cualquier diseño.
 - Filtros por hora, día, semana, mes, semestre y año, y por escritorio, tablet o móvil.
 
 ### Secciones y componentes
-- Detecta las secciones de la página y mide, para cada una, cuánta gente la ve, cuánto tiempo la mira y cuántos clics recibe.
-- **Auditoría de diseño**: contraste, tamaño de letra, zonas táctiles, exceso de botones, espacio vacío y exceso de texto.
+- Detecta las secciones de la página y mide cuánta gente las ve, cuánto tiempo las mira y cuántos clics reciben.
+- **Panel lateral junto al mapa** con tres pestañas: *Lectura* (lo más importante del mapa), *Plan* (los cinco cambios que más conviene hacer, con impacto, esfuerzo y confianza) y *Sección* (el detalle y los componentes de la sección que elijas).
+- Haz clic en una sección del mapa y ves sus componentes sin salir de la página; con un botón vuelves a todas las secciones, numeradas y con color.
+- **Auditoría de diseño:** contraste, tamaño de letra, zonas táctiles, exceso de botones, espacio vacío y exceso de texto.
 - Puntaje de 0 a 100 (Bien, Atención, Revisar) y feedback en español.
-- "Ver componentes": botones, enlaces, imágenes y títulos de cada sección, con su tasa de uso.
 
 ### Seguimiento
-- **Capturas históricas**: guarda cómo se veía la página (hace un día, una semana, un mes, un año) y muestra el mapa de calor sobre cada versión.
-- **Embudo**: visitas, producto visto, "Agregar al carrito" y pedidos de WooCommerce, con variación contra el período anterior.
-- **Alertas** cuando algo cambia fuerte (clics por visita, clics en vano, scroll) y **notas** de cambios de diseño marcadas sobre el gráfico.
-- **Informe detallado** para imprimir o guardar como PDF: hallazgos calculados, indicadores contra el período anterior, móvil/tablet/escritorio, zonas calientes por página, elementos con problemas y embudo con tasas.
-- **Datos para IA**: copiá o descargá el informe como Markdown compacto (con glosario e instrucciones) o JSON, listo para pegar en ChatGPT, Claude u otra IA. Pesa unos 6 KB y no incluye datos personales. [Ver un ejemplo](docs/ejemplo-informe-ia.md).
-- **Capturas opcionales** en el informe: las 3 páginas principales con su mapa de calor. Vienen apagadas porque cargan las páginas reales y lo hacen más pesado.
+- **Capturas históricas:** guarda cómo se veía la página hace un día, una semana, un mes o un año, y muestra el mapa de calor sobre cada versión.
+- **Embudo:** visitas, producto visto, "Agregar al carrito" y pedidos de WooCommerce, con la variación contra el período anterior.
+- **Alertas** cuando algo cambia fuerte, y **notas** de cambios de diseño marcadas sobre el gráfico.
+- **Informe detallado** para imprimir o guardar como PDF, con hallazgos calculados, dispositivos, zonas calientes por página y embudo con tasas.
+- **Datos para IA:** copia o descarga el informe como Markdown compacto (con glosario e instrucciones) o como JSON, listo para pegar en ChatGPT, Claude u otra IA. Pesa unos 6 KB y no incluye datos personales. [Ver un ejemplo](docs/ejemplo-informe-ia.md).
+- **Capturas opcionales** de las tres páginas principales en el informe. Vienen apagadas porque cargan las páginas reales y lo hacen más pesado.
 
 ### Temas
-Noamdan (por defecto, la identidad de noamdan.com), Abrandados, ElectroPC, Compumar, Compumax, Múltiplo, Hardmaster y Astrohard. Los colores y las tipografías de cada marca están en [`assets/themes.css`](hot-finger/assets/themes.css). La escala del mapa de calor no cambia con el tema: el color significa lo mismo en todas las tiendas.
+Noamdan (por defecto, con la identidad de noamdan.com), Abrandados, ElectroPC, Compumar, Compumax, Múltiplo, Hardmaster y Astrohard. Los colores y las tipografías de cada marca están en [`assets/themes.css`](hot-finger/assets/themes.css). La escala del mapa de calor no cambia con el tema: el color significa lo mismo en todas las tiendas.
 
 ## Galería
 
+#### Mapa de calor con el panel lateral
+![Mapa de calor de una tienda con las secciones numeradas y el panel lateral con las pestañas Lectura, Plan y Sección](.github/assets/hero-mapa.jpg)
+
+#### Detalle de una sección
+![Clic sobre una sección del mapa: su puntaje, los avisos y los componentes en el panel lateral](.github/assets/panel-lateral.png)
+
 #### Secciones y componentes
-![Lista de secciones con puntaje, métricas y feedback](.github/assets/secciones.png)
+![Lista de secciones con puntaje, métricas de uso y feedback en español](.github/assets/secciones.png)
 
 #### Comparación con el período anterior
-![Mapa de diferencias: rojo gana clics, celeste pierde](.github/assets/comparar-periodos.jpg)
+![Mapa de diferencias: en rojo las zonas que ganaron clics y en celeste las que perdieron](.github/assets/comparar-periodos.jpg)
 
 #### Resumen
-![KPIs con variación, tendencia con notas y tabla de páginas](.github/assets/seccion-resumen.png)
+![Indicadores con variación, tendencia con notas de cambios y tabla de páginas](.github/assets/seccion-resumen.png)
 
 #### Embudo de compra
-![Etapas desde la visita hasta el pedido](.github/assets/embudo.png)
+![Etapas del embudo desde la visita hasta el pedido, con la tasa de cada paso](.github/assets/embudo.png)
 
 #### Capturas históricas
-![Versiones guardadas de la página y atajos por época](.github/assets/capturas-historicas.png)
+![Versiones guardadas de una página y atajos por época](.github/assets/capturas-historicas.png)
 
 #### Informe
 ![Informe detallado con hallazgos, indicadores, dispositivos y botones para copiar los datos a una IA](.github/assets/informe.png)
 
 #### Créditos dentro del plugin
-![Ajustes con la tarjeta Acerca de y créditos y el pie del panel](.github/assets/ajustes-creditos.png)
+![Ajustes con la tarjeta Acerca de y créditos, y el pie del panel](.github/assets/ajustes-creditos.png)
 
 #### Temas por marca
-![Selector de temas en Ajustes](.github/assets/temas.png)
+![Selector de temas de marca en Ajustes](.github/assets/temas.png)
 
 | Compumax | Hardmaster |
 |---|---|
@@ -87,31 +96,31 @@ Noamdan (por defecto, la identidad de noamdan.com), Abrandados, ElectroPC, Compu
 
 ## Instalación
 
-1. Descargá el repo (**Code → Download ZIP**), copiá la carpeta [`hot-finger/`](hot-finger) en `wp-content/plugins/` (o bajá el `.zip` del [último release](https://github.com/danielcamposlozada/hot-finger/releases/latest) desde **Plugins → Añadir nuevo → Subir plugin**) y activá el plugin.
-2. Entrá en **Hot Finger → Ajustes** y activá **Medir visitas** (viene apagado).
-3. Elegí el tema de la marca y el muestreo (porcentaje de visitas que se miden).
+1. Descarga el `.zip` del [último release](https://github.com/danielcamposlozada/hot-finger/releases/latest), ve a **Plugins → Añadir nuevo → Subir plugin**, elige el archivo y activa el plugin. También puedes copiar la carpeta [`hot-finger/`](hot-finger) a `wp-content/plugins/`.
+2. Entra en **Hot Finger → Ajustes** y activa **Medir visitas** (viene apagado).
+3. Elige el tema de la marca y el muestreo (el porcentaje de visitas que se miden).
 
-Después de actualizar archivos del plugin, dejá las carpetas en `755` y los archivos en `644`, o el servidor web no podrá leer el recolector ni el CSS.
+Si actualizas los archivos a mano, deja las carpetas en `755` y los archivos en `644`; si no, el servidor no podrá leer el recolector ni el CSS.
 
-> **Actualizaciones:** el plugin consulta los releases de este repositorio (API pública de GitHub, sin datos del sitio) y WordPress avisa cuando hay una versión nueva. Para desactivarlo: `define( 'ABHM_NO_UPDATES', true );` en `wp-config.php`.
+> **Actualizaciones:** el plugin consulta los releases de este repositorio (API pública de GitHub, sin datos de tu sitio) y WordPress avisa cuando hay una versión nueva. Para desactivarlo, agrega `define( 'ABHM_NO_UPDATES', true );` en `wp-config.php`.
 
 ## Cómo funciona
 
 1. Un recolector liviano envía eventos con `sendBeacon` cada 10 segundos y al salir de la página.
-2. Cada 5 minutos (y al abrir el panel) se agregan en una grilla de calor, por hora y luego por día. Los eventos crudos se borran a los 30 días.
+2. Cada 5 minutos, y al abrir el panel, se agregan en una grilla de calor por hora y luego por día. Los eventos crudos se borran a los 30 días.
 3. El panel dibuja el calor sobre la página real y calcula las secciones con el mismo algoritmo que usa el recolector.
 
 ## Privacidad
 
 - No se guarda la IP ni se usan cookies. La sesión es un código aleatorio con hash.
 - Nunca se lee texto, valores de formularios, enlaces ni contenido de la página. El selector es estructural (`tag#id.clase`).
-- **Nunca se mide** carrito, checkout, finalizar compra, mi cuenta, accesos ni el panel de WordPress. Esta exclusión no es configurable.
-- Administradores y bots quedan fuera. Un interruptor de corte (`ABHM_DISABLED` en `wp-config.php`) apaga todo al instante.
-- Las pruebas [`tests/privacy-check.sh`](tests/privacy-check.sh) impiden que el recolector lea contenido y limitan su peso.
+- **Nunca se mide** el carrito, el checkout, finalizar compra, mi cuenta, los accesos ni el panel de WordPress. Esta exclusión no se puede configurar.
+- Los administradores y los bots quedan fuera. Un interruptor de corte (`ABHM_DISABLED` en `wp-config.php`) lo apaga todo al instante.
+- Las pruebas de [`tests/privacy-check.sh`](tests/privacy-check.sh) impiden que el recolector lea contenido y limitan su peso.
 
 ## Requisitos
 
-WordPress 6 o superior y PHP 7.4 a 8.3. WooCommerce es opcional (se usa para contar pedidos en el embudo).
+WordPress 6 o superior y PHP 7.4 a 8.3. WooCommerce es opcional: se usa para contar pedidos en el embudo.
 
 ## Pruebas
 
@@ -120,7 +129,7 @@ sh tests/privacy-check.sh   # privacidad y peso del recolector
 sh tests/dom-sync.sh        # detección de secciones idéntica en recolector y panel
 ```
 
-La vista previa con datos de demostración está en `tests/demo/preview.html` (abrila en el navegador desde el repo).
+La vista previa con datos de demostración está en `tests/demo/preview.html`; ábrela en el navegador desde el repo.
 
 ## Estructura
 
@@ -132,23 +141,33 @@ La vista previa con datos de demostración está en `tests/demo/preview.html` (a
 
 ## Estado
 
-Versión **0.7.0**. En producción en seis tiendas de Abrandados. Ver [`CHANGELOG.md`](CHANGELOG.md).
+Versión **0.8.2**. En producción en seis tiendas de Abrandados. Los cambios están en [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Preguntas frecuentes
 
-**¿Qué es Hot Finger?** Un plugin de WordPress que muestra dónde hacen clic, hasta dónde bajan y qué ignoran las personas que visitan tu sitio, con un puntaje y recomendaciones por cada sección.
+**¿Qué es Hot Finger?**
+Un plugin de WordPress que muestra dónde hacen clic, hasta dónde bajan y qué ignoran las personas que visitan tu sitio, con un puntaje y recomendaciones para cada sección.
 
-**¿Es gratis?** Sí. Es de código abierto con licencia MIT: podés usarlo, modificarlo y distribuirlo sin costo.
+**¿Cómo veo dónde hace clic la gente en mi tienda WooCommerce?**
+Instala Hot Finger, activa **Medir visitas** y espera a que junte datos. En **Mapas de calor** eliges la página y ves el calor sobre ella, con las secciones numeradas.
 
-**¿Necesita cookies o un aviso de cookies?** No usa cookies ni guarda la IP. Aun así, revisá la normativa de tu país con tu asesor legal.
+**¿Es gratis?**
+Sí. Es de código abierto con licencia MIT: puedes usarlo, modificarlo y distribuirlo sin costo.
 
-**¿Funciona con WooCommerce?** Sí. Mide categorías y fichas de producto, y suma un embudo de visitas, producto visto, agregar al carrito y pedidos. Carrito, checkout y mi cuenta nunca se miden.
+**¿Necesita cookies o un aviso de cookies?**
+No usa cookies ni guarda la IP. Aun así, revisa la normativa de tu país con tu asesor legal.
 
-**¿Hace más lento el sitio?** El recolector pesa 7,7 KB y envía datos en segundo plano. Podés bajar el muestreo si el sitio tiene mucho tráfico.
+**¿Funciona con WooCommerce?**
+Sí. Mide categorías y fichas de producto, y suma un embudo de visitas, producto visto, agregar al carrito y pedidos. El carrito, el checkout y mi cuenta nunca se miden.
 
-**¿Puedo usarlo con ChatGPT o Claude?** Sí. El informe se exporta en Markdown o JSON compactos, sin datos personales, para pegarlos en una IA y pedirle un plan de mejoras.
+**¿Hace más lento el sitio?**
+El recolector pesa 7,7 KB y envía los datos en segundo plano. Si el sitio tiene mucho tráfico, puedes bajar el muestreo.
 
-**¿Cómo se actualiza?** WordPress avisa cuando hay un release nuevo en este repositorio.
+**¿Puedo usarlo con ChatGPT o Claude?**
+Sí. El informe se exporta en Markdown o JSON compactos, sin datos personales, para pegarlos en una IA y pedirle un plan de mejoras.
+
+**¿Cómo se actualiza?**
+WordPress avisa cuando hay un release nuevo en este repositorio.
 
 ## English summary
 
@@ -158,4 +177,4 @@ Hot Finger is a free, open-source (MIT) WordPress/WooCommerce heatmap plugin wit
 
 Creado por [Daniel Campos Lozada](https://noamdan.com), director creativo en Buenos Aires, dentro del [Laboratorio de Noamdan](https://noamdan.com/laboratorio#herramientas), junto a [Abrandados | Brand Growth Company](https://abrandados.com).
 
-Licencia [MIT](LICENSE): es gratis, podés usarlo, modificarlo y distribuirlo.
+Licencia [MIT](LICENSE): es gratis, puedes usarlo, modificarlo y distribuirlo.

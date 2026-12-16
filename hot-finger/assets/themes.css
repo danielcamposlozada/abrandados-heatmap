@@ -39,3 +39,11 @@
 .abhm[data-theme="noamdan"] .abhm-card,.abhm[data-theme="noamdan"] .abhm-kpi,.abhm[data-theme="noamdan"] .abhm-sec{border-width:2px;box-shadow:none}
 .abhm[data-theme="noamdan"] .abhm-kpi .v,.abhm[data-theme="noamdan"] table td:nth-child(n+2){font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace}
 .abhm[data-theme="noamdan"] .pill,.abhm[data-theme="noamdan"] .abhm-btn{border-radius:0}
+
+/* Noamdan: esquinas rectas en todo el panel (sin excepciones salvo los radios nativos) y línea de 3 px como en noamdan.com. */
+.abhm[data-theme="noamdan"] *,.abhm[data-theme="noamdan"] *::before,.abhm[data-theme="noamdan"] *::after,.abhm-tt[data-theme="noamdan"],.abhm-tt[data-theme="noamdan"] *{border-radius:0!important}
+.abhm[data-theme="noamdan"] .abhm-card,.abhm[data-theme="noamdan"] .abhm-kpi,.abhm[data-theme="noamdan"] .abhm-sec,.abhm-tt[data-theme="noamdan"]{border-width:3px}
+.abhm[data-theme="noamdan"] .abhm-nav a.on,.abhm[data-theme="noamdan"] .abhm-nav .on{box-shadow:none}
+.abhm[data-theme="noamdan"] input[type=range]{accent-color:#1F3FE0}
+.abhm[data-theme="noamdan"] input[type=checkbox],.abhm[data-theme="noamdan"] input[type=radio]{accent-color:#1F3FE0}
+.abhm[data-theme="noamdan"] .abhm-sec .rg{background:linear-gradient(var(--white),var(--white)) center/72% 72% no-repeat,conic-gradient(var(--c) calc(var(--p)*1%),var(--alt) 0)}
