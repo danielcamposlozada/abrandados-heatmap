@@ -379,7 +379,7 @@
 				'<label class="chk"><input type="checkbox" data-heat ' + (S.heat ? 'checked' : '') + '> Mapa visible</label>' +
 				'<label class="chk">Intensidad <input type="range" min="0.4" max="2" step="0.1" value="' + S.inten + '" data-inten></label>' +
 				'<label class="chk">Velo oscuro <input type="range" min="0" max="0.85" step="0.05" value="' + S.veil + '" data-veil aria-label="Velo oscuro sobre la página"></label></div>' +
-				'<div class="abhm-stage"><div class="abhm-view" id="abhm-view"></div><div><div class="abhm-card abhm-legend"><h2>Escala</h2>' + (S.cmp && canCmp ? '<div class="grad dv"></div><div class="lb"><span>Menos clics que antes</span><span>Más clics que antes</span></div><p>Compara la participación de cada zona sobre el total de clics, así importa la proporción y no el volumen de visitas.</p>' : '<div class="grad"></div><div class="lb"><span>Frío</span><span>Tibio</span><span>Caliente</span></div><p>Escala fija en todas las tiendas: de azul (poca interacción) a rojo (máxima).</p>') + '<p><b>Pasá el cursor por el mapa</b> para ver qué elemento es, cuánta gente lo usa y una sugerencia.</p></div><div class="abhm-card"><h2>Lectura</h2><div id="abhm-ins"></div></div></div></div>';
+				'<div class="abhm-stage"><div class="abhm-view" id="abhm-view"></div><div><div class="abhm-card abhm-legend"><h2>Escala</h2>' + (S.cmp && canCmp ? '<div class="grad dv"></div><div class="lb"><span>Menos clics que antes</span><span>Más clics que antes</span></div><p>Compara la participación de cada zona sobre el total de clics, así importa la proporción y no el volumen de visitas.</p>' : '<div class="grad"></div><div class="lb"><span>Frío</span><span>Tibio</span><span>Caliente</span></div><p>Escala fija en todas las tiendas: de azul (poca interacción) a rojo (máxima).</p>') + '<p><b>Pasá el cursor por el mapa</b> para ver qué elemento es, cuánta gente lo usa y una sugerencia.</p></div><div class="abhm-card"><h2>Lectura</h2><div id="abhm-ins"></div></div></div></div><div id="abhm-insp"></div>';
 		},
 		after: function () {
 			var host = d.getElementById('abhm-view'); if (!host) { return; }
@@ -392,6 +392,17 @@
 					else { drawHeat(c.cv, all.filter(function (x) { return x[0] === S.type; }), c.W, c.H, S.type); }
 					initTip(c, all, prevAll); drawHl(c, S.hl);
 					var ins = d.getElementById('abhm-ins'); if (ins) { ins.innerHTML = insights(all, c.H, prevAll); }
+					S.secCtx = { c: c, elems: [], pv: 0, mobile: S.device === '1' };
+					Promise.all([api('sections?' + qs('&page=' + S.page)), api('elements?' + qs('&page=' + S.page))]).then(function (z) {
+						var box = d.getElementById('abhm-insp'); if (!box) { return; }
+						var pv = z[0].page_views || 0, I = mapInspect(c, all, z[1].elements || [], z[0].sections || [], pv, S.device === '1');
+						box.innerHTML = I.html;
+						box.onclick = function (e) {
+							var t = e.target.closest ? e.target.closest('[data-ms],[data-mi]') : null; if (!t) { return; }
+							if (t.hasAttribute('data-mi')) { var o = I.rows[+t.getAttribute('data-mi')]; if (o && o.x) { drawHl(c, o.x.selector); c.hl.className = 'abhm-hlbox'; } }
+							else { var m = I.ms[+t.getAttribute('data-ms')]; if (m) { c.hl.innerHTML = '<i style="left:0;top:' + m.top + 'px;width:' + c.W + 'px;height:' + m.h + 'px"></i>'; c.hl.className = 'abhm-hlbox'; try { c.host.scrollIntoView({ block: 'start' }); w.scrollBy(0, m.top * c.sc - 120); } catch (er) { /* sin scroll */ } } }
+						};
+					}).catch(function () { /* el inspector es un extra: si falla, el mapa sigue funcionando */ });
 				});
 			});
 		}
@@ -532,6 +543,64 @@
 	/* ---------- Elementos ---------- */
 	var KN = { a: 'Enlace', button: 'Botón', img: 'Imagen', picture: 'Imagen', video: 'Video', svg: 'Ícono', path: 'Ícono', input: 'Campo', label: 'Campo', select: 'Campo', span: 'Texto', b: 'Texto', i: 'Ícono', p: 'Texto', li: 'Ítem de lista', h1: 'Título', h2: 'Título', h3: 'Título', h4: 'Título', summary: 'Desplegable', div: 'Bloque', section: 'Sección', nav: 'Menú', header: 'Cabecera', footer: 'Pie', small: 'Texto', form: 'Formulario', fieldset: 'Opciones' };
 	function humanSel(s) { var seg2 = s.split('>'), last = seg2[seg2.length - 1], tag = last.split(/[#.]/)[0]; return [(KN[tag] || 'Elemento'), last, seg2.length > 1 ? seg2[seg2.length - 2] : '']; }
+	/* ---- Inspector del mapa: nombres humanos, tasa sobre expuestos, confianza y plan de mejoras ---- */
+	var WOO = [[/single_add_to_cart|add_to_cart/, 'Agregar al carrito'], [/woocommerce-loop-product__link|product-card|product-item/, 'Tarjeta de producto'], [/mini-?cart|cart-contents|header-cart|cart-icon/, 'Carrito'], [/search/, 'Buscador'], [/wishlist/, 'Favoritos'], [/menu-toggle|hamburger|navbar-toggle/, 'Botón del menú'], [/whatsapp/, 'WhatsApp'], [/breadcrumb/, 'Migas de pan'], [/pagination|page-numbers/, 'Paginación'], [/filter|facet|orderby/, 'Filtros u orden']];
+	function elName(el, sel) {
+		var it = (el.closest && el.closest('a,button,input,select,textarea,summary,[role=button]')) || el, tg = it.tagName.toLowerCase(), i, t = '';
+		var k = tg === 'a' ? 'Enlace' : (tg === 'button' || it.getAttribute('role') === 'button' ? 'Botón' : (/^(input|select|textarea)$/.test(tg) ? 'Campo' : (/^(img|picture)$/.test(tg) ? 'Imagen' : (tg === 'video' ? 'Video' : (/^h[1-6]$/.test(tg) ? 'Título' : (it.childElementCount === 0 && (it.textContent || '').trim() ? 'Texto' : 'Bloque'))))));
+		var cn = String(it.getAttribute('class') || '') + ' ' + String((it.parentElement && it.parentElement.getAttribute('class')) || '');
+		for (i = 0; i < WOO.length; i++) { if (WOO[i][0].test(cn)) { t = WOO[i][1]; if (t === 'Tarjeta de producto') { t = 'Producto: ' + (lbl(it) || 'sin título'); } break; } }
+		if (!t && k === 'Bloque' && it.querySelector) { var hd = it.querySelector('h1,h2,h3,h4,h5,[class*=title]'); if (!hd) { hd = [].filter.call(it.querySelectorAll('*'), function (q) { return q.childElementCount === 0 && (q.textContent || '').trim().length > 3; })[0]; } if (hd) { t = lbl(hd); } }
+		if (!t && !/^(input|select|textarea)$/.test(tg)) { t = lbl(it); }
+		if (!t && it.querySelector) { var im = it.querySelector('img[alt]'); if (im) { t = lbl(im); } }
+		if (!t) { t = it.getAttribute('aria-label') || it.getAttribute('title') || ''; }
+		if (!t && tg === 'img') { t = (it.getAttribute('src') || '').split('?')[0].split('/').pop().replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ').slice(0, 38); }
+		return [k, t || humanSel(sel)[1], it];
+	}
+	function median(a) { if (!a.length) { return 0; } a = a.slice().sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
+	function mapInspect(c, all, elems, secRows, pv, mobile) {
+		var ms = analyze(c, secRows, all, pv, mobile), low = pv < MIN_VIEWS, win = c.doc.defaultView;
+		var scrollC = all.filter(function (x) { return x[0] === 3; }), sT = scrollC.reduce(function (a, x) { return a + x[3]; }, 0);
+		function reachAt(p) { if (!sT) { return null; } var b = Math.min(9, Math.floor(p / 10)), t = 0; scrollC.forEach(function (x) { if (x[1] >= b) { t += x[3]; } }); return Math.round(t / sT * 100); }
+		var tot = elems.reduce(function (a, x) { return a + x.clicks; }, 0);
+		var rows = elems.slice(0, 40).map(function (x) {
+			var el = null; try { el = c.doc.querySelector(x.selector); } catch (e) { el = null; }
+			var o = { x: x, el: el, k: 'Elemento', name: humanSel(x.selector)[1], exp: null, top: 0, sec: '', inter: false, r: null };
+			if (el) {
+				var nm = elName(el, x.selector), r = el.getBoundingClientRect(); o.k = nm[0]; o.name = nm[1]; o.r = r; o.top = r.top + (win.pageYOffset || 0); o.inter = isInter(nm[2]);
+				o.exp = reachAt((o.top + r.height / 2) / c.H * 100); ms.forEach(function (m) { if (o.top >= m.top - 1 && o.top < m.top + m.h) { o.sec = m.name; } });
+			}
+			var base = pv && o.exp !== null ? pv * Math.max(o.exp, 1) / 100 : pv; o.rate = base ? x.clicks / base * 100 : null; o.share = tot ? x.clicks / tot : 0;
+			o.conf = low ? 0 : (x.clicks >= 30 ? 2 : (x.clicks >= 10 ? 1 : 0)); return o;
+		});
+		var by = {}, med = {}; rows.forEach(function (o) { if (o.rate !== null && o.exp !== null && o.exp >= 40) { (by[o.k] = by[o.k] || []).push(o.rate); } });
+		Object.keys(by).forEach(function (k) { if (by[k].length >= 3) { med[k] = median(by[k]); } });
+		var plan = [];
+		rows.forEach(function (o) {
+			var x = o.x; o.rel = med[o.k] && o.rate !== null ? o.rate / med[o.k] : null; o.f = [];
+			function add(sev, t, a, esf) { o.f.push({ sev: sev, t: t, a: a, esf: esf }); }
+			if (x.clicks && x.rage >= 3 && x.rage / x.clicks > .05) { add('bad', 'clics repetidos (' + num(x.rage) + ')', 'Parece interactivo y no responde: hacelo clicable o quitale el aspecto de botón.', 'bajo'); }
+			if (x.clicks && x.dead >= 3 && x.dead / x.clicks > .1) { add('bad', 'clics muertos (' + num(x.dead) + ')', 'La gente toca algo que no hace nada: enlazalo o cambiale el estilo.', 'bajo'); }
+			if (!low && o.inter && o.rel !== null && o.exp >= 50 && o.rel < .4) { add('warn', 'rinde ' + Math.round(o.rel * 100) + '% de lo normal para un ' + o.k.toLowerCase(), 'Lo ven pero casi no lo usan: probá otro texto, tamaño o lugar.', 'medio'); }
+			if (!low && o.rel !== null && o.rel >= 2 && o.exp >= 30) { add('ok', 'rinde ' + o.rel.toFixed(1).replace('.', ',') + '× lo normal', 'Aprovechalo: es buen lugar para el mensaje o la oferta principal.', 'bajo'); }
+			if (!low && o.exp !== null && o.exp < 30 && x.clicks >= 10) { add('ok', 'poca gente llega pero lo usan', 'Hay demanda escondida: subilo en la página.', 'medio'); }
+			if (o.inter && o.r && x.clicks >= 5 && Math.min(o.r.width, o.r.height) < (mobile ? 44 : 24)) { add('warn', 'zona táctil de ' + Math.round(Math.min(o.r.width, o.r.height)) + ' px', 'Agrandá el área a 44 px (WCAG pide 24 como mínimo y 44 como ideal).', 'bajo'); }
+			o.sev = o.f.some(function (f) { return f.sev === 'bad'; }) ? 'bad' : (o.f.some(function (f) { return f.sev === 'warn'; }) ? 'warn' : (o.f.length ? 'ok' : 'n'));
+			o.f.forEach(function (f) { if (f.sev !== 'ok') { plan.push({ id: o.k + '|' + o.name + '|' + f.a, t: o.k + ' «' + o.name + '»: ' + f.t, a: f.a, ev: num(x.clicks) + ' clics' + (o.exp !== null ? ' · lo ve el ' + o.exp + '%' : ''), imp: o.share >= .08 ? 3 : (o.share >= .02 ? 2 : 1), esf: f.esf, conf: o.conf, sev: f.sev }); } });
+		});
+		ms.forEach(function (m) { m.fb.forEach(function (f) { if (f[0] === 'ok') { return; } plan.push({ t: 'Sección «' + m.name + '»', a: f[1], ev: 'Puntaje ' + m.score + '/100' + (m.seen !== null ? ' · la ve el ' + m.seen + '%' : ''), imp: m.share >= .15 ? 3 : (m.share >= .05 ? 2 : 1), esf: /contraste|textos de|zona táctil|botones|título/i.test(f[1]) ? 'bajo' : 'medio', conf: low ? 0 : 1, sev: f[0] }); }); });
+		var seen = {}; plan = plan.filter(function (p) { var k = p.id || (p.t + '|' + p.a); if (seen[k]) { return false; } seen[k] = 1; return true; });
+		var er = { bajo: 0, medio: 1, alto: 2 };
+		plan.sort(function (a, b) { return (b.imp * 2 + (b.sev === 'bad' ? 2 : 0) + b.conf - er[b.esf]) - (a.imp * 2 + (a.sev === 'bad' ? 2 : 0) + a.conf - er[a.esf]); });
+		var confL = ['baja', 'media', 'alta'], confC = ['n', 'warn', 'ok'], impL = ['', 'bajo', 'medio', 'alto'], impC = ['', 'n', 'warn', 'bad'];
+		var h = '<div class="abhm-card abhm-plan"><h2>Plan de mejoras</h2>' + (low ? '<p class="mut">Hay pocas visitas en esta página (' + num(pv) + '): tomalo como orientación, no como decisión.</p>' : '') +
+			(plan.length ? '<ol>' + plan.slice(0, 5).map(function (p) { return '<li><b>' + esc(p.t) + '</b><span>' + esc(p.a) + '</span><em>' + esc(p.ev) + '</em><div class="chips"><span class="pill ' + impC[p.imp] + '">Impacto ' + impL[p.imp] + '</span><span class="pill n">Esfuerzo ' + p.esf + '</span><span class="pill ' + confC[p.conf] + '">Confianza ' + confL[p.conf] + '</span></div></li>'; }).join('') + '</ol>' : '<p class="mut">No hay cambios urgentes para esta página en el período.</p>') + '</div>';
+		h += '<div class="abhm-card"><h2>Secciones de esta página</h2>' + (ms.length ? '<table><tr><th>Sección</th><th>Puntaje</th><th>La ve</th><th>% de clics</th><th>Atención</th><th>Lo principal</th></tr>' + ms.map(function (m, i) { var tp = m.fb.filter(function (f) { return f[0] !== 'ok'; })[0] || m.fb[0]; return '<tr class="link" data-ms="' + i + '"><td><b>' + esc(m.name) + '</b></td><td><span class="pill ' + m.label + '">' + m.score + '</span></td><td>' + (m.seen === null ? 's/d' : m.seen + '%') + '</td><td>' + Math.round(m.share * 100) + '%</td><td>' + (m.dwell === null ? 's/d' : secs(m.dwell)) + '</td><td>' + esc(tp[1]) + '</td></tr>'; }).join('') + '</table>' : '<div class="abhm-empty">No pude detectar secciones en esta página.</div>') + '</div>';
+		var shown = rows.slice(0, 20);
+		h += '<div class="abhm-card"><h2>Elementos más usados</h2>' + (shown.length ? '<table><tr><th>Elemento</th><th>Lo ve</th><th>Clics</th><th>Uso sobre quienes lo ven</th><th>Contra su tipo</th><th>Confianza</th><th>Lectura</th></tr>' + shown.map(function (o, i) { var f = o.f.filter(function (z) { return z.sev !== 'ok'; })[0] || o.f[0];
+			return '<tr class="link" data-mi="' + i + '"><td><b>' + esc(o.k) + '</b> ' + esc(o.name) + (o.sec ? '<div class="mut">en ' + esc(o.sec) + '</div>' : '') + '</td><td>' + (o.exp === null ? 's/d' : o.exp + '%') + '</td><td>' + num(o.x.clicks) + '</td><td>' + (o.rate === null ? 's/d' : o.rate.toFixed(1).replace('.', ',') + '%') + '</td><td>' + (o.rel === null ? '—' : o.rel.toFixed(1).replace('.', ',') + '×') + '</td><td><span class="pill ' + confC[o.conf] + '">' + confL[o.conf] + '</span></td><td>' + (f ? '<span class="pill ' + f.sev + '">' + esc(f.t) + '</span>' : '<span class="mut">Normal</span>') + '</td></tr>'; }).join('') + '</table><p class="mut">«Uso sobre quienes lo ven» son los clics divididos por las visitas que llegaron hasta ese punto de la página. Hacé clic en una fila para marcarla en el mapa.</p>' : '<div class="abhm-empty">Todavía no hay clics en elementos de esta página.</div>') + '</div>';
+		return { html: h, ms: ms, rows: shown };
+	}
 	VIEWS.elements = {
 		title: 'Ranking de elementos', kick: 'Qué se usa y qué no',
 		load: function () { return Promise.all([api('data?' + qs()), api('elements?' + qs(S.epage ? '&page=' + S.epage : ''))]).then(function (r) { S.data = r[0]; return r[1]; }); },

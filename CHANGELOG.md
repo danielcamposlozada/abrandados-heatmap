@@ -2,6 +2,12 @@
 
 Formato: Agregado / Cambiado / Corregido. Las versiones siguen `ABHM_VERSION`.
 
+## 0.6.0
+- **Agregado:** inspector dentro del Mapa de calor: debajo del mapa de cada página hay un **Plan de mejoras** (top 5 con impacto, esfuerzo y confianza), las **secciones** de la página y los **elementos más usados**.
+- **Agregado:** nombres humanos para los elementos ("Botón: Agregar al carrito", "Producto: Notebook Gamer 15") en lugar de selectores técnicos, con reconocimiento de piezas típicas de WooCommerce.
+- **Agregado:** "uso sobre quienes lo ven" (clics divididos por las visitas que llegaron hasta ese punto de la página) y comparación contra el promedio de su tipo.
+- **Agregado:** nivel de confianza en cada conclusión, según visitas de la página y clics del elemento.
+
 ## 0.5.0
 - **Agregado:** informe mucho más detallado: hallazgos calculados en español, indicadores con tasas (clics por visita, % en vano y muertos, alcance de scroll), comparación de móvil, tablet y escritorio, zonas calientes por página, elementos con problemas, embudo con tasas, alertas y notas.
 - **Agregado:** "Datos para IA": el informe se copia o descarga como Markdown compacto (con glosario e instrucciones) o como JSON.

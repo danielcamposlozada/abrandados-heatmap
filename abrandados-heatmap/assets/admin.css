@@ -240,3 +240,11 @@ svg .dr{stroke-dasharray:1;stroke-dashoffset:0;animation:abhmDraw 700ms var(--ea
 @media(max-width:900px){.abhm-shotgrid{grid-template-columns:1fr}}
 @media print{.abhm-rep{border:0}.abhm-rep h2{break-after:avoid}.abhm-rep table{break-inside:auto}.abhm-rep tr{break-inside:avoid}.abhm-foot{margin-top:12px}}
 .abhm .pill.n{background:var(--alt);color:var(--ink)}
+
+/* Inspector del mapa (0.6) */
+#abhm-insp{display:grid;gap:var(--s3,16px);margin-top:var(--s3,16px)}
+.abhm-plan ol{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:10px}
+.abhm-plan li{counter-increment:p;position:relative;display:grid;gap:4px;padding:12px 14px 12px 50px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--white)}
+.abhm-plan li:before{content:counter(p);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--white);display:grid;place-items:center;font-weight:700;font-size:13px}
+.abhm-plan li span{color:var(--ink)}.abhm-plan li em{font-style:normal;color:var(--mut,#565B55);font-size:12.5px}
+.abhm-plan .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
