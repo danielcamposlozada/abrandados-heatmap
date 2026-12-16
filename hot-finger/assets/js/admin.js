@@ -387,7 +387,7 @@
 				'<label class="chk"><input type="checkbox" data-heat ' + (S.heat ? 'checked' : '') + '> Mapa visible</label>' +
 				'<label class="chk">Intensidad <input type="range" min="0.4" max="2" step="0.1" value="' + S.inten + '" data-inten></label>' +
 				'<label class="chk">Velo oscuro <input type="range" min="0" max="0.85" step="0.05" value="' + S.veil + '" data-veil aria-label="Velo oscuro sobre la página"></label></div>' +
-				'<div class="abhm-stage"><div class="abhm-view" id="abhm-view"></div><div><div class="abhm-card abhm-legend"><h2>Escala</h2>' + (S.cmp && canCmp ? '<div class="grad dv"></div><div class="lb"><span>Menos clics que antes</span><span>Más clics que antes</span></div><p>Compara la participación de cada zona sobre el total de clics, así importa la proporción y no el volumen de visitas.</p>' : '<div class="grad"></div><div class="lb"><span>Frío</span><span>Tibio</span><span>Caliente</span></div><p>Escala fija en todas las tiendas: de azul (poca interacción) a rojo (máxima).</p>') + '<p><b>Pasá el cursor por el mapa</b> para ver qué elemento es, cuánta gente lo usa y una sugerencia.</p></div><div class="abhm-card"><h2>Lectura</h2><div id="abhm-ins"></div></div></div></div><div id="abhm-insp"></div>';
+				'<div class="abhm-stage"><div class="abhm-view" id="abhm-view"></div><div><div class="abhm-card abhm-legend"><h2>Escala</h2>' + (S.cmp && canCmp ? '<div class="grad dv"></div><div class="lb"><span>Menos clics que antes</span><span>Más clics que antes</span></div><p>Compara la participación de cada zona sobre el total de clics, así importa la proporción y no el volumen de visitas.</p>' : '<div class="grad"></div><div class="lb"><span>Frío</span><span>Tibio</span><span>Caliente</span></div><p>Escala fija en todas las tiendas: de azul (poca interacción) a rojo (máxima).</p>') + '<p><b>Pasá el cursor por el mapa</b> para ver qué elemento es, cuánta gente lo usa y una sugerencia.</p></div><div class="abhm-card abhm-sideinsp"><div class="abhm-itabs" role="tablist"><button type="button" class="on" data-itab="ins">Lectura</button><button type="button" data-itab="plan">Plan</button><button type="button" data-itab="sec">Sección</button></div><div class="ip" id="abhm-ins"></div><div class="ip" id="abhm-iplan" hidden><p class="mut">Cargando…</p></div><div class="ip" id="abhm-isec" hidden><p class="mut">Hacé clic en una sección del mapa para ver sus componentes.</p></div></div></div></div><div id="abhm-insp"></div>';
 		},
 		after: function () {
 			var host = d.getElementById('abhm-view'); if (!host) { return; }
@@ -405,25 +405,29 @@
 						var box = d.getElementById('abhm-insp'); if (!box) { return; }
 						var pv = z[0].page_views || 0, I = mapInspect(c, all, z[1].elements || [], z[0].sections || [], pv, S.device === '1');
 						var cx = S.secCtx; cx.elems = z[1].elements || []; cx.pv = pv; cx.mobile = S.device === '1'; S.secs = I.ms;
-						box.innerHTML = '<div class="abhm-insbar"><button type="button" class="abhm-btn sm" data-allsecs>Ver todas las secciones numeradas</button><button type="button" class="abhm-btn sm" data-clearhl>Quitar marcas del mapa</button></div><div id="abhm-det"></div>' + I.html;
-						var det = d.getElementById('abhm-det');
-						function toAll() { det.innerHTML = ''; drawSecBoxes(c, I.ms); try { c.host.scrollIntoView({ block: 'start' }); } catch (er) { /* sin scroll */ } }
-						function openSec(i) {
+						box.innerHTML = '<div class="abhm-insbar"><button type="button" class="abhm-btn sm" data-allsecs>Ver todas las secciones numeradas</button><button type="button" class="abhm-btn sm" data-clearhl>Quitar marcas del mapa</button></div>' + I.html;
+						var isec = d.getElementById('abhm-isec'), iplan = d.getElementById('abhm-iplan'), tabs = root.querySelector('.abhm-itabs'), EMPTY = '<p class="mut">Hacé clic en una sección del mapa para ver sus componentes.</p>';
+						if (iplan) { iplan.innerHTML = I.planInner; }
+						function setTab(n) { [].forEach.call(tabs.querySelectorAll('button'), function (b) { b.classList.toggle('on', b.getAttribute('data-itab') === n); }); d.getElementById('abhm-ins').hidden = n !== 'ins'; iplan.hidden = n !== 'plan'; isec.hidden = n !== 'sec'; }
+						function toAll() { isec.innerHTML = EMPTY; drawSecBoxes(c, I.ms); setTab('ins'); }
+						function openSec(i, scroll) {
 							var m = I.ms[i]; if (!m) { return; }
-							det.innerHTML = '<div class="abhm-card abhm-sec abhm-det"><div class="dh"><button type="button" class="abhm-btn sm" data-back>← Volver a todas las secciones</button></div><div class="sh"><span class="n">' + (m.i + 1) + '</span><div class="mn"><h3>' + esc(m.name) + '</h3></div><div class="score"><span class="pill ' + m.label + '">Puntaje ' + m.score + '</span></div></div><ul class="fb">' + m.fb.map(function (f) { return '<li class="' + f[0] + '">' + esc(f[1]) + '</li>'; }).join('') + '</ul><h3>Componentes de esta sección</h3>' + compsHtml(m, cx.elems, pv, cx.mobile) + '</div>';
-							drawSecBoxes(c, I.ms, m.i); try { det.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (er) { /* sin scroll */ }
+							isec.innerHTML = '<button type="button" class="abhm-btn sm" data-back>← Todas las secciones</button><div class="sh"><span class="n">' + (m.i + 1) + '</span><div class="mn"><h3>' + esc(m.name) + '</h3></div><span class="pill ' + m.label + '">Puntaje ' + m.score + '</span></div><ul class="fb">' + m.fb.map(function (f) { return '<li class="' + f[0] + '">' + esc(f[1]) + '</li>'; }).join('') + '</ul><h3>Componentes</h3>' + compsHtml(m, cx.elems, pv, cx.mobile);
+							drawSecBoxes(c, I.ms, m.i); setTab('sec'); if (scroll) { try { c.host.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (er) { /* sin scroll */ } }
 						}
+						if (tabs) { tabs.onclick = function (e) { var b = e.target.closest ? e.target.closest('[data-itab]') : null; if (b) { setTab(b.getAttribute('data-itab')); } }; }
+						isec.onclick = function (e) { if (e.target.closest && e.target.closest('[data-back]')) { toAll(); } };
 						c.host.onclick = function (e) {
 							var r = c.host.getBoundingClientRect(), y = (e.clientY - r.top) / c.sc, hit = I.ms.filter(function (m) { return y >= m.top && y < m.top + m.h; }).sort(function (a, b) { return a.h - b.h; })[0];
-							if (hit) { openSec(hit.i); }
+							if (hit) { openSec(hit.i, false); }
 						};
 						if (!S.hl) { drawSecBoxes(c, I.ms); }
 						box.onclick = function (e) {
-							var t = e.target.closest ? e.target.closest('[data-ms],[data-mi],[data-allsecs],[data-clearhl],[data-back]') : null; if (!t) { return; }
-							if (t.hasAttribute('data-allsecs') || t.hasAttribute('data-back')) { toAll(); }
-							else if (t.hasAttribute('data-clearhl')) { det.innerHTML = ''; c.hl.innerHTML = ''; c.hl.className = 'abhm-hlbox'; }
+							var t = e.target.closest ? e.target.closest('[data-ms],[data-mi],[data-allsecs],[data-clearhl]') : null; if (!t) { return; }
+							if (t.hasAttribute('data-allsecs')) { toAll(); }
+							else if (t.hasAttribute('data-clearhl')) { c.hl.innerHTML = ''; c.hl.className = 'abhm-hlbox'; }
 							else if (t.hasAttribute('data-mi')) { var o = I.rows[+t.getAttribute('data-mi')]; if (o && o.x) { drawHl(c, o.x.selector); c.hl.className = 'abhm-hlbox'; } }
-							else { openSec(+t.getAttribute('data-ms')); }
+							else { openSec(+t.getAttribute('data-ms'), true); }
 						};
 					}).catch(function () { /* el inspector es un extra: si falla, el mapa sigue funcionando */ });
 				});
@@ -455,7 +459,13 @@
 		var a = el.getAttribute('aria-label'); if (a) { return a; }
 		var tg = el.tagName.toLowerCase(), map = { header: 'Cabecera', footer: 'Pie de página', nav: 'Menú', aside: 'Lateral' };
 		if (map[tg]) { return map[tg]; }
-		var c = cls(el).split('.')[0]; return c ? c.replace(/[-_]/g, ' ') : 'Sección ' + (i + 1);
+		var c = cls(el).split('.')[0].replace(/[-_]/g, ' ');
+		if (!c || /^(grid|band|wrap|wrapper|container|row|section|inner|content|block|box|elementor|e con|vc row|wp block)\b/i.test(c)) {
+			var tx = [].filter.call(el.querySelectorAll('h1,h2,h3,h4,h5,h6,button,a[href],img[alt],p,span'), function (q) { return q.childElementCount === 0 && lbl(q).length > 3; })[0];
+			if (tx) { return 'Sección «' + lbl(tx) + '»'; }
+			return 'Sección ' + (i + 1);
+		}
+		return c;
 	}
 	function isInter(e) { return e.matches && e.matches('a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button]'); }
 	function visible(e) { var r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1; }
@@ -615,13 +625,14 @@
 		var er = { bajo: 0, medio: 1, alto: 2 };
 		plan.sort(function (a, b) { return (b.imp * 2 + (b.sev === 'bad' ? 2 : 0) + b.conf - er[b.esf]) - (a.imp * 2 + (a.sev === 'bad' ? 2 : 0) + a.conf - er[a.esf]); });
 		var confL = ['baja', 'media', 'alta'], confC = ['n', 'warn', 'ok'], impL = ['', 'bajo', 'medio', 'alto'], impC = ['', 'n', 'warn', 'bad'];
-		var h = '<div class="abhm-card abhm-plan"><h2>Plan de mejoras</h2>' + (low ? '<p class="mut">Hay pocas visitas en esta página (' + num(pv) + '): tomalo como orientación, no como decisión.</p>' : '') +
-			(plan.length ? '<ol>' + plan.slice(0, 5).map(function (p) { return '<li><b>' + esc(p.t) + '</b><span>' + esc(p.a) + '</span><em>' + esc(p.ev) + '</em><div class="chips"><span class="pill ' + impC[p.imp] + '">Impacto ' + impL[p.imp] + '</span><span class="pill n">Esfuerzo ' + p.esf + '</span><span class="pill ' + confC[p.conf] + '">Confianza ' + confL[p.conf] + '</span></div></li>'; }).join('') + '</ol>' : '<p class="mut">No hay cambios urgentes para esta página en el período.</p>') + '</div>';
+		var planInner = (low ? '<p class="mut">Hay pocas visitas en esta página (' + num(pv) + '): tomalo como orientación, no como decisión.</p>' : '') +
+			(plan.length ? '<ol>' + plan.slice(0, 5).map(function (p) { return '<li><b>' + esc(p.t) + '</b><span>' + esc(p.a) + '</span><em>' + esc(p.ev) + '</em><div class="chips"><span class="pill ' + impC[p.imp] + '">Impacto ' + impL[p.imp] + '</span><span class="pill n">Esfuerzo ' + p.esf + '</span><span class="pill ' + confC[p.conf] + '">Confianza ' + confL[p.conf] + '</span></div></li>'; }).join('') + '</ol>' : '<p class="mut">No hay cambios urgentes para esta página en el período.</p>');
+		var h = '<div class="abhm-card abhm-plan"><h2>Plan de mejoras</h2>' + planInner + '</div>';
 		h += '<div class="abhm-card"><h2>Secciones de esta página</h2>' + (ms.length ? '<table><tr><th>Sección</th><th>Puntaje</th><th>La ve</th><th>% de clics</th><th>Atención</th><th>Lo principal</th></tr>' + ms.map(function (m, i) { var tp = m.fb.filter(function (f) { return f[0] !== 'ok'; })[0] || m.fb[0]; return '<tr class="link" data-ms="' + i + '"><td><b>' + (i + 1) + '. ' + esc(m.name) + '</b></td><td><span class="pill ' + m.label + '">' + m.score + '</span></td><td>' + (m.seen === null ? 's/d' : m.seen + '%') + '</td><td>' + Math.round(m.share * 100) + '%</td><td>' + (m.dwell === null ? 's/d' : secs(m.dwell)) + '</td><td>' + esc(tp[1]) + '</td></tr>'; }).join('') + '</table>' : '<div class="abhm-empty">No pude detectar secciones en esta página.</div>') + '</div>';
 		var shown = rows.slice(0, 20);
 		h += '<div class="abhm-card"><h2>Elementos más usados</h2>' + (shown.length ? '<table><tr><th>Elemento</th><th>Lo ve</th><th>Clics</th><th>Uso sobre quienes lo ven</th><th>Contra su tipo</th><th>Confianza</th><th>Lectura</th></tr>' + shown.map(function (o, i) { var f = o.f.filter(function (z) { return z.sev !== 'ok'; })[0] || o.f[0];
 			return '<tr class="link" data-mi="' + i + '"><td><b>' + esc(o.k) + '</b> ' + esc(o.name) + (o.sec ? '<div class="mut">en ' + esc(o.sec) + '</div>' : '') + '</td><td>' + (o.exp === null ? 's/d' : o.exp + '%') + '</td><td>' + num(o.x.clicks) + '</td><td>' + (o.rate === null ? 's/d' : o.rate.toFixed(1).replace('.', ',') + '%') + '</td><td>' + (o.rel === null ? '—' : o.rel.toFixed(1).replace('.', ',') + '×') + '</td><td><span class="pill ' + confC[o.conf] + '">' + confL[o.conf] + '</span></td><td>' + (f ? '<span class="pill ' + f.sev + '">' + esc(f.t) + '</span>' : '<span class="mut">Normal</span>') + '</td></tr>'; }).join('') + '</table><p class="mut">«Uso sobre quienes lo ven» son los clics divididos por las visitas que llegaron hasta ese punto de la página. Hacé clic en una fila para marcarla en el mapa.</p>' : '<div class="abhm-empty">Todavía no hay clics en elementos de esta página.</div>') + '</div>';
-		return { html: h, ms: ms, rows: shown };
+		return { html: h, ms: ms, rows: shown, planInner: planInner };
 	}
 	VIEWS.elements = {
 		title: 'Ranking de elementos', kick: 'Qué se usa y qué no',

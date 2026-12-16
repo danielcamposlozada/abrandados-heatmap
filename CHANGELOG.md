@@ -2,6 +2,11 @@
 
 Formato: Agregado / Cambiado / Corregido. Las versiones siguen `ABHM_VERSION`.
 
+## 0.8.0
+- **Agregado:** panel lateral junto al mapa con tres pestañas: **Lectura**, **Plan** (los 5 cambios más importantes) y **Sección** (detalle y componentes de la sección elegida).
+- **Cambiado:** al hacer clic en una sección del mapa se abre su detalle en el panel lateral, sin tener que bajar; "← Todas las secciones" vuelve al panel general con las secciones numeradas y con color.
+- **Mejorado:** las secciones sin título claro se nombran por su primer texto ("Sección «Armá tu PC…»") en vez de por una clase técnica como "grid".
+
 ## 0.7.0
 - **Cambiado:** el plugin pasa a llamarse **Hot Finger** (carpeta `hot-finger`, archivo `hot-finger.php`). Autoría de Daniel Campos Lozada (noamdan.com), con Abrandados (abrandados.com) como crédito con su logo y link. Los datos internos conservan el prefijo `abhm`, así que no se pierde nada al migrar.
 - **Agregado:** tema **Noamdan**, con la identidad de noamdan.com (hueso, negro y cobalto, Heebo e IBM Plex Mono, líneas gruesas y esquinas rectas). Es el tema por defecto; los demás se conservan.

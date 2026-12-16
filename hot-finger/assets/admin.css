@@ -268,3 +268,16 @@ svg .dr{stroke-dasharray:1;stroke-dashoffset:0;animation:abhmDraw 700ms var(--ea
 .abhm-by{display:flex;align-items:center;gap:10px;margin:0 24px 6px;color:var(--side-text);text-decoration:none;font-size:11px}.abhm-by svg{width:110px;height:auto;color:var(--paper)}
 .abhm-abr svg{width:120px;height:auto;vertical-align:middle;background:var(--forest);color:var(--paper);padding:6px 10px;margin-right:6px}
 @media (max-width:1100px){.abhm-hf .hft,.abhm-by span,.abhm-by svg{display:none}.abhm-logo.abhm-hf{width:40px;overflow:hidden}.abhm-logo.abhm-hf .hfm svg{width:34px}}
+
+/* Panel lateral del mapa (0.8) */
+.abhm-itabs{display:flex;gap:0;margin:-4px 0 12px;border:2px solid var(--line);border-radius:var(--r);overflow:hidden}
+.abhm-itabs button{flex:1;background:var(--white);color:var(--ink);border:0;padding:8px 6px;font:600 12.5px/1 var(--f);cursor:pointer}.abhm-itabs button+button{border-left:2px solid var(--line)}
+.abhm-itabs button.on{background:var(--ink);color:var(--paper)}
+.abhm-sideinsp .ip[hidden]{display:none}.abhm-sideinsp{max-height:calc(100vh - 140px);overflow:auto}
+.abhm-sideinsp .abhm-plan ol,.abhm-sideinsp ol{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:8px}
+.abhm-sideinsp ol li{counter-increment:p;position:relative;display:grid;gap:3px;padding:10px 10px 10px 38px;border:1.5px solid var(--line);border-radius:var(--r);font-size:12.5px}
+.abhm-sideinsp ol li:before{content:counter(p);position:absolute;left:10px;top:10px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--white);display:grid;place-items:center;font-weight:700;font-size:11px}
+.abhm-sideinsp .chips{display:flex;flex-wrap:wrap;gap:4px}
+.abhm-sideinsp #abhm-isec .sh{display:flex;gap:8px;align-items:center;margin:10px 0}.abhm-sideinsp #abhm-isec h3{margin:8px 0;font-size:14px}
+.abhm-sideinsp table{font-size:12px}.abhm-sideinsp table th:nth-child(2),.abhm-sideinsp table td:nth-child(2),.abhm-sideinsp table th:nth-child(3),.abhm-sideinsp table td:nth-child(3){display:none}
+.abhm-sideinsp .fb{padding-left:16px;font-size:12.5px}
